@@ -12,3 +12,5 @@ Lean 4.36.0; Mathlib revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
 - experiment.py: d92a9a91d670cb9caff7e51948e5c74d797a7c64678981c11c3743e977f67077
 - experiment.log: 2460ba8e6704a219847a9da97d8da829c93413aabd1be7056998a6b5ac41ebb8
 - lean.log: f82d0885bfed45285f81e78558ab73b248505c5aa31e846248578255a7aec337
+
+After catalogue reorganization, the Lean source resides in the companion directory [lean/auxiliary](../../../lean/auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026). The other evidence files remain adjacent to this note.

@@ -3,6 +3,6 @@ message: "Please cite the specific manuscript version; this is an unreviewed pri
 title: Mathematics — AI-generated research manuscript collection
 authors:
   - name: ShakeCrane research collection
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-04
 repository-code: https://github.com/ShakeCrane/Mathematics

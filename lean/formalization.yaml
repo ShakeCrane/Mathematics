@@ -1,0 +1,19 @@
+schema: 1
+top_line_formalized: 0
+manuscripts:
+  - manuscript: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026
+    family: '001'
+    status: auxiliary_only
+    file: auxiliary/Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026/Core.lean
+  - manuscript: Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026
+    family: '001'
+    status: auxiliary_only
+    file: auxiliary/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/Core.lean
+  - manuscript: Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026
+    family: '002'
+    status: auxiliary_only
+    file: auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/WindowVariance.lean
+  - manuscript: Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026
+    family: '003'
+    status: auxiliary_only
+    file: auxiliary/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/Rigidity.lean
