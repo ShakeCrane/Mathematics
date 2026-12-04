@@ -1,6 +1,7 @@
 # [Cutoff for directed dyadic random walks on Mersenne cycles](article.pdf)
 
-ShakeCrane research collection  
+Shaoxun Fang And AI Assistant
+
 December 4, 2026 (draft, not peer reviewed)
 
 **Family 001 — Probability.** A candidate total-variation cutoff for a directed, nonlazy dyadic walk on all Mersenne moduli.
@@ -17,7 +18,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
 
 ```bibtex
 @misc{ShakeCrane:Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-2026,
-  author = {{ShakeCrane research collection}},
+  author = {Fang, Shaoxun and {AI Assistant}},
   title = {{Cutoff for directed dyadic random walks on Mersenne cycles}},
   year = {2026},
   note = {AI-generated research manuscript, version 0.1; independent review pending},

@@ -1,6 +1,7 @@
 # [Sharp localization thresholds for four-term cubic collisions](article.pdf)
 
-ShakeCrane research collection  
+Shaoxun Fang And AI Assistant
+
 December 4, 2026 (draft, not peer reviewed)
 
 **Family 003 — Number theory / Combinatorics.** A candidate sharp square-root threshold for separated four-term equal-cube collisions.
@@ -17,7 +18,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
 
 ```bibtex
 @misc{ShakeCrane:Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-2026,
-  author = {{ShakeCrane research collection}},
+  author = {Fang, Shaoxun and {AI Assistant}},
   title = {{Sharp localization thresholds for four-term cubic collisions}},
   year = {2026},
   note = {AI-generated research manuscript, version 0.1; independent review pending},

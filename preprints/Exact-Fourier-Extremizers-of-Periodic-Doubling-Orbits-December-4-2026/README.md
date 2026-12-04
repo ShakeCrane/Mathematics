@@ -1,6 +1,7 @@
 # [Exact Fourier extremizers of periodic doubling orbits](article.pdf)
 
-ShakeCrane research collection  
+Shaoxun Fang And AI Assistant
+
 December 4, 2026 (draft, not peer reviewed)
 
 **Family 001 — Analysis / Number theory.** Exact modular Fourier extremizers, including the exceptional period four; a sharp uniform gap and asymptotic.
@@ -17,7 +18,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
 
 ```bibtex
 @misc{ShakeCrane:Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-2026,
-  author = {{ShakeCrane research collection}},
+  author = {Fang, Shaoxun and {AI Assistant}},
   title = {{Exact Fourier extremizers of periodic doubling orbits}},
   year = {2026},
   note = {AI-generated research manuscript, version 0.1; independent review pending},

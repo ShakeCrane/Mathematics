@@ -1,8 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the specific manuscript version; this is an unreviewed private draft collection."
+message: "Please cite the specific manuscript version; this is an unreviewed draft collection."
 title: Mathematics — AI-generated research manuscript collection
 authors:
-  - name: ShakeCrane research collection
-version: 0.2.0
+  - family-names: Fang
+    given-names: Shaoxun
+  - name: AI Assistant
+version: 0.2.1
 date-released: 2026-12-04
 repository-code: https://github.com/ShakeCrane/Mathematics
