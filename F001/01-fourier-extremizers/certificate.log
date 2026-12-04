@@ -1,0 +1,56 @@
+t= 2 max_R= 2 checked=    0 min_scaled_margin=None
+t= 3 max_R= 3 checked=    0 min_scaled_margin=None
+t= 4 exact analytic exception; see PROOF.md
+t= 5 max_R= 5 checked=    2 min_scaled_margin=2510268729290873074545251885982256712
+t= 6 max_R= 5 checked=    5 min_scaled_margin=4142457360426757931664938319542032285
+t= 7 max_R= 5 checked=    7 min_scaled_margin=7848794208227813970332699596327671567
+t= 8 max_R= 5 checked=   13 min_scaled_margin=11125383787603932956339355262418413964
+t= 9 max_R= 5 checked=   17 min_scaled_margin=15943228725860933743432606754127950805
+t=10 max_R= 5 checked=   26 min_scaled_margin=20528744936746946199611339757590360669
+t=11 max_R= 4 checked=   34 min_scaled_margin=26136486422272091542451914291918591797
+t=12 max_R= 4 checked=   48 min_scaled_margin=31618226899119846844876987519140887541
+t=13 max_R= 4 checked=   60 min_scaled_margin=37726713972396670699979942238864967051
+t=14 max_R= 4 checked=   79 min_scaled_margin=43768389538555810665399397924799720740
+t=15 max_R= 4 checked=   97 min_scaled_margin=48409499517511607018534483079471818591
+t=16 max_R= 4 checked=  123 min_scaled_margin=52721324425340372912884867079366392328
+t=17 max_R= 4 checked=  147 min_scaled_margin=57033095276361458977102928092644210244
+t=18 max_R= 4 checked=  180 min_scaled_margin=61344810060587409126896519841400540338
+t=19 max_R= 4 checked=  212 min_scaled_margin=65656482226597185730892380879214989743
+t=20 max_R= 4 checked=  254 min_scaled_margin=69968125773085095708263183696669258154
+t=21 max_R= 4 checked=  294 min_scaled_margin=74279751349704158160363710416256351689
+t=22 max_R= 4 checked=  345 min_scaled_margin=78591366110009577562043694411849281930
+t=23 max_R= 4 checked=  395 min_scaled_margin=82902974546112244154918867608477212840
+t=24 max_R= 4 checked=  457 min_scaled_margin=87214579361995234207048351569414801204
+t=25 max_R= 4 checked=  517 min_scaled_margin=91526182138683838127585210358760565040
+t=26 max_R= 3 checked=    0 min_scaled_margin=None
+t=27 max_R= 3 checked=    0 min_scaled_margin=None
+t=28 max_R= 3 checked=    0 min_scaled_margin=None
+t=29 max_R= 3 checked=    0 min_scaled_margin=None
+t=30 max_R= 3 checked=    0 min_scaled_margin=None
+t=31 max_R= 3 checked=    0 min_scaled_margin=None
+t=32 max_R= 3 checked=    0 min_scaled_margin=None
+t=33 max_R= 3 checked=    0 min_scaled_margin=None
+t=34 max_R= 3 checked=    0 min_scaled_margin=None
+t=35 max_R= 3 checked=    0 min_scaled_margin=None
+t=36 max_R= 3 checked=    0 min_scaled_margin=None
+t=37 max_R= 3 checked=    0 min_scaled_margin=None
+t=38 max_R= 3 checked=    0 min_scaled_margin=None
+t=39 max_R= 3 checked=    0 min_scaled_margin=None
+t=40 max_R= 3 checked=    0 min_scaled_margin=None
+t=41 max_R= 3 checked=    0 min_scaled_margin=None
+t=42 max_R= 3 checked=    0 min_scaled_margin=None
+t=43 max_R= 3 checked=    0 min_scaled_margin=None
+t=44 max_R= 3 checked=    0 min_scaled_margin=None
+t=45 max_R= 3 checked=    0 min_scaled_margin=None
+t=46 max_R= 3 checked=    0 min_scaled_margin=None
+t=47 max_R= 3 checked=    0 min_scaled_margin=None
+t=48 max_R= 3 checked=    0 min_scaled_margin=None
+t=49 max_R= 3 checked=    0 min_scaled_margin=None
+t=50 max_R= 3 checked=    0 min_scaled_margin=None
+t=51 max_R= 3 checked=    0 min_scaled_margin=None
+t=52 max_R= 3 checked=    0 min_scaled_margin=None
+t=53 max_R= 3 checked=    0 min_scaled_margin=None
+t=54 max_R= 3 checked=    0 min_scaled_margin=None
+t=55 max_R= 3 checked=    0 min_scaled_margin=None
+t=56 max_R= 3 checked=    0 min_scaled_margin=None
+PASS: t=2..56 (t=4 handled analytically); nonsingle-defect representatives checked: 3312

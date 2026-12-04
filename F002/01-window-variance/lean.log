@@ -1,0 +1,53 @@
+WindowVariance.lean:50:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WindowVariance.lean:50:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WindowVariance.lean:56:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+WindowVariance.lean:56:2: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WindowVariance.lean:56:6: warning: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'GoldbachWindowVariance.odd_residue_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.odd_residue_gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.simultaneous_residue' depends on axioms: [propext, Quot.sound]
+'GoldbachWindowVariance.weighted_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.local_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.covariance_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+WindowVariance.lean:72:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WindowVariance.lean:72:29: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+WindowVariance.lean:120:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WindowVariance.lean:120:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'GoldbachWindowVariance.local_gcd_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.period_kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.bernoulli_period_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachWindowVariance.range_gap_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+WindowVariance.lean:136:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+WindowVariance.lean:148:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'GoldbachWindowVariance.crt_pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+WindowVariance.lean:163:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+WindowVariance.lean:163:2: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'GoldbachWindowVariance.crt_count_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\draftnotice}{\noindent\textbf{Research manuscript, version 0.1.} AI-generated mathematical derivation and AI-assisted compilation; independent human review and comprehensive priority search pending. Not peer reviewed. Not a claim to solve Goldbach.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Exact Fourier extremizers of periodic doubling orbits}
+\author{ShakeCrane research collection\\\small AI-generated research manuscript}
+\date{4 December 2026}
+\begin{document}\maketitle
+\draftnotice
+\begin{abstract}For the uniform measure on a complete orbit of powers of two modulo $2^t-1$, we determine the nontrivial Fourier coefficient of largest modulus and classify all extremizers. An analytic argument treats large periods, while an integer interval certificate treats the remaining finite range. We obtain a uniform sharp gap and a two-term asymptotic for the minimum gap.\end{abstract}
+\section{Setup and main results}
+Put $Q_t=2^t-1$, $e(x)=\exp(2\pi i x)$, and, for $t\ge2$ and $1\le a<Q_t$,
+\[
+ z_j=e(a2^j/Q_t),\quad m=\frac1t\sum_{j=0}^{t-1}z_j,\quad
+ G=t(1-|m|^2),\quad S=t(1-m),\quad D=\Re S.
+\]
+The sums count slots, including repetitions of a shorter primitive orbit. The binary expansion of $a/Q_t$ is periodic with the $t$-bit word for $a$; multiplication by two rotates the word. All-zero and all-one words are excluded.
+
+\begin{theorem}
+For every $t\ge2$, $G(t,a)\ge3/2$, with equality precisely when $t=2$. The minimum over nonzero frequencies is $G(t,1)$, attained exactly at $a\equiv\pm2^j\pmod{Q_t}$, together with $a=5,10$ when $t=4$. If
+\[
+ C=\sum_{k\ge1}(1-e(2^{-k})),
+\]
+then the minimum is $2\Re C-|C|^2/t+O(2^{-t})$ as $t\to\infty$.
+\end{theorem}
+The all-period classification uses the accompanying finite computation. The uniform bound and large-period result are purely analytic.
+
+\section{Uniform bound and binary runs}
+The variance identity gives $G=\sum_j|z_j-m|^2$. Choose a slot maximizing $d_j=\|a2^j/Q_t\|_{\mathbb R/\mathbb Z}$. It is positive. Since $d_{j+1}=\min(2d_j,1-2d_j)$, maximality implies $d_j\ge1/3$. Consequently $|z_{j+1}-z_j|^2=|1-z_j|^2\ge3$. The two slots are distinct as indices, and
+\[
+ |z_j-m|^2+|z_{j+1}-m|^2\ge\tfrac12|z_j-z_{j+1}|^2.
+\]
+If $t>2$, equality in $G\ge3/2$ would force every remaining $z_k=m$, hence $|m|=1$, a contradiction. At $t=2$, the primitive cube roots sum to $-1$, giving equality.
+
+Call a word single-defect if it has exactly one zero or exactly one one. Let $R$ be its number of cyclic bit changes. Each change starts with $01$ or $10$, so the corresponding real loss is at least one and $D\ge R$. The number $R$ is positive and even. A nonsingle-defect word with $R=2$ has two runs of length at least two; at the changes the first three bits are $011$ and $100$, hence the distances are at least $3/8$. The immediately preceding slots have distances at least $3/16$, since $\|2x\|\le2\|x\|$. These four slots are distinct, giving
+\[
+ D\ge2(1-\cos(3\pi/4))+2(1-\cos(3\pi/8))>4.
+\]
+For $R\ge4$ the same conclusion with weak inequality follows from $D\ge R$. Thus $D\ge4$ for every nonsingle-defect word.
+
+\section{Converting real loss to modulus loss}
+Squaring permutes the slots, so $m=t^{-1}\sum z_j^2$ and
+\[
+ m-m^2=t^{-1}\sum_j(z_j-m)^2,\qquad
+ |m|\,|1-m|\le G/t.
+\]
+Also $G=2D-|S|^2/t$. For $G<t$ it follows that
+\[
+ |S|^2/t\le G^2/(t-G),\qquad D\le Gt/[2(t-G)].
+\]
+In particular, $D\ge4$ implies $G\ge8t/(t+8)$, including the case $G=t$.
+
+For $a=1$, put $c=\Re C$. The normalized angles give
+\[
+ S_t=\sum_{k=1}^t(1-e(2^{-k}/(1-2^{-t}))),\qquad
+ |S_t-C|\le4\pi2^{-t}.
+\]
+Indeed the sum of the angle differences is $2\pi2^{-t}$ and the omitted tail is bounded by the same quantity. Furthermore $D_t\le c+2\pi2^{-t}$ and
+\[
+ c\le4-\frac{\sqrt2}{2}+\frac{\pi^2}{96}<3.4.
+\]
+This last bound follows by taking the first three terms exactly and bounding the remaining terms by $2\pi^2 4^{-k}$. Thus $G(t,1)<7$ for $t\ge8$. For $t\ge57$, any competing frequency with $G\le G(t,1)$ satisfies $D<7t/[2(t-7)]<4$, and is single-defect. All such words have the same modulus by rotation and conjugation. Since $|S_t|,|C|\le2\pi$, the stated asymptotic follows from $G(t,1)=2\Re S_t-|S_t|^2/t$, with error at most $8\pi2^{-t}+16\pi^2 2^{-t}/t$.
+
+\section{Finite certificate and exceptional period}
+At $t=4$, the orbit $\{1,2,4,8\}$ modulo 15 has ordered nonzero differences consisting exactly of all nonzero residues except 5 and 10. Its squared sum modulus is therefore $4-1-(-1)=4$. The repeated orbit $\{5,10\}$ also gives squared modulus 4, whereas the orbit $\{3,6,9,12\}$ gives 1. Conjugation covers the remaining orbit. At $t=2,3$ all nonconstant words are single-defect.
+
+For the remaining periods $t\le56$, the script \texttt{certificate.py} supplies a reproducible integer interval comparison. Write $B=10^{18}$. Machin's identity and alternating arctangent sums bracket $\pi$ with interval width below $1/B$. Reflection to $[0,\pi]$ and downward integer rounding give an angle error below $2/B$. The sine and cosine Taylor recurrences through 20 terms have per-term scaled rounding error at most 6 (after the first rounded term the cosine recurrence ratio is at most $5/6$, and the sine ratio is at most $1/2$). The remainder is bounded by $4^{40}/40!$ or $4^{41}/41!$, respectively. Thus an enclosure of radius $1000/B$ for each component is conservative. Summing component intervals and squaring yields lower and upper bounds for the squared sum modulus.
+
+If $L$ is the integer lower bound on $B^2|\sum z_j(t,1)|^2$, a competitor must satisfy
+\[
+ D\le \frac{t(t^2 B^2-L)}{2L}.
+\]
+Because $R\le D$, it suffices to enumerate positive compositions of $t$ into even $R$ not exceeding this bound, modulo cyclic rotation and bit complement; if the bound is below 4, nonsingle-defect words are already excluded. The script tests that every retained nonsingle-defect representative has strictly smaller upper squared modulus than the single-defect lower bound. The archived run reports 3312 representatives, with all comparisons strict. This finite step is a rigorous computational certificate, not a Lean formalization.
+
+\section{Consequences and scope}
+For an arbitrary odd modulus $q$ and a nonzero residue $a$, reduce the denominator to $d=q/\gcd(a,q)>1$ and take $t=\operatorname{ord}_d(2)$. Since $d\mid Q_t$, the orbit embeds in the orbit at modulus $Q_t$ with numerator $(a/\gcd(a,q))Q_t/d$. Equality in the extremal bound forces $d=Q_t$ and a signed power-of-two frequency; the period-four exception has primitive period two and cannot occur in this reduced-order formulation. A proper denominator with order $t$ has gap at least $8t/(t+8)$.
+
+For convolution by the uniform measure on the $t$ powers modulo $Q_t$, the mean-zero $L^2$ operator norm is exactly $\sqrt{1-G(t,1)/t}$. This follows by diagonalizing on characters. No assertion about binary Goldbach or an improvement of Linnik's global theorem is made.
+
+\section{Prior work and verification}
+Pintz and Ruzsa study lacunary sums in Linnik's approximation \cite{pintz}; ergodic optimization for doubling maps and trigonometric potentials is also closely related. The exact finite-period modulus classification above is a candidate contribution, not an established priority claim. The related cycle-walk literature \cite{hough} should be checked in detail. The companion \texttt{Core.lean} checks five finite abstract ingredients, not the binary run classification, concrete orbit bridge, analytic limit, or complete certificate. Independent mathematical review is outstanding.
+
+\begin{thebibliography}{9}
+\bibitem{pintz} J. Pintz and I. Z. Ruzsa, On Linnik's approximation to Goldbach's problem I, Acta Arith. 109 (2003), 169--194. \href{https://doi.org/10.4064/aa109-2-6}{doi:10.4064/aa109-2-6}.
+\bibitem{hough} R. Hough, Mixing and cut-off in cycle walks, Electron. J. Probab. 22 (2017). \href{https://arxiv.org/abs/1512.00571}{arXiv:1512.00571}.
+\end{thebibliography}\end{document}

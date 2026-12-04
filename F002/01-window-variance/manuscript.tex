@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\draftnotice}{\noindent\textbf{Research manuscript, version 0.1.} AI-generated mathematical derivation and AI-assisted compilation; independent human review and comprehensive priority search pending. Not peer reviewed. Not a claim to solve Goldbach.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Sharp window variance of the Goldbach singular series}
+\author{ShakeCrane research collection\\\small AI-generated research manuscript}
+\date{4 December 2026}
+\begin{document}\maketitle
+\draftnotice
+\begin{abstract}For the normalized binary Goldbach singular series, we compute the limiting variance of a translated window of arbitrary integer length. The covariance expansion yields a sharp supremum and infimum over lengths, a disconnected range closure, a limiting distribution for the variance as a function of length, and an explicit finite-sample error bound. The statements concern the singular series rather than the actual number of prime representations.\end{abstract}
+\section{Definitions and covariance formula}
+Let $b(d)=\prod_{p\mid d}(p-2)^{-1}$ for odd squarefree $d$ (including $b(1)=1$), and let $b(d)=0$ otherwise. Define
+\[
+ C=\prod_{p>2}(1-(p-1)^{-2}),\qquad W(n)=C\sum_{d\mid n}b(d).
+\]
+This is the even-target binary Goldbach singular series divided by two. For $X,H$ positive integers put
+\[
+ V_X(H)=X^{-1}\sum_{m=1}^X
+ \left(\sum_{j=1}^H(W(m+j)-1)\right)^2.
+\]
+\begin{theorem}
+For every $H\ge1$, $V(H)=\lim_{X\to\infty}V_X(H)$ exists and equals
+\[
+ C^2\sum_{d,e\ge1}b(d)b(e)\frac{r_g(g-r_g)}{de},
+ \quad g=\gcd(d,e),\quad r_g=H\bmod g.
+\]
+\end{theorem}
+For $N_d(m)=\#\{1\le j\le H:d\mid m+j\}$, average over the full $\operatorname{lcm}(d,e)$ period. Write $H=gq+r$ with $0\le r<g$. The two congruences $m\equiv-j\bmod d$ and $m\equiv-k\bmod e$ are compatible exactly when $j\equiv k\bmod g$, in which case there is one residue in the full period. The number of compatible ordered pairs is $(g-r)q^2+r(q+1)^2$. Subtracting $H^2/(de)$ from the resulting average product gives
+\[
+ \operatorname{Cov}(N_d,N_e)=r(g-r)/(de).
+\]
+To pass from finite divisor sums to $W$, note
+\[
+ A=\sum_d b(d)/d=\prod_{p>2}(1+b(p)/p)=1/C,
+\]
+and $\sum_{d,e}b(d)b(e)/\operatorname{lcm}(d,e)<\infty$ by the Euler product whose local factor is $1+2b(p)/p+b(p)^2/p=1+O(p^{-2})$. The truncated tail $W-W_T$ has mean square on $[1,X]$ bounded by $C^2\sum_{d,e>T}b(d)b(e)/\operatorname{lcm}(d,e)$, uniformly in $X$, by counting multiples. For fixed $H$, the window tail mean square is at most $H^2(X+H)/X$ times that bound by Cauchy--Schwarz. Centering at the truncated mean and taking $T\to\infty$ proves convergence. The covariance series itself is dominated by the convergent Euler product with local factor $1+2b(p)/p+b(p)^2$, using $r(g-r)\le g^2/4$.
+
+\section{Sharp extrema}
+Set
+\[
+ K=C^2\prod_{p>2}(1+2b(p)/p+b(p)^2)
+ =\prod_{p>2}\left(1+\frac{p+1}{(p-1)^3}\right).
+\]
+The local identity follows by multiplying by $C_p^2=(1+b(p)/p)^{-2}$ and subtracting one. Since $g$ is odd, $0\le r_g(g-r_g)\le(g^2-1)/4$. Consequently $0\le V(H)\le M=(K-1)/4$.
+
+Let $P_y=\prod_{3\le p\le y}p$. For $H_y=(P_y-1)/2$, every odd divisor $g$ of $P_y$ has remainder $(g-1)/2$, attaining the upper bound. For $H=P_y$, the same remainders vanish. Dominated convergence proves
+\[
+ \sup_{H\ge1}V(H)=M,\qquad \inf_{H\ge1}V(H)=0.
+\]
+Neither endpoint is attained: for any finite $H$, the term $d=e=p$ with prime $p>2H+1$ has positive coefficient and strictly intermediate remainder loss.
+
+For either approximating sequence, the error from the appropriate endpoint is at most
+\[
+ \frac{K}{4}\sum_{p>y}\frac{b(p)^2}{1+2b(p)/p+b(p)^2}
+ \le \frac{K}{4(y-2)}\quad(y\in\mathbb Z,\ y\ge3).
+\]
+This is obtained by summing the upper envelope over pairs whose gcd has a prime exceeding $y$, then applying the union bound in the corresponding product measure.
+
+\section{Random modulus and a gap in the range}
+Group the covariance series by the gcd. Its coefficient is
+\[
+ A(g)=J\prod_{p\mid g}\frac1{(p-1)^4-1},\qquad
+ J=\prod_{p>2}(1-(p-1)^{-4})
+\]
+on odd squarefree $g$. Indeed the local gcd-inclusion factor is
+$C_p^2b(p)^2/p^2=(p-1)^{-4}$ and the complementary factor is
+$C_p^2(1+2b(p)/p)=1-(p-1)^{-4}$.
+Thus $A(g)$ is the law of a random finite squarefree integer $G$, with independent prime inclusions of probability $(p-1)^{-4}$. Finiteness holds almost surely by summability. In particular $\mathbb E G^2=K$ and
+\[
+ V(H)=\mathbb E[(H\bmod G)(G-(H\bmod G))].
+\]
+Averaging over a complete period of $g$ gives $(g^2-1)/6$. Dominated convergence therefore yields
+\[
+ \lim_{L\to\infty}L^{-1}\sum_{H=1}^L V(H)=(K-1)/6.
+\]
+Moreover $A(3)=J/15$. If $3\mid H$, then $V(H)\le M-2J/15$, whereas if $3\nmid H$, then $V(H)\ge2J/15$. These bands are separated even without numerical computation. Indeed
+$J\ge1-\sum_{k\ge1}(2k)^{-4}\ge11/12$.
+For $K$, isolate $p=3$ and use $\log(1+x)\le x$ and
+\[
+ \sum_{k\ge2}\left(\frac1{4k^2}+\frac1{4k^3}\right)\le1/4.
+\]
+(The bound follows by retaining $k=2$ and integrating the remainder from 2.) Hence $K\le(3/2)e^{1/4}\le31/16$, where the last inequality follows by a geometric majorant for the exponential tail. It follows that no $V(H)$ belongs to the nonempty interval $(15/64-11/90,11/90)$. The range closure is disconnected. 
+
+Uniform convergence of the series in $g$ (dominated by $A(g)g^2/4$) extends $V$ continuously to $\prod_{p>2}\mathbb Z/p\mathbb Z$. By CRT, integers are dense, and the range closure equals the image of this compact space. Uniform distribution on every finite prime product and uniform approximation give a limiting distribution of $V(H)$ as $H$ ranges over the positive integers; the two separated bands have masses $1/3$ and $2/3$. No claim about finer support or absolute continuity is made.
+
+\section{Uniform finite-sample estimate}
+\begin{theorem}
+For all integers $X,H\ge1$, writing $D=X+H$ and $L=1+\log D$, one has
+$|V_X(H)-V(H)|\le107H^2L^2/X$.
+\end{theorem}
+Let $a(n)=1/n$ for odd $n$ and zero otherwise. For a multiplicative $u$ supported on odd squarefree integers with $u(1)=1$, write $u=a*h$. The local factors are $h(p)=u(p)-1/p$, $h(p^2)=-u(p)/p$, and zero thereafter. For $U=\sum_n|h(n)|<\infty$, convolution yields
+\[
+ \sum_{n\le D}u(n)\le U L,\qquad
+ \sum_{n>D}u(n)/n\le2U/D
+\]
+for nonnegative $u$. Indeed the inner harmonic sum is bounded by $L$, and the inner tail of $\sum m^{-2}$ by $2k/D$ when summing terms with $m>D/k$.
+
+For $u=b$, $U_b=\prod_{p>2}(1+3/[p(p-2)])\le e^{3/2}<5$. For $u=c$ defined by $c(p)=p/[(p-1)(p-2)]$ on odd primes, $U_c=\prod_{p>2}(1+(4p-2)/[p(p-1)(p-2)])\le e^{5/2}<13$. Both follow from $\sum_{n\ge3,\ n\text{ odd}}1/[n(n-2)]=1/2$ by telescoping and $(4p-2)/(p-1)\le5$.
+
+On the support of $b$,
+\[
+ \sum_e b(e)/\operatorname{lcm}(d,e)
+ =\frac A d\prod_{p\mid d}\frac p{p-1}.
+\]
+Therefore the double tail where $d>D$ or $e>D$ is at most $4AU_c/D$ after multiplication by $b(d)$. For $m+j\le D$, the divisor sum has no terms $d>D$. Each compatible congruence pair has empirical density differing from its full-period density by at most $1/X$; incompatible pairs contribute zero. Thus the empirical second cross moment differs from its limit by at most $C^2U_b^2 L^2/X+4CU_c/D$. Each first moment differs from one by at most $CU_bL/X+2CU_b/D$. Expanding the centered window square and summing over $H^2$ pairs proves the assertion, since $C\le1$, $D\ge X$, $L\ge1$, and $25+10+52+20=107$. In particular convergence is uniform for $H=o(\sqrt X/\log X)$ with $H\le X$.
+
+\section{Prior work and reproducibility}
+Singular series averages and Goldbach numbers in short intervals have a substantial literature \cite{languasco,goldston}. The variance formula may also be obtainable by standard almost-periodic or Ramanujan-expansion methods. The proposed contribution is the combined exact window law, sharp extrema and range structure. Priority has not been established. Exact rational tests and twelve checked Lean declarations plus a supporting lemma are included; the infinite analytic passages and full main theorem remain unformalized. The results do not bound actual prime-pair counts.
+
+\begin{thebibliography}{9}
+\bibitem{languasco} A. Languasco, A singular series average and Goldbach numbers in short intervals, Acta Arith. (1998). \href{https://research.unipd.it/handle/11577/122139}{Bibliographic record}.
+\bibitem{goldston} D. A. Goldston and A. I. Suriajaya, The error term in the Ces\`aro mean of the prime pair singular series, J. Number Theory (2021). \href{https://doi.org/10.1016/j.jnt.2021.03.004}{doi:10.1016/j.jnt.2021.03.004}.
+\end{thebibliography}\end{document}

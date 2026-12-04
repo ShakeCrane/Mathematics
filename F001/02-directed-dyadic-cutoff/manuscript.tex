@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\draftnotice}{\noindent\textbf{Research manuscript, version 0.1.} AI-generated mathematical derivation and AI-assisted compilation; independent human review and comprehensive priority search pending. Not peer reviewed. Not a claim to solve Goldbach.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Cutoff for directed dyadic random walks on Mersenne cycles}
+\author{ShakeCrane research collection\\\small AI-generated research manuscript}
+\date{4 December 2026}
+\begin{document}\maketitle
+\draftnotice
+\begin{abstract}We give a candidate proof of total-variation cutoff for the positive dyadic walk on $\mathbb Z/(2^t-1)\mathbb Z$, with critical time $t\log t/(2c)$, where $c=\sum_{r\ge1}(1-\cos(2\pi/2^r))$. The argument uses cyclic binary run counting for the upper bound and a Fourier test statistic for the lower bound. The result concerns all Mersenne moduli and does not impose symmetry or laziness.\end{abstract}
+\section{Model and statement}
+For $t\ge2$, let $Q=2^t-1$, let $\mu$ be uniform on $1,2,\ldots,2^{t-1}$ (powers of two), and let $u$ be uniform on $\mathbb Z/Q\mathbb Z$. Write $e(x)=e^{2\pi i x}$ and
+\[
+ m(a)=t^{-1}\sum_{j=0}^{t-1}e(a2^j/Q),\quad S(a)=t(1-m(a)),\quad D(a)=\Re S(a).
+\]
+Set $c=\sum_{r\ge1}(1-\cos(2\pi/2^r))>0$.
+\begin{theorem}
+For each fixed $0<\varepsilon<1$,
+\[
+ \left\|\mu^{*\lceil(1+\varepsilon)t\log t/(2c)\rceil}-u\right\|_{\rm TV}\to0,\qquad
+ \left\|\mu^{*\lfloor(1-\varepsilon)t\log t/(2c)\rfloor}-u\right\|_{\rm TV}\to1.
+\]
+\end{theorem}
+
+\section{Fourier inequality}
+For $z_j=e(a2^j/Q)$, squaring permutes the slots, giving
+$m-m^2=t^{-1}\sum_j(z_j-m)^2$. Thus $|m||1-m|\le1-|m|^2$.
+Put $G=t(1-|m|^2)$. As $G=2D-|S|^2/t$, the inequality gives
+$2D\le Gt/(t-G)$ when $G<t$. Rearrangement, also valid when $m=0$, yields
+\begin{equation}\label{spectral}
+ |m(a)|^2\le (1+2D(a)/t)^{-1}.
+\end{equation}
+
+\section{Upper bound by marked changes}
+Every nonzero residue corresponds to a unique nonconstant cyclic $t$-bit word. A change is a slot whose first two bits differ, and the number $R$ of changes satisfies $D\ge R$ because each such coordinate is in $[1/4,3/4]$. Fix an integer $L\ge2$ and mark a change if its forward distance to the next change is at least $L$. Let $K$ be the number of marks. At a mark the binary coordinate has distance to an integer at least $1/2-2^{-L}$. The distance $r$ slots before it is at least $(1/2-2^{-L})/2^r$. Consecutive marks have forward separation at least $L$, so their backward windows of length $L$ are disjoint. Hence
+\[
+ D\ge K c_L,\quad c_L=\sum_{r=0}^{L-1}
+ (1-\cos(2\pi(1/2-2^{-L})2^{-r})).
+\]
+The bound $2\pi^2 4^{-r}$ and dominated convergence give $c_L\to c$. If $K=0$, every gap between changes is less than $L$, whence $R>t/L$.
+
+For $K\ge1$, the number of words with given $R,K$ is at most $2t^K(2L)^R$. Indeed choose marked positions, order them cyclically, distribute the $R-K$ unmarked changes preceding them by a weak composition (at most $2^R$ possibilities), specify their backward gaps (each less than $L$), and specify one bit. The data determine the word; invalid codes only enlarge the count.
+
+Let $k=\lceil(1+\varepsilon)t\log t/(2c)\rceil$. Choose small $\eta,\delta>0$ and then large $L$ so that
+\[
+ A=(1+\varepsilon)(1-\eta)(1-\delta)c_L/c>1,\quad
+ B=(1+\varepsilon)(1-\eta)\delta/c>0.
+\]
+For $D\le\eta t$, use $\log(1+2D/t)\ge2(1-\eta)D/t$ in \eqref{spectral}. Since $D\ge(1-\delta)c_LK+\delta R$, we have $|m|^{2k}\le t^{-AK-BR}$. Summing the count bound for $K,R\ge1$ gives
+\[
+ \sum |m|^{2k}\le
+ 2\sum_{K\ge1}t^{-(A-1)K}\sum_{R\ge1}(2L t^{-B})^R=o(1).
+\]
+The words with $D>\eta t$ contribute at most $2^t(1+2\eta)^{-k}=o(1)$. The words with $K=0$ obey the same bound with $\eta$ replaced by $1/L$. By Parseval and Cauchy--Schwarz,
+$\|\mu^{*k}-u\|_{\rm TV}\le\tfrac12(\sum_{a\ne0}|m(a)|^{2k})^{1/2}\to0$.
+
+\section{Lower bound by a Fourier statistic}
+Let $k=\lfloor(1-\varepsilon)t\log t/(2c)\rfloor$ and
+$F(x)=\sum_{j=0}^{t-1}e(2^jx/Q)$. Under $\mu^{*k}$ its expectation is $tm(1)^k$, while under $u$ its expectation is zero and its second moment is $t$. The dyadic angle comparison gives $D(1)=c+O(2^{-t})$ and $|S(1)|\le2\pi$, so
+\[
+ \log|m(1)|^2=-2c/t+O(t^{-2}),\qquad
+ |\mathbb E_{\mu^{*k}}F|^2=t^{1+\varepsilon}(1+o(1)).
+\]
+For two frequencies $2^u,2^v$, let $w_{j,u}=1-e(2^{j+u}/Q)$.
+Expanding the product gives
+\[
+ S(2^u-2^v)=S(1)+\overline{S(1)}
+ -\sum_j w_{j,u}\overline{w_{j,v}}.
+\]
+For $d=(v-u)\bmod t$ in $[1,t-1]$, use
+$|w_{j,0}|\le4\pi2^{j-t}$, split at $t-d$, and sum geometric series:
+\[
+ \sum_j|w_{j,0}w_{j,d}|
+ \le(16\pi^2/3)(2^{-d}+2^{-(t-d)}).
+\]
+It follows that
+\[
+ m(2^u-2^v)=|m(1)|^2+
+ O(t^{-1}2^{-\min(d,t-d)}+t^{-2}).
+\]
+For $\min(d,t-d)\ge H=\lceil3\log_2\log t\rceil$, division by $|m(1)|^2$ gives relative error $o((t\log t)^{-1})$. Raising to the $k$th power preserves relative error $o(1)$, including complex errors by the binomial inequality. There are at most $t(2H+1)$ ordered near pairs including the diagonal, each contributing at most one in magnitude to the second moment of $F$. The remaining pairs contribute at most $t^2|m(1)|^{2k}(1+o(1))$ in real part. Therefore
+\[
+ \operatorname{Var}_{\mu^{*k}}F=o(|\mathbb EF|^2)+O(tH)
+ =o(|\mathbb EF|^2).
+\]
+The event $|F|\ge|\mathbb E_{\mu^{*k}}F|/2$ has probability $1-o(1)$ under $\mu^{*k}$ by Chebyshev's inequality, and probability at most $4t/|\mathbb EF|^2=o(1)$ under $u$. This proves the lower bound.
+
+\section{Relation to earlier work}
+Hough \cite{hough} obtains the same leading constant in a closely related symmetric lazy cycle walk. Our formulation is the directed, nonlazy walk on all Mersenne moduli. The second-moment and clustering techniques are related; the extent of a genuinely new contribution requires a full comparison with that paper and subsequent literature. No claim of first discovery of the constant is made. The accompanying Lean file verifies three finite auxiliary lemmas only; the cutoff theorem remains an independently unreviewed paper proof.
+
+\begin{thebibliography}{9}
+\bibitem{hough} R. Hough, Mixing and cut-off in cycle walks, Electron. J. Probab. 22 (2017), \href{https://doi.org/10.1214/17-EJP108}{doi:10.1214/17-EJP108}; \href{https://arxiv.org/abs/1512.00571}{arXiv:1512.00571}.
+\end{thebibliography}\end{document}

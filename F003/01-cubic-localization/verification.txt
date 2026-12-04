@@ -1,0 +1,26 @@
+Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; lean Rigidity.lean exit 0
+'CubicLocalRigidity.moment_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.moment_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.taylor_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.local_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.pell_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.pell_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.pell_centered_square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.cube_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.cube_linear_gap_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.cube_rigidity_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_cube_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.lean:220:7: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Rigidity.lean:220:7: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CubicLocalRigidity.pairIndex_complete' depends on axioms: [propext, Quot.sound]
+'CubicLocalRigidity.sharp_pair_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_distinct_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_center_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicLocalRigidity.sharp_quantitative_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+2edea12f076e340242db8fe28f57950be3b71c93dd596d16360e41140126551d  /tmp/goldbach-GB-b26384bbb6-g1-cdff34_l/Rigidity.lean

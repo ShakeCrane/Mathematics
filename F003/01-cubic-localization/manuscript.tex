@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\draftnotice}{\noindent\textbf{Research manuscript, version 0.1.} AI-generated mathematical derivation and AI-assisted compilation; independent human review and comprehensive priority search pending. Not peer reviewed. Not a claim to solve Goldbach.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\title{Sharp localization thresholds for four-term cubic collisions}
+\author{ShakeCrane research collection\\\small AI-generated research manuscript}
+\date{4 December 2026}
+\begin{document}\maketitle
+\draftnotice
+\begin{abstract}We show that equality of two four-term sums of an integral cubic polynomial in a short centered interval forces equality of the linear sums below an explicit radius. For pure cubes the sharp asymptotic lower-limit threshold for unequal-linear-sum collisions is $\sqrt{3/2}$ times the square root of the center. An explicit family attains this threshold even under eight-way distinctness and cross-side pair separation restrictions.\end{abstract}
+\section{Introduction and definitions}
+We consider equal sums of four values on either side, rather than Sidon collisions of two values. The additional requirement that the sums of the arguments differ is essential. For integers $N>0$ and $H\ge0$, a collision consists of two ordered quadruples of positive integers $x,y$ in $[N-H,N+H]$ with equal sums of cubes. Call a collision separated if the linear sums differ, all eight arguments are distinct, and for every $i<j$ and $k<\ell$,
+\[
+ x_i+x_j\ne y_k+y_\ell,\qquad x_i^2+x_j^2\ne y_k^2+y_\ell^2.
+\]
+Let $R(N)$ be the minimum integer radius permitting a separated collision, with value $+\infty$ if none exists.
+
+\section{A general cubic rigidity bound}
+\begin{theorem}
+Let $P(X)=aX^3+bX^2+cX+d$ have integer coefficients and $a\ne0$. If
+\[
+ |3aN^2+2bN+c|>4|3aN+b|H^2+8|a|H^3,
+\]
+then equality of two four-term sums of $P$-values in $[N-H,N+H]$ implies equality of the sums of the arguments.
+\end{theorem}
+\begin{proof}
+Write $x_i=N+u_i$, $y_i=N+v_i$, and $S_j=\sum_i u_i^j-\sum_i v_i^j$. Taylor expansion gives
+\[
+ (3aN^2+2bN+c)S_1+(3aN+b)S_2+aS_3=0.
+\]
+As $|u_i|,|v_i|\le H$, we have $|S_2|\le4H^2$ and $|S_3|\le8H^3$. If $S_1\ne0$ then $|S_1|\ge1$, contradicting the assumed inequality.
+\end{proof}
+
+\section{Sharp pure-cube threshold}
+\begin{theorem}
+\[
+ \liminf_{N\to\infty}\frac{R(N)}{\sqrt N}=\sqrt{\frac32}.
+\]
+The same equality holds when the eight-way distinctness and pair-separation restrictions are removed, retaining unequal linear sums.
+\end{theorem}
+\begin{proof}
+For every integer $x$, $x^3\equiv x\pmod6$ because $x(x-1)(x+1)$ is divisible by six. Consequently $S_1$ for an equal-cube collision is a multiple of six. If it is nonzero, the Taylor identity and the bounds above imply
+\[
+ 18N^2\le12NH^2+8H^3.
+\]
+For fixed $h<\sqrt{3/2}$ and $H\le h\sqrt N$, division by $N^2$ gives $18\le12h^2+8h^3/\sqrt N$, impossible for all sufficiently large $N$. This proves the lower bound even without the separation restrictions.
+
+For the upper bound, take any integer $m\ge3$ and set
+\[
+ N=6m^2+20m+19,\quad H=3m+10.
+\]
+Use the offsets from $N$
+\[
+ U=(3m,-3m,3m+10,-3m-10),\qquad V=(3,4,5,-6).
+\]
+They are all distinct, their translated arguments are positive, and they lie in the required interval. Direct calculation yields
+\[
+ S_1=-6,\qquad S_2=36m^2+120m+114=6N,\qquad S_3=0.
+\]
+Thus the cube sums agree. The pair sums of $U$ form the multiset
+$0,0,10,-10,6m+10,-6m-10$, disjoint from the pair sums of $V$, namely $7,8,-3,9,-2,-1$.
+
+For cross-side pairs, the difference of square sums of the actual arguments is
+\[
+ 2Nq+u^2+{u'}^2-v^2-{v'}^2,\quad q=u+u'-v-v'.
+\]
+The quotient of the last four terms by $N$ tends to 3, uniformly over all 36 choices of the pairs, since each $U$ offset is $\pm3m+O(1)$ and the $V$ offsets are fixed. For any pair type, $q$ is an integral affine function of $m$. If constant, the normalized square difference tends to the nonzero odd integer $2q+3$; otherwise it diverges in absolute value. Hence the square sums differ for all sufficiently large $m$. The accompanying Lean file verifies the stronger finite claim for every $m\ge3$.
+
+Finally $2H^2-3N=60m+143$, and $0<H^2/N-3/2\le9/m$ for $m\ge3$. The family therefore gives the required upper limit along an infinite sequence. Dropping the separation conditions only decreases the minimum radius; the lower bound was independent of these conditions.
+\end{proof}
+
+\section{Scope and related literature}
+The result is local and does not bound unrestricted collisions or settle a global additive-energy estimate. Short-interval Sidon questions for squares, cubes and quartics are studied by Garaev, Garayev and Konyagin \cite{garaev}. Their two-term collision setting must be distinguished from the four-term unequal-linear-sum setting here. A detailed priority search is still necessary. The elementary Taylor argument is standard; the candidate contribution is the sharp constant together with the explicit separated family. The finite polynomial identities, radius bound, distinctness and all pair inequalities were checked in Lean 4.36.0 in eighteen recorded declarations. The real limiting statement is not itself formalized. The archived exact integer tests are supplementary and do not replace the proof.
+
+\begin{thebibliography}{9}
+\bibitem{garaev} M. Z. Garaev, A. A. Garayev and S. V. Konyagin, On Sidon sets with squares, cubes and quartics in short intervals, Analysis Mathematica (2026). \href{https://doi.org/10.1007/s10476-026-00184-y}{doi:10.1007/s10476-026-00184-y}; \href{https://arxiv.org/abs/2602.08807}{arXiv:2602.08807}.
+\end{thebibliography}\end{document}

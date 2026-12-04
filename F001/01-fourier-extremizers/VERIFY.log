@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+6a0dd2da31b8c62545e5158d58b7c33ae50d75925b0ab31c248946d2223a48d4  Core.lean
+94ad80c2e29be976ec8fbac11c9149820543507e8f30b2dd8c88c1411917cfe7  certificate.py
+4462474425297422fb3f911e28b8e5a86c9fabc927c27af77731cc4c158bd3a3  PROOF.md
+'BinaryOrbitGap.centered_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryOrbitGap.centered_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryOrbitGap.moment_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryOrbitGap.exists_left_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryOrbitGap.uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

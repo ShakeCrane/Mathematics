@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the specific manuscript version; this is an unreviewed private draft collection."
+title: Mathematics — AI-generated research manuscript collection
+authors:
+  - name: ShakeCrane research collection
+version: 0.1.0
+date-released: 2026-12-04
+repository-code: https://github.com/ShakeCrane/Mathematics
