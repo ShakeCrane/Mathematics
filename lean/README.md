@@ -1,6 +1,6 @@
 # Auxiliary Lean proof library
 
-**No complete top-line theorem is claimed formalized.** These are archival sources, with original verification logs in each manuscript's support directory. They are not a unified importable library. Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Re-run each file independently in the pinned environment.
+**No complete top-line theorem is claimed formalized.** These are archival sources, with sanitized archival verification logs in each manuscript's support directory. They are not a unified importable library. Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Re-run each file independently in the pinned environment; see [reproduction instructions](../REPRODUCE.md). This package is intentionally a set of independent files, not a single imported module.
 
 | Manuscript | Source | Scope |
 |---|---|---|

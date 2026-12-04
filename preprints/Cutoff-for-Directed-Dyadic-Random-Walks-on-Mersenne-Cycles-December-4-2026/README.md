@@ -25,3 +25,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
   url = {https://github.com/ShakeCrane/Mathematics/blob/main/preprints/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/article.pdf}
 }
 ```
+
+## Relation to prior work
+
+Hough (2017), [arXiv:1512.00571v5, Theorem 6](https://arxiv.org/abs/1512.00571v5), already establishes the same leading cutoff constant for a symmetric lazy power-of-two walk on prime cycles. The present note concerns a directed nonlazy walk on Mersenne cycles. The leading constant, Fourier test-statistic technique and clustering approach are not claimed new. In the run-count proof, the gaps recorded backward from a mark are the forward distances from the preceding unmarked changes to their next changes; each is less than L. This is a model-extension candidate, not an originality-cleared theorem.

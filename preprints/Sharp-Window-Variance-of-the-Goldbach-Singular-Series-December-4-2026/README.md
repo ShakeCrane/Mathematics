@@ -25,3 +25,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
   url = {https://github.com/ShakeCrane/Mathematics/blob/main/preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf}
 }
 ```
+
+## Relation to prior work and scope
+
+The normalized weight is the even-target singular series W(n) = S(2n)/2. The exact window variance is an arithmetic-function result, not a statement about actual prime-pair counts. Standard divisor-sum and Ramanujan-correlation theory may recover the covariance identity. The proposed contribution is its sharp extrema, disconnected range and limiting law, pending priority review.

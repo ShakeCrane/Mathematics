@@ -1,7 +1,7 @@
 """Rigorous finite check of the single-defect extremizer, t=2..56.
 Uses integer arithmetic and rational Machin intervals; no float decisions.
 Run: python3 certificate.py
-Theorems 2-3 in PROOF.md justify pruning by cyclic run count.
+Sections 2-4 in ../build/source/main.tex justify pruning by cyclic run count.
 """
 from fractions import Fraction
 from math import factorial
@@ -67,7 +67,7 @@ def check():
     checked=0
     for t in range(2,57):
         if t==4:
-            print("t= 4 exact analytic exception; see PROOF.md",flush=True)
+            print("t= 4 exact analytic exception; see ../build/source/main.tex",flush=True)
             continue
         lo,_=norm_bounds(t,1)
         assert lo>0

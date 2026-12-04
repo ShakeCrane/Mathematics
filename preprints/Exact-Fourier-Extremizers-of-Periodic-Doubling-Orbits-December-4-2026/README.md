@@ -25,3 +25,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
   url = {https://github.com/ShakeCrane/Mathematics/blob/main/preprints/Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026/article.pdf}
 }
 ```
+
+## Relation to prior work and scope
+
+The exact all-period classification is computer-assisted for periods through 56; only the large-period argument and uniform bound are analytic. A fresh comparison against Hough, Pintz–Ruzsa and doubling-map optimization literature remains necessary. The finite certificate is not formalized in Lean.

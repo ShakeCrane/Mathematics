@@ -1,3 +1,4 @@
+Sanitized archival verification log (not a new run).
 Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; lean Rigidity.lean exit 0
 'CubicLocalRigidity.moment_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicLocalRigidity.moment_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -23,4 +24,4 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'CubicLocalRigidity.sharp_distinct_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicLocalRigidity.sharp_center_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubicLocalRigidity.sharp_quantitative_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
-2edea12f076e340242db8fe28f57950be3b71c93dd596d16360e41140126551d  /tmp/goldbach-GB-b26384bbb6-g1-cdff34_l/Rigidity.lean
+2edea12f076e340242db8fe28f57950be3b71c93dd596d16360e41140126551d  Rigidity.lean

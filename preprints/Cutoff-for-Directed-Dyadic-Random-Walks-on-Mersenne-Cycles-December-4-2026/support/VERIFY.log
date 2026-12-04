@@ -1,10 +1,11 @@
+Sanitized archival verification log (not a new run).
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 b611078f876553554f06a2c9626fdaabe675cafc6227c24117d026640e5272d3  Core.lean
-0100896ba300d60396e151f9d994210b2b5844d60d42fdab557824a005d56ca5  PROOF.md
+[Historical note hash 0100896ba300d60396e151f9d994210b2b5844d60d42fdab557824a005d56ca5: original research note not distributed in this snapshot; see build/source/main.tex for the manuscript.]
 7cecf583c6bdf86418bacb86aaba3fc32c6ab690e0c3cf8cd2c6cc3c229e1184  experiment.py
 'DirectedDyadic.inverse_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedDyadic.defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DirectedDyadic.power_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
-Actual compile command: LEAN_PATH set to existing dependency build/lib/lean directories; /home/shakecrane/.elan/bin/lean Core.lean
-EXIT=0 (observed process 1085057)
+Actual compile command: LEAN_PATH set to existing dependency build/lib/lean directories; lean Core.lean
+EXIT=0

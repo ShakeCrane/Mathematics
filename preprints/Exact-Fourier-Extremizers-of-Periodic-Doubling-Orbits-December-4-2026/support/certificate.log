@@ -1,6 +1,6 @@
 t= 2 max_R= 2 checked=    0 min_scaled_margin=None
 t= 3 max_R= 3 checked=    0 min_scaled_margin=None
-t= 4 exact analytic exception; see PROOF.md
+t= 4 exact analytic exception; see ../build/source/main.tex
 t= 5 max_R= 5 checked=    2 min_scaled_margin=2510268729290873074545251885982256712
 t= 6 max_R= 5 checked=    5 min_scaled_margin=4142457360426757931664938319542032285
 t= 7 max_R= 5 checked=    7 min_scaled_margin=7848794208227813970332699596327671567

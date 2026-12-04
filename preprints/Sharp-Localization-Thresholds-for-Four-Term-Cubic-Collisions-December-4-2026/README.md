@@ -25,3 +25,7 @@ Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/
   url = {https://github.com/ShakeCrane/Mathematics/blob/main/preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/article.pdf}
 }
 ```
+
+## Relation to prior work and scope
+
+[Garaev–Garayev–Konyagin (2026)](https://arxiv.org/abs/2602.08807v2) study two-versus-two collisions in a one-sided interval, with sharp leading width sqrt(38N/3). This note studies four-versus-four collisions of *unequal linear sums* in a centered interval, with half-width asymptotic sqrt(3N/2). The constants are for different problems and are not improvements of one another. The equal-linear-sum case is not settled here. Taylor expansion and the mod-six argument are standard. The auxiliary Pell declarations and experiment are historical exploration; only the later sharp family supports the manuscript threshold.
