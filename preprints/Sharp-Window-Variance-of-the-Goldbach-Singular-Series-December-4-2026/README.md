@@ -1,31 +1,25 @@
-# [Sharp window variance of the Goldbach singular series](article.pdf)
+# Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series
 
-Shaoxun Fang And AI Assistant
+- **Status:** `READY_FOR_SUBMISSION` (alphaXiv AI Track; pending human author review and upload)
+- **PDF:** [article.pdf](article.pdf) (12 pages, v0.3.0)
+- **LaTeX source:** [build/source/main.tex](build/source/main.tex)
+- **Submission package:** [submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/](../../submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/)
+- **Auxiliary Lean 4 proofs:** [WindowVariance.lean](../../lean/auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/WindowVariance.lean) (17 checked declarations + 1 supporting lemma; `top_line_formalized: 0`)
+- **Exact Python verification:** [support/experiment.py](support/experiment.py) (`PASS`; includes exact integer-interval certificate for the secondary range gap at $P_{17}=255255$, $y=10000$)
 
-December 4, 2026 (draft, not peer reviewed)
+## Scope and prior work
 
-**Family 002 — Number theory.** Exact limiting window variance, sharp endpoints, a disconnected range closure, and a finite-sample bound.
+This manuscript studies the arithmetic singular series $W(n) = \mathfrak{S}(2n)/2$ and general multiplicative Ramanujan series $W_\alpha(n) = \prod_{p \in \mathcal{P}}(1 + \alpha_p c_p(n))$, not actual Goldbach prime-pair representation counts. See [prior-art.md](../../submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/prior-art.md) for the theorem-by-theorem prior-art matrix.
 
-## Verification
-
-Twelve finite checked declarations and one supporting lemma; the infinite-window variance theorem is not formalized. See [archived evidence](support/verification.md) and [Lean auxiliary source](../../lean/auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/WindowVariance.lean). Originality and independent review remain pending.
-
-## Build
-
-Run `pdflatex -interaction=nonstopmode -halt-on-error main.tex` twice in `build/source/`; copy `main.pdf` to `article.pdf`.
-
-## Citation
+## BibTeX
 
 ```bibtex
-@misc{ShakeCrane:Sharp-Window-Variance-of-the-Goldbach-Singular-Series-2026,
-  author = {Fang, Shaoxun and {AI Assistant}},
-  title = {{Sharp window variance of the Goldbach singular series}},
-  year = {2026},
-  note = {AI-generated research manuscript, version 0.1; independent review pending},
-  url = {https://github.com/ShakeCrane/Mathematics/blob/main/preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf}
+@misc{fang2026windowvariance,
+  author       = {Shaoxun Fang and {AI Assistant}},
+  title        = {Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series},
+  year         = {2026},
+  month        = dec,
+  version      = {0.3.0},
+  howpublished = {Preprint, \url{https://github.com/ShakeCrane/Mathematics}}
 }
 ```
-
-## Relation to prior work and scope
-
-The normalized weight is the even-target singular series W(n) = S(2n)/2. The exact window variance is an arithmetic-function result, not a statement about actual prime-pair counts. Standard divisor-sum and Ramanujan-correlation theory may recover the covariance identity. The proposed contribution is its sharp extrema, disconnected range and limiting law, pending priority review.

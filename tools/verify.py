@@ -31,7 +31,7 @@ if args.experiments:
         print("Experiment:", f.relative_to(ROOT), flush=True)
         subprocess.run([sys.executable, str(f)], cwd=f.parent, check=True, timeout=180)
 if args.lean:
-    expected = {"Cutoff-for-": 3, "Exact-Fourier-": 5, "Sharp-Localization-": 18, "Sharp-Window-": 12}
+    expected = {"Cutoff-for-": 3, "Exact-Fourier-": 5, "Sharp-Localization-": 18, "Sharp-Window-": 17}
     for f in sorted((ROOT / "lean" / "auxiliary").glob("*/*.lean")):
         n = next(n for prefix, n in expected.items() if f.parent.name.startswith(prefix))
         result = subprocess.run(["lake", "env", "lean", str(f)], cwd=ROOT / "lean", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=240)

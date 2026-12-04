@@ -163,4 +163,69 @@ theorem crt_count_covariance (g d e q r : ℝ) (hd : d ≠ 0) (he : e ≠ 0) :
   <;> ring
 
 #print axioms crt_count_covariance
+
+/-- General multiplicative Ramanujan local identities: for any α ≠ 1 with c = 1 - α
+    and b = p * α / (1 - α), the exclusion weight is 1 - α², the inclusion weight is α²,
+    and the second-moment Euler factor is 1 + (p² - 1) * α². -/
+theorem general_local_identities (p α : ℝ) (hp : p ≠ 0) (hα : 1 - α ≠ 0) :
+    let c := 1 - α
+    let b := p * α / (1 - α)
+    c ^ 2 * (1 + 2 * b / p) = 1 - α ^ 2 ∧
+    c ^ 2 * (b / p) ^ 2 = α ^ 2 ∧
+    c ^ 2 * (1 + 2 * b / p + b ^ 2) = 1 + (p ^ 2 - 1) * α ^ 2 := by
+  dsimp only
+  refine ⟨by field_simp; ring, by field_simp, by field_simp; ring⟩
+
+/-- Conditional residue bound when m divides H and g = m * (2t + 1):
+    writing r = m * s gives 4 * r * (g - r) ≤ g² - m². -/
+theorem cond_div_residue_gap (m t s : ℤ) :
+    4 * (m * s) * (m * (2 * t + 1) - m * s) ≤ (m * (2 * t + 1)) ^ 2 - m ^ 2 := by
+  have h := odd_residue_gap t s
+  have hm2 : 0 ≤ m ^ 2 := sq_nonneg m
+  have hdiff : (m * (2 * t + 1)) ^ 2 - m ^ 2 - 4 * (m * s) * (m * (2 * t + 1) - m * s) =
+      4 * m ^ 2 * (t * (t + 1) - s * (2 * t + 1 - s)) := by ring
+  nlinarith
+
+/-- Exact expectation E[gcd(15, G)²] = 105/64 for the Goldbach random modulus G. -/
+theorem expected_gcd15_sq :
+    (1 + (3 ^ 2 - 1 : ℝ) / 16) * (1 + (5 ^ 2 - 1 : ℝ) / 256) = 105 / 64 := by
+  norm_num
+
+/-- Subadditivity of square root on nonnegative intervals: √b - √a ≤ √(b - a). -/
+theorem sqrt_sub_le_sqrt_sub (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) :
+    Real.sqrt b - Real.sqrt a ≤ Real.sqrt (b - a) := by
+  have h1 : 0 ≤ Real.sqrt a := Real.sqrt_nonneg a
+  have h2 : 0 ≤ Real.sqrt (b - a) := Real.sqrt_nonneg (b - a)
+  have hsq : Real.sqrt b ≤ Real.sqrt a + Real.sqrt (b - a) := by
+    rw [← Real.sqrt_sq (by linarith : 0 ≤ Real.sqrt a + Real.sqrt (b - a))]
+    apply Real.sqrt_le_sqrt
+    have : (Real.sqrt a + Real.sqrt (b - a)) ^ 2 =
+        a + (b - a) + 2 * Real.sqrt a * Real.sqrt (b - a) := by
+      nlinarith [Real.sq_sqrt ha, Real.sq_sqrt (show 0 ≤ b - a by linarith)]
+    nlinarith [mul_nonneg h1 h2]
+  linarith
+
+/-- Quadratic fiber localization: if x - Δ ≤ Qmax - W * (r - r₀)² ≤ x with W ≥ 1 and Δ ≥ 0,
+    then (r - r₀)² lies in an interval of length at most Δ. -/
+theorem quadratic_fiber_width (W r r₀ Qmax x Δ : ℝ)
+    (hW : 1 ≤ W) (hΔ : 0 ≤ Δ)
+    (hlo : x - Δ ≤ Qmax - W * (r - r₀) ^ 2)
+    (hhi : Qmax - W * (r - r₀) ^ 2 ≤ x) :
+    (Qmax - x) / W ≤ (r - r₀) ^ 2 ∧
+    (r - r₀) ^ 2 ≤ (Qmax - x + Δ) / W ∧
+    (Qmax - x + Δ) / W - (Qmax - x) / W ≤ Δ := by
+  have hWpos : 0 < W := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · rw [div_le_iff₀ hWpos]; linarith
+  · rw [le_div_iff₀ hWpos]; linarith
+  · have hsub : (Qmax - x + Δ) / W - (Qmax - x) / W = Δ / W := by ring
+    rw [hsub, div_le_iff₀ hWpos]
+    nlinarith
+
+#print axioms general_local_identities
+#print axioms cond_div_residue_gap
+#print axioms expected_gcd15_sq
+#print axioms sqrt_sub_le_sqrt_sub
+#print axioms quadratic_fiber_width
+
 end GoldbachWindowVariance

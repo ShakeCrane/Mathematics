@@ -1,13 +1,14 @@
 # Mathematics
 
-This repository contains AI-generated mathematical research manuscripts and supporting proof artifacts, credited to Shaoxun Fang And AI Assistant. It is organized after [OpenAI/math](https://github.com/openai/math), but is independent of OpenAI and Goldbach.tech.
+This repository contains AI-assisted mathematical research manuscripts, reproducible verification artifacts, and pre-submission materials, credited to Shaoxun Fang And AI Assistant. It is organized after [OpenAI/math](https://github.com/openai/math), but is independent of OpenAI and Goldbach.tech.
 
-**Research archive; not peer reviewed.** The four candidate manuscripts are grouped into three families. Full independent mathematical review and priority searches are pending. The Lean sources verify selected finite ingredients, not complete top-line results. No claim to have solved Goldbach or to have established priority is made. The credit line records human and AI participation; AI tools are not accountable human authors. No license has been selected, and journal-specific authorship and AI-disclosure requirements must be satisfied separately.
+**Research archive; not peer reviewed.** Version 0.3.0 advances the Goldbach singular-series window variance manuscript (`Family 002`) to a self-contained pre-submission candidate (`READY_FOR_SUBMISSION` for alphaXiv AI Track, pending human author sign-off), while keeping the other three manuscripts as public research notes (`RESEARCH_NOTE_ONLY`). None of the four manuscripts has a fully formalized top-line theorem (`top_line_formalized: 0`). No claim to have solved binary Goldbach is made. No license has been selected yet; venue-specific authorship and licensing requirements must be confirmed by the human author prior to upload.
 
 ## Navigating the collection
 
-- [Overview](overview.pdf): brief description of each family.
-- [Manuscript map](CONTENTS.md): papers and supporting materials.
+- [Overview](overview.pdf): brief description and disposition of each family.
+- [Manuscript map](CONTENTS.md): papers, statuses, and supporting materials.
+- [Submission package (Family 002)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md): ready-to-upload PDF, source archive, prior-art matrix, verification map, and alphaXiv AI Track guide.
 - [Preprints](preprints/): PDFs, LaTeX sources, citation and build instructions.
 - [Lean auxiliary proofs](lean/README.md): verification scope and pinned environment.
 - [Reproduction](REPRODUCE.md): pinned environment, cross-platform hashes and scripts.
@@ -17,8 +18,8 @@ This repository contains AI-generated mathematical research manuscripts and supp
 
 ## Verification and publication
 
-The repository preserves historical verification evidence; the PDF rendering is not proof verification. This is a publicly visible research-draft archive, not a statement of official task acceptance or originality clearance. The present snapshot does not include official submission receipts or frozen-task delivery files. Any future addition requires checking for overlap with confidential official tasks before disclosure. The earlier Git history may retain original local-path strings; current logs are sanitized without rewriting history. No journal or preprint service submission has been made.
+The repository preserves historical and freshly rerun verification evidence; PDF rendering is not proof verification. No official Goldbach.tech submission receipts or confidential frozen-task materials are included. No external preprint or journal submission has been executed automatically; the `submission/` directory contains prepared materials for human review and upload.
 
 ## Versions and citations
 
-Use the BibTeX entry in the individual manuscript directory and cite the specific revision. Corrections will be recorded in new commits and tags; previous versions remain accessible.
+Use the BibTeX entry in the individual manuscript directory and cite the specific revision. Corrections are recorded in new commits and tags; previous versions remain accessible.

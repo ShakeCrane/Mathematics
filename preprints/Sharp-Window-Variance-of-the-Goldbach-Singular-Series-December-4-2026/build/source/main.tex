@@ -1,118 +1,451 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=1.08in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\emergencystretch=1.5em
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newcommand{\draftnotice}{\noindent\textbf{Research manuscript, version 0.1.} AI-generated mathematical derivation and AI-assisted compilation; independent human review and comprehensive priority search pending. Not peer reviewed. Not a claim to solve Goldbach.}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\title{Sharp window variance of the Goldbach singular series}
-\author{Shaoxun Fang And AI Assistant\\\small AI-generated research manuscript}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\draftnotice}{\noindent\textbf{Preprint manuscript, version 0.3.0.} AI-assisted mathematical research and compilation; independent human peer review pending. This paper studies the arithmetic Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$ and related multiplicative Ramanujan series; it makes no claim regarding actual prime-pair counts or the binary Goldbach conjecture.}
+
+\title{Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series}
+\author{Shaoxun Fang And AI Assistant\\\small AI-assisted mathematical research manuscript}
 \date{4 December 2026}
-\hypersetup{pdfauthor={Shaoxun Fang And AI Assistant}}
-\begin{document}\maketitle
+\hypersetup{
+  pdftitle={Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series},
+  pdfauthor={Shaoxun Fang And AI Assistant}
+}
+
+\begin{document}
+\maketitle
 \draftnotice
-\begin{abstract}For the normalized binary Goldbach singular series, we compute the limiting variance of a translated window of arbitrary integer length. The covariance expansion yields a sharp supremum and infimum over lengths, a disconnected range closure, a limiting distribution for the variance as a function of length, and an explicit finite-sample error bound. The statements concern the singular series rather than the actual number of prime representations.\end{abstract}
-\section{Definitions and covariance formula}
-Let $b(d)=\prod_{p\mid d}(p-2)^{-1}$ for odd squarefree $d$ (including $b(1)=1$), and let $b(d)=0$ otherwise. Define
+
+\begin{abstract}
+We study the limiting variance $V_\alpha(H)$ of translated window sums of length $H\ge 1$ for a general class of multiplicative Ramanujan-type arithmetic functions $W_\alpha(n)=\prod_{p\in\mathcal{P}}(1+\alpha_p c_p(n))$ supported on odd primes $\mathcal{P}$, with the normalized binary Goldbach (and twin-prime) singular series $W(n)=\mathfrak{S}(2n)/2$ ($\alpha_p=(p-1)^{-2}$, $p>2$) as the primary example. Under $\alpha_p\in(-1,1)$ and $\sum_{p\in\mathcal{P}}p^2\alpha_p^2<\infty$, we show that $V_\alpha(H)$ admits both a Ramanujan--Fourier representation and an exact random squarefree modulus representation $V_\alpha(H)=\mathbb{E}[(H\bmod G_\alpha)(G_\alpha-(H\bmod G_\alpha))]$, where primes $p\in\mathcal{P}$ divide $G_\alpha$ independently with probability $\alpha_p^2$. From this law we derive the sharp unattained extrema $\sup_{H\ge 1}V_\alpha(H)=(K_\alpha-1)/4$ and $\inf_{H\ge 1}V_\alpha(H)=0$, the exact mean $(K_\alpha-1)/6$, and an effective primorial approximation rate. Extending $V_\alpha$ continuously to the profinite group $\Omega_{\mathcal{P}}=\prod_{p\in\mathcal{P}}\mathbb{Z}/p\mathbb{Z}$, we prove via a Chinese Remainder Theorem progression and concave quadratic fiber-counting argument that the limiting distribution $\nu_\alpha$ of $V_\alpha(H)$ is continuous (atomless) whenever $\mathcal{P}$ is infinite with $\alpha_p\ne 0$, together with an explicit concentration bound. For the Goldbach singular series, we prove that the range closure $\overline{\{V(H):H\ge 1\}}$ splits into at least three disjoint compact bands carrying limiting masses $1/15$, $4/15$, and $2/3$: an elementary analytic gap separates $3\mid H$ from $3\nmid H$, and an exact integer-interval certificate at $P_{17}=255255$ establishes a secondary gap separating $15\mid H$ from $3\mid H,\,5\nmid H$. Finally, we prove a uniform finite-sample error bound $|V_X(H)-V(H)|\le 63H^2(1+\log(X+H))^2/X$ for all $X,H\ge 1$.
+\end{abstract}
+
+\section{Introduction}
+Let $\mathfrak{S}(2n)$ denote the classical Hardy--Littlewood singular series for the binary Goldbach problem (and equally for prime pairs differing by $2n$):
 \[
- C=\prod_{p>2}(1-(p-1)^{-2}),\qquad W(n)=C\sum_{d\mid n}b(d).
+  \mathfrak{S}(2n)=2C_2\prod_{\substack{p\mid n\\ p>2}}\frac{p-1}{p-2},
+  \qquad
+  C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right).
 \]
-This is the even-target binary Goldbach singular series divided by two. For $X,H$ positive integers put
+Writing $W(n)=\mathfrak{S}(2n)/2$ normalizes the mean value to $1$. While $W(n)$ arises heuristically as the local arithmetic correction factor for prime pairs, it is also an explicit, $B^2$-almost periodic multiplicative function with Ramanujan expansion
 \[
- V_X(H)=X^{-1}\sum_{m=1}^X
- \left(\sum_{j=1}^H(W(m+j)-1)\right)^2.
+  W(n)=\prod_{p>2}\left(1+\frac{c_p(n)}{(p-1)^2}\right),
+  \qquad c_p(n)=p\mathbf{1}_{p\mid n}-1.
 \]
-\begin{theorem}
-For every $H\ge1$, $V(H)=\lim_{X\to\infty}V_X(H)$ exists and equals
+In this paper we analyze the limiting variance of the translated window sum $\sum_{j=1}^H(W(m+j)-1)$ over $1\le m\le X$ as $X\to\infty$ for an arbitrary fixed integer window length $H\ge 1$,
 \[
- C^2\sum_{d,e\ge1}b(d)b(e)\frac{r_g(g-r_g)}{de},
- \quad g=\gcd(d,e),\quad r_g=H\bmod g.
+  V_X(H)=\frac{1}{X}\sum_{m=1}^X\left(\sum_{j=1}^H(W(m+j)-1)\right)^2,
+  \qquad
+  V(H)=\lim_{X\to\infty}V_X(H),
 \]
+and more generally the analogous quantity $V_\alpha(H)$ for multiplicative functions $W_\alpha(n)=\prod_{p\in\mathcal{P}}(1+\alpha_p c_p(n))$ with $\alpha_p\in(-1,1)$ and $\sum_{p\in\mathcal{P}}p^2\alpha_p^2<\infty$.
+
+Our motivation is structural rather than conditional on prime distribution. The covariance identity itself is a consequence of Chinese Remainder Theorem (CRT) congruence counting and $L^2$-dominated convergence, and also follows from Ramanujan--Fourier orthogonality. The main interest lies in the global arithmetic and probabilistic behavior of $H\mapsto V_\alpha(H)$:
+\begin{enumerate}
+  \item \textbf{Exact random-modulus law (Theorem~\ref{thm:general-law}).} For every admissible family $(\mathcal{P},\alpha)$, $V_\alpha(H)$ equals $\mathbb{E}[(H\bmod G_\alpha)(G_\alpha-(H\bmod G_\alpha))]$ for an almost surely finite odd squarefree random integer $G_\alpha$ with independent prime-inclusion probabilities $\alpha_p^2$.
+  \item \textbf{Sharp extrema and mean (Theorem~\ref{thm:extrema}).} Whenever $\mathcal{P}$ is infinite with $\alpha_p\ne 0$, $V_\alpha(H)$ has unattained supremum $M_\alpha=(K_\alpha-1)/4$, unattained infimum $0$, and Ces\`aro mean $(K_\alpha-1)/6=\frac{2}{3}M_\alpha$, with explicit primorial approximation rates.
+  \item \textbf{Atomless limiting distribution (Theorem~\ref{thm:atomless}).} Extending $V_\alpha$ continuously to the compact profinite group $\Omega_{\mathcal{P}}=\prod_{p\in\mathcal{P}}\mathbb{Z}/p\mathbb{Z}$, the pushforward $\nu_\alpha$ of Haar measure is the weak limit of the empirical distributions of $V_\alpha(H)$. Using CRT progressions modulo finite primorials and a concave quadratic fiber-counting estimate, we prove that $\nu_\alpha$ has no atoms ($\nu_\alpha(\{x\})=0$ for all $x\in\mathbb{R}$) and obeys an explicit concentration bound.
+  \item \textbf{Multi-band range topology for Goldbach (Theorem~\ref{thm:gaps}).} For $W(n)=\mathfrak{S}(2n)/2$, the range closure $\overline{\{V(H):H\ge 1\}}$ is disconnected into at least three pairwise disjoint compact bands carrying limiting masses $1/15$, $4/15$, and $2/3$. The primary gap separating $3\mid H$ from $3\nmid H$ is proved purely analytically without computation, while a secondary gap separating $15\mid H$ from $3\mid H,\,5\nmid H$ is established via a conditional divisor bound and an exact integer-interval certificate at $P_{17}=255255$.
+  \item \textbf{Explicit uniform finite-sample bound (Theorem~\ref{thm:finite-sample}).} For all integers $X,H\ge 1$, $|V_X(H)-V(H)|\le 63H^2(1+\log(X+H))^2/X$, giving uniform convergence for $H=o(\sqrt{X}/\log X)$ with $H\le X$.
+\end{enumerate}
+
+We emphasize that all theorems in this paper concern the arithmetic singular series $W_\alpha(n)$ and $W(n)=\mathfrak{S}(2n)/2$ alone; they do not establish bounds on the actual number of Goldbach representations or prime pairs.
+
+\section{Related Work}
+Averages and moments of the Hardy--Littlewood singular series in short intervals have been extensively studied in connection with Goldbach numbers and prime $k$-tuples. Friedlander and Goldston~\cite{friedlander-goldston} evaluated singular-series averages in short intervals to study the distribution of Goldbach numbers, and Languasco~\cite{languasco} sharpened singular-series averages for conditional short-interval Goldbach estimates. Montgomery and Soundararajan~\cite{montgomery-soundararajan} analyzed higher moments and singular-series sums for primes in short intervals under uniform Hardy--Littlewood hypotheses. Goldston, Hunts, and Ngotiaoco~\cite{goldston-hunts-ngotiaoco} derived asymptotic formulas for weighted mean squares of the tail of the singular series via Ramanujan sums, and Goldston and Suriajaya~\cite{goldston-suriajaya} refined error terms in the Ces\`aro mean of the prime-pair singular series. On the Ramanujan--Fourier side, Gadiyar and Padma~\cite{gadiyar-padma} explored the Wiener--Khintchine autocorrelation formalism for Ramanujan expansions of prime-related functions.
+
+In contrast to these works—which focus primarily on asymptotic moments as $H\to\infty$, single-point power averages, or truncated tail mean squares—the present paper studies the exact dependence of the limiting window variance $V_\alpha(H)$ on the integer length $H$ across all $H\ge 1$, characterizing its sharp unattained extrema, the disconnected multi-band topology of its range closure, and the atomlessness of its limiting distribution. Because the base covariance expansion can also be obtained by standard $B^2$-almost periodic or Ramanujan-expansion methods, we treat the covariance formula as a foundational tool and view the combined random-modulus formulation, atomlessness theorem, multi-band range separation, and explicit finite-sample estimate as our primary candidate contributions.
+
+\section{Notation and Preliminaries}
+Throughout, $p$ denotes an odd prime and $e(x)=e^{2\pi i x}$. Let $\mathcal{P}$ be a nonempty set of odd primes, and let $\mathcal{Q}_{\mathcal{P}}$ be the set of squarefree positive integers all of whose prime factors lie in $\mathcal{P}$ (including $1$). Let $\alpha=(\alpha_p)_{p\in\mathcal{P}}$ be a real sequence satisfying
+\begin{equation}\label{eq:admissible}
+  \alpha_p\in(-1,1)\quad\text{for all }p\in\mathcal{P},
+  \qquad\text{and}\qquad
+  \sum_{p\in\mathcal{P}}p^2\alpha_p^2<\infty.
+\end{equation}
+By Cauchy--Schwarz, $\sum_{p\in\mathcal{P}}|\alpha_p|\le (\sum_{p\in\mathcal{P}}p^2\alpha_p^2)^{1/2}(\sum_{p\in\mathcal{P}}p^{-2})^{1/2}<\infty$, and similarly $\sum_{p\in\mathcal{P}}p\alpha_p^2<\infty$. Thus the constants
+\[
+  C_\alpha=\prod_{p\in\mathcal{P}}(1-\alpha_p)>0,
+  \qquad
+  J_\alpha=\prod_{p\in\mathcal{P}}(1-\alpha_p^2)>0,
+  \qquad
+  K_\alpha=\prod_{p\in\mathcal{P}}\bigl(1+(p^2-1)\alpha_p^2\bigr)<\infty
+\]
+converge absolutely. Define the multiplicative functions $a_\alpha$ and $b_\alpha$ supported on $\mathcal{Q}_{\mathcal{P}}$ by
+\[
+  a_\alpha(q)=\prod_{p\mid q}\alpha_p,
+  \qquad
+  b_\alpha(d)=\prod_{p\mid d}\frac{p\alpha_p}{1-\alpha_p},
+\]
+with $a_\alpha(1)=b_\alpha(1)=1$, and $a_\alpha(n)=b_\alpha(n)=0$ for $n\notin\mathcal{Q}_{\mathcal{P}}$. For each $n\ge 1$, the infinite product
+\[
+  W_\alpha(n)=\prod_{p\in\mathcal{P}}\bigl(1+\alpha_p c_p(n)\bigr)
+  =C_\alpha\sum_{d\mid n}b_\alpha(d),
+  \qquad c_p(n)=p\mathbf{1}_{p\mid n}-1,
+\]
+converges absolutely, since $p\mid n$ for only finitely many $p$ and $1+\alpha_p c_p(n)=1-\alpha_p$ otherwise. For the binary Goldbach specialization, we take $\mathcal{P}=\{p>2\}$ and $\alpha_p=(p-1)^{-2}$, which gives
+\[
+  C_\alpha=C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right),
+  \quad
+  b_\alpha(p)=\frac{p/(p-1)^2}{1-1/(p-1)^2}=\frac{1}{p-2},
+  \quad
+  W_\alpha(n)=W(n)=\frac{\mathfrak{S}(2n)}{2},
+\]
+and
+\[
+  J=\prod_{p>2}\left(1-\frac{1}{(p-1)^4}\right),
+  \qquad
+  K=\prod_{p>2}\left(1+\frac{p+1}{(p-1)^3}\right).
+\]
+For integers $H\ge 1$ and $g\ge 1$, write $r_g=H\bmod g\in\{0,1,\dots,g-1\}$ and define the residue kernel
+\[
+  f_g(H)=r_g(g-r_g).
+\]
+Note that $f_1(H)=0$, and for every odd $g\ge 3$, $0\le f_g(H)\le (g^2-1)/4$, with equality on the right if and only if $r_g\in\{(g-1)/2,(g+1)/2\}$. For $X,H\ge 1$, set
+\[
+  V_{\alpha,X}(H)=\frac{1}{X}\sum_{m=1}^X\left(\sum_{j=1}^H\bigl(W_\alpha(m+j)-1\bigr)\right)^2.
+\]
+We write $D_H(\theta)=\sum_{j=1}^H e(j\theta)$ for the Dirichlet kernel of length $H$.
+
+\section{Main Results}
+
+\begin{theorem}[Exact window variance and random squarefree modulus law]\label{thm:general-law}
+Let $(\mathcal{P},\alpha)$ satisfy~\eqref{eq:admissible}. For every integer $H\ge 1$, the limit $V_\alpha(H)=\lim_{X\to\infty}V_{\alpha,X}(H)$ exists and equals
+\begin{equation}\label{eq:divisor-cov}
+  V_\alpha(H)=C_\alpha^2\sum_{d,e\in\mathcal{Q}_{\mathcal{P}}}b_\alpha(d)b_\alpha(e)\frac{f_{\gcd(d,e)}(H)}{de}
+  =\sum_{q\in\mathcal{Q}_{\mathcal{P}}\setminus\{1\}}a_\alpha(q)^2\sum_{\substack{1\le r\le q\\\gcd(r,q)=1}}\left|D_H\!\left(\frac{r}{q}\right)\right|^2.
+\end{equation}
+Moreover, if $G_\alpha=\prod_{p\in\mathcal{P}}p^{X_p}$ is the almost surely finite random element of $\mathcal{Q}_{\mathcal{P}}$ defined by independent Bernoulli indicators $X_p\sim\mathrm{Bernoulli}(\alpha_p^2)$, then
+\begin{equation}\label{eq:random-mod}
+  V_\alpha(H)=\sum_{g\in\mathcal{Q}_{\mathcal{P}}}A_\alpha(g)f_g(H)=\mathbb{E}\bigl[f_{G_\alpha}(H)\bigr],
+  \qquad
+  A_\alpha(g)=J_\alpha\prod_{p\mid g}\frac{\alpha_p^2}{1-\alpha_p^2}.
+\end{equation}
 \end{theorem}
-For $N_d(m)=\#\{1\le j\le H:d\mid m+j\}$, average over the full $\operatorname{lcm}(d,e)$ period. Write $H=gq+r$ with $0\le r<g$. The two congruences $m\equiv-j\bmod d$ and $m\equiv-k\bmod e$ are compatible exactly when $j\equiv k\bmod g$, in which case there is one residue in the full period. The number of compatible ordered pairs is $(g-r)q^2+r(q+1)^2$. Subtracting $H^2/(de)$ from the resulting average product gives
-\[
- \operatorname{Cov}(N_d,N_e)=r(g-r)/(de).
-\]
-To pass from finite divisor sums to $W$, note
-\[
- A=\sum_d b(d)/d=\prod_{p>2}(1+b(p)/p)=1/C,
-\]
-and $\sum_{d,e}b(d)b(e)/\operatorname{lcm}(d,e)<\infty$ by the Euler product whose local factor is $1+2b(p)/p+b(p)^2/p=1+O(p^{-2})$. The truncated tail $W-W_T$ has mean square on $[1,X]$ bounded by $C^2\sum_{d,e>T}b(d)b(e)/\operatorname{lcm}(d,e)$, uniformly in $X$, by counting multiples. For fixed $H$, the window tail mean square is at most $H^2(X+H)/X$ times that bound by Cauchy--Schwarz. Centering at the truncated mean and taking $T\to\infty$ proves convergence. The covariance series itself is dominated by the convergent Euler product with local factor $1+2b(p)/p+b(p)^2$, using $r(g-r)\le g^2/4$.
 
-\section{Sharp extrema}
-Set
-\[
- K=C^2\prod_{p>2}(1+2b(p)/p+b(p)^2)
- =\prod_{p>2}\left(1+\frac{p+1}{(p-1)^3}\right).
-\]
-The local identity follows by multiplying by $C_p^2=(1+b(p)/p)^{-2}$ and subtracting one. Since $g$ is odd, $0\le r_g(g-r_g)\le(g^2-1)/4$. Consequently $0\le V(H)\le M=(K-1)/4$.
-
-Let $P_y=\prod_{3\le p\le y}p$. For $H_y=(P_y-1)/2$, every odd divisor $g$ of $P_y$ has remainder $(g-1)/2$, attaining the upper bound. For $H=P_y$, the same remainders vanish. Dominated convergence proves
-\[
- \sup_{H\ge1}V(H)=M,\qquad \inf_{H\ge1}V(H)=0.
-\]
-Neither endpoint is attained: for any finite $H$, the term $d=e=p$ with prime $p>2H+1$ has positive coefficient and strictly intermediate remainder loss.
-
-For either approximating sequence, the error from the appropriate endpoint is at most
-\[
- \frac{K}{4}\sum_{p>y}\frac{b(p)^2}{1+2b(p)/p+b(p)^2}
- \le \frac{K}{4(y-2)}\quad(y\in\mathbb Z,\ y\ge3).
-\]
-This is obtained by summing the upper envelope over pairs whose gcd has a prime exceeding $y$, then applying the union bound in the corresponding product measure.
-
-\section{Random modulus and a gap in the range}
-Group the covariance series by the gcd. Its coefficient is
-\[
- A(g)=J\prod_{p\mid g}\frac1{(p-1)^4-1},\qquad
- J=\prod_{p>2}(1-(p-1)^{-4})
-\]
-on odd squarefree $g$. Indeed the local gcd-inclusion factor is
-$C_p^2b(p)^2/p^2=(p-1)^{-4}$ and the complementary factor is
-$C_p^2(1+2b(p)/p)=1-(p-1)^{-4}$.
-Thus $A(g)$ is the law of a random finite squarefree integer $G$, with independent prime inclusions of probability $(p-1)^{-4}$. Finiteness holds almost surely by summability. In particular $\mathbb E G^2=K$ and
-\[
- V(H)=\mathbb E[(H\bmod G)(G-(H\bmod G))].
-\]
-Averaging over a complete period of $g$ gives $(g^2-1)/6$. Dominated convergence therefore yields
-\[
- \lim_{L\to\infty}L^{-1}\sum_{H=1}^L V(H)=(K-1)/6.
-\]
-Moreover $A(3)=J/15$. If $3\mid H$, then $V(H)\le M-2J/15$, whereas if $3\nmid H$, then $V(H)\ge2J/15$. These bands are separated even without numerical computation. Indeed
-$J\ge1-\sum_{k\ge1}(2k)^{-4}\ge11/12$.
-For $K$, isolate $p=3$ and use $\log(1+x)\le x$ and
-\[
- \sum_{k\ge2}\left(\frac1{4k^2}+\frac1{4k^3}\right)\le1/4.
-\]
-(The bound follows by retaining $k=2$ and integrating the remainder from 2.) Hence $K\le(3/2)e^{1/4}\le31/16$, where the last inequality follows by a geometric majorant for the exponential tail. It follows that no $V(H)$ belongs to the nonempty interval $(15/64-11/90,11/90)$. The range closure is disconnected. 
-
-Uniform convergence of the series in $g$ (dominated by $A(g)g^2/4$) extends $V$ continuously to $\prod_{p>2}\mathbb Z/p\mathbb Z$. By CRT, integers are dense, and the range closure equals the image of this compact space. Uniform distribution on every finite prime product and uniform approximation give a limiting distribution of $V(H)$ as $H$ ranges over the positive integers; the two separated bands have masses $1/3$ and $2/3$. No claim about finer support or absolute continuity is made.
-
-\section{Uniform finite-sample estimate}
-\begin{theorem}
-For all integers $X,H\ge1$, writing $D=X+H$ and $L=1+\log D$, one has
-$|V_X(H)-V(H)|\le107H^2L^2/X$.
+\begin{theorem}[Sharp extrema, mean, and primorial approximation]\label{thm:extrema}
+Assume $(\mathcal{P},\alpha)$ satisfies~\eqref{eq:admissible} and that $\{p\in\mathcal{P}:\alpha_p\ne 0\}$ is infinite. Set $M_\alpha=(K_\alpha-1)/4$. Then:
+\begin{enumerate}
+  \item For every integer $H\ge 1$, $0<V_\alpha(H)<M_\alpha$, and
+  \[
+    \sup_{H\ge 1}V_\alpha(H)=M_\alpha,
+    \qquad
+    \inf_{H\ge 1}V_\alpha(H)=0,
+    \qquad
+    \lim_{L\to\infty}\frac{1}{L}\sum_{H=1}^L V_\alpha(H)=\frac{K_\alpha-1}{6}=\frac{2}{3}M_\alpha.
+  \]
+  \item For $y\ge 3$, let $P_y=\prod_{p\in\mathcal{P},\,p\le y}p$. Then both $M_\alpha-V_\alpha((P_y-1)/2)$ and $V_\alpha(P_y)$ are bounded above by
+  \[
+    \frac{K_\alpha}{4}\sum_{\substack{p\in\mathcal{P}\\ p>y}}\frac{p^2\alpha_p^2}{1+(p^2-1)\alpha_p^2}.
+  \]
+  In the Goldbach case $\alpha_p=(p-1)^{-2}$, this error is at most $K/(4(y-2))$ for every integer $y\ge 3$.
+\end{enumerate}
 \end{theorem}
-Let $a(n)=1/n$ for odd $n$ and zero otherwise. For a multiplicative $u$ supported on odd squarefree integers with $u(1)=1$, write $u=a*h$. The local factors are $h(p)=u(p)-1/p$, $h(p^2)=-u(p)/p$, and zero thereafter. For $U=\sum_n|h(n)|<\infty$, convolution yields
+
+\begin{theorem}[Limiting distribution and atomlessness]\label{thm:atomless}
+Assume $(\mathcal{P},\alpha)$ satisfies~\eqref{eq:admissible} and let $\Omega_{\mathcal{P}}=\prod_{p\in\mathcal{P}}\mathbb{Z}/p\mathbb{Z}$ carry the product topology and normalized Haar probability measure $\mu_{\Omega}$.
+\begin{enumerate}
+  \item The map $H\mapsto V_\alpha(H)$ extends uniquely to a continuous function $\widetilde{V}_\alpha:\Omega_{\mathcal{P}}\to[0,M_\alpha]$ whose image is the closure $\overline{\mathcal{R}_\alpha}=\overline{\{V_\alpha(H):H\ge 1\}}$. The empirical distributions $L^{-1}\sum_{H=1}^L\delta_{V_\alpha(H)}$ converge weakly as $L\to\infty$ to the pushforward measure $\nu_\alpha=(\widetilde{V}_\alpha)_*\mu_{\Omega}$.
+  \item If $\{p\in\mathcal{P}:\alpha_p\ne 0\}$ is infinite, then $\nu_\alpha$ is continuous (atomless): $\nu_\alpha(\{x\})=0$ for every $x\in\mathbb{R}$. More quantitatively, for any $y\ge 3$, $M=\prod_{p\in\mathcal{P},\,p\le y}p$, any prime $p\in\mathcal{P}$ with $p>y$ and $\alpha_p\ne 0$, any $x\in\mathbb{R}$, and any $\delta\ge 0$,
+  \begin{equation}\label{eq:concentration}
+    \nu_\alpha\bigl([x,x+\delta]\bigr)\le \sqrt{\varepsilon_y+\frac{4\delta}{p^2 A_\alpha(p)}}+\frac{2M}{p},
+  \end{equation}
+  where $\varepsilon_y=\frac{K_\alpha}{J_\alpha}-\prod_{q\in\mathcal{P},\,q\le y}\bigl(1+\frac{q^2\alpha_q^2}{1-\alpha_q^2}\bigr)\to 0$ as $y\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Three-band range separation for the Goldbach singular series]\label{thm:gaps}
+For the binary Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$, let $\overline{\mathcal{R}}=\overline{\{V(H):H\ge 1\}}$ and let $\nu$ be its limiting distribution.
+\begin{enumerate}
+  \item \textbf{Analytic primary gap ($p=3$).} The open interval $(15/64-11/90,\,11/90)\approx(0.11215,0.12222)$ is disjoint from $\overline{\mathcal{R}}$, proved without numerical computation. More sharply, $\sup_{3\mid H}V(H)\le (K-3/2)/4<0.06736$, separating $\{H:3\mid H\}$ (limiting mass $1/3$) from $\{H:3\nmid H\}$ (limiting mass $2/3$).
+  \item \textbf{Certified secondary gap ($p=5$ inside $3\mid H$).} Using the conditional bound $f_g(H)\le (g^2-\gcd(15,g)^2)/4$ for $15\mid H$ together with the exact integer-interval certificate in \texttt{experiment.py} at $P_{17}=255255$, we have
+  \[
+    \sup_{15\mid H}V(H)<0.029588<0.029723<\inf_{\substack{3\mid H\\ 5\nmid H}}V(H).
+  \]
+  Consequently, $\overline{\mathcal{R}}$ decomposes into at least three pairwise disjoint compact subsets corresponding to $\{15\mid H\}$, $\{3\mid H,\,5\nmid H\}$, and $\{3\nmid H\}$, carrying limiting $\nu$-masses $1/15$, $4/15$, and $2/3$, respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Uniform finite-sample error bound]\label{thm:finite-sample}
+For the binary Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$ and all integers $X,H\ge 1$, setting $D=X+H$ and $L=1+\log D$, one has
 \[
- \sum_{n\le D}u(n)\le U L,\qquad
- \sum_{n>D}u(n)/n\le2U/D
+  \bigl|V_X(H)-V(H)\bigr|\le \frac{63 H^2 L^2}{X}.
 \]
-for nonnegative $u$. Indeed the inner harmonic sum is bounded by $L$, and the inner tail of $\sum m^{-2}$ by $2k/D$ when summing terms with $m>D/k$.
+In particular, $V_X(H)\to V(H)$ uniformly over $H=o(\sqrt{X}/\log X)$ with $H\le X$.
+\end{theorem}
 
-For $u=b$, $U_b=\prod_{p>2}(1+3/[p(p-2)])\le e^{3/2}<5$. For $u=c$ defined by $c(p)=p/[(p-1)(p-2)]$ on odd primes, $U_c=\prod_{p>2}(1+(4p-2)/[p(p-1)(p-2)])\le e^{5/2}<13$. Both follow from $\sum_{n\ge3,\ n\text{ odd}}1/[n(n-2)]=1/2$ by telescoping and $(4p-2)/(p-1)\le5$.
+\section{Proofs of Theorems~\ref{thm:general-law} and~\ref{thm:extrema}}
 
-On the support of $b$,
+\subsection{Finite divisor covariance and passage to the limit}
+\begin{lemma}[Simultaneous congruence covariance]\label{lem:crt-cov}
+For positive integers $d,e,H$, let $N_d(m)=\#\{1\le j\le H:d\mid m+j\}$ and $g=\gcd(d,e)$. Over a full period $M=\operatorname{lcm}(d,e)$,
 \[
- \sum_e b(e)/\operatorname{lcm}(d,e)
- =\frac A d\prod_{p\mid d}\frac p{p-1}.
+  \frac{1}{M}\sum_{m=1}^M\left(N_d(m)-\frac{H}{d}\right)\left(N_e(m)-\frac{H}{e}\right)=\frac{f_g(H)}{de}.
 \]
-Therefore the double tail where $d>D$ or $e>D$ is at most $4AU_c/D$ after multiplication by $b(d)$. For $m+j\le D$, the divisor sum has no terms $d>D$. Each compatible congruence pair has empirical density differing from its full-period density by at most $1/X$; incompatible pairs contribute zero. Thus the empirical second cross moment differs from its limit by at most $C^2U_b^2 L^2/X+4CU_c/D$. Each first moment differs from one by at most $CU_bL/X+2CU_b/D$. Expanding the centered window square and summing over $H^2$ pairs proves the assertion, since $C\le1$, $D\ge X$, $L\ge1$, and $25+10+52+20=107$. In particular convergence is uniform for $H=o(\sqrt X/\log X)$ with $H\le X$.
+\end{lemma}
+\begin{proof}
+Expanding $N_d(m)N_e(m)=\sum_{j=1}^H\sum_{k=1}^H\mathbf{1}_{d\mid m+j}\mathbf{1}_{e\mid m+k}$, the simultaneous congruences $m\equiv -j\pmod d$ and $m\equiv -k\pmod e$ have a solution modulo $M=\operatorname{lcm}(d,e)$ if and only if $j\equiv k\pmod g$, in which case the solution is unique modulo $M$ by the Chinese Remainder Theorem. Write $H=gq+r_g$ with $0\le r_g<g$. Among $\{1,\dots,H\}$, exactly $r_g$ residue classes modulo $g$ have size $q+1$ and $g-r_g$ classes have size $q$, so the number of compatible ordered pairs $(j,k)$ is $(g-r_g)q^2+r_g(q+1)^2=gq^2+2qr_g+r_g$. Dividing by $M=de/g$ and subtracting $(H/d)(H/e)=(gq+r_g)^2/(de)$ yields
+\[
+  \frac{(gq^2+2qr_g+r_g)g-(gq+r_g)^2}{de}=\frac{r_g(g-r_g)}{de}=\frac{f_g(H)}{de}.\qedhere
+\]
+\end{proof}
 
-\section{Prior work and reproducibility}
-Singular series averages and Goldbach numbers in short intervals have a substantial literature \cite{languasco,goldston}. The variance formula may also be obtainable by standard almost-periodic or Ramanujan-expansion methods. The proposed contribution is the combined exact window law, sharp extrema and range structure. Priority has not been established. Exact rational tests and twelve checked Lean declarations plus a supporting lemma are included; the infinite analytic passages and full main theorem remain unformalized. The results do not bound actual prime-pair counts.
+\begin{lemma}[M\"obius equivalence of Dirichlet kernel sums and $f_g$]\label{lem:mobius}
+For every squarefree integer $g\ge 1$ and every $H\ge 1$, let $\Phi_q(H)=\sum_{1\le r\le q,\,\gcd(r,q)=1}|D_H(r/q)|^2$ (with $\Phi_1(H)=H^2$). Then
+\[
+  \sum_{d\mid g}\Phi_d(H)=H^2+f_g(H),
+  \qquad
+  \Phi_g(H)=\sum_{d\mid g}\mu(g/d)f_d(H)\quad(g>1).
+\]
+\end{lemma}
+\begin{proof}
+Partitioning $\{0,1,\dots,g-1\}$ by $\gcd(a,g)=g/d$ gives $\sum_{a=0}^{g-1}|D_H(a/g)|^2=\sum_{d\mid g}\Phi_d(H)$. On the other hand, by discrete Parseval on $\mathbb{Z}/g\mathbb{Z}$ and Lemma~\ref{lem:crt-cov} with $d=e=g$,
+\[
+  \sum_{a=0}^{g-1}\left|D_H\!\left(\frac{a}{g}\right)\right|^2=g\sum_{m=1}^g N_g(m)^2=H^2+f_g(H),
+\]
+since $\frac{1}{g}\sum_{m=1}^g N_g(m)^2=(H/g)^2+f_g(H)/g^2$. M\"obius inversion yields the second identity for $g>1$ because $\sum_{d\mid g}\mu(g/d)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-law}]
+For $T\ge 1$, define the finite truncation $W_{\alpha,T}(n)=C_\alpha\sum_{d\mid n,\,d\le T}b_\alpha(d)$ and its mean $\mu_T=C_\alpha\sum_{d\le T}b_\alpha(d)/d$. Note that
+\[
+  \sum_{d\in\mathcal{Q}_{\mathcal{P}}}\frac{b_\alpha(d)}{d}
+  =\prod_{p\in\mathcal{P}}\left(1+\frac{\alpha_p}{1-\alpha_p}\right)
+  =\prod_{p\in\mathcal{P}}\frac{1}{1-\alpha_p}=\frac{1}{C_\alpha},
+\]
+so $\mu_T\to 1$ as $T\to\infty$. Furthermore, since $|b_\alpha(p)|=p|\alpha_p|/(1-\alpha_p)$, condition~\eqref{eq:admissible} implies $\sum_{p\in\mathcal{P}}(|b_\alpha(p)|/p+|b_\alpha(p)|^2/p)<\infty$, and hence the positive Euler product
+\[
+  B_\alpha:=\sum_{d,e\in\mathcal{Q}_{\mathcal{P}}}\frac{|b_\alpha(d)b_\alpha(e)|}{\operatorname{lcm}(d,e)}
+  =\prod_{p\in\mathcal{P}}\left(1+\frac{2|b_\alpha(p)|}{p}+\frac{|b_\alpha(p)|^2}{p}\right)<\infty.
+\]
+For every $X\ge 1$, counting multiples of $\operatorname{lcm}(d,e)$ in $[1,X]$ gives
+\[
+  \frac{1}{X}\sum_{n=1}^X\bigl|W_\alpha(n)-W_{\alpha,T}(n)\bigr|^2
+  \le C_\alpha^2\sum_{\substack{d,e\in\mathcal{Q}_{\mathcal{P}}\\ d>T,\,e>T}}\frac{|b_\alpha(d)b_\alpha(e)|}{\operatorname{lcm}(d,e)}
+  =:\eta(T)\xrightarrow{T\to\infty}0,
+\]
+uniformly in $X$. For fixed $H\ge 1$, Cauchy--Schwarz yields
+\[
+  \frac{1}{X}\sum_{m=1}^X\left(\sum_{j=1}^H\bigl(W_\alpha(m+j)-W_{\alpha,T}(m+j)\bigr)\right)^2
+  \le H^2\frac{X+H}{X}\eta(T).
+\]
+For each fixed $T$, $W_{\alpha,T}(n)$ is periodic, so by Lemma~\ref{lem:crt-cov} the centered truncated window variance converges as $X\to\infty$ to
+\[
+  V_{\alpha,T}(H)=C_\alpha^2\sum_{\substack{d,e\in\mathcal{Q}_{\mathcal{P}}\\ d,e\le T}}b_\alpha(d)b_\alpha(e)\frac{f_{\gcd(d,e)}(H)}{de}.
+\]
+Because $0\le f_g(H)\le g^2/4$ and
+\[
+  C_\alpha^2\sum_{d,e\in\mathcal{Q}_{\mathcal{P}}}\frac{|b_\alpha(d)b_\alpha(e)|\gcd(d,e)^2}{de}
+  =C_\alpha^2\prod_{p\in\mathcal{P}}\left(1+\frac{2|b_\alpha(p)|}{p}+|b_\alpha(p)|^2\right)<\infty
+\]
+by~\eqref{eq:admissible}, the double sum~\eqref{eq:divisor-cov} converges absolutely. Letting $X\to\infty$ and then $T\to\infty$ (using $\mu_T\to 1$ and $\eta(T)\to 0$) proves the first equality of~\eqref{eq:divisor-cov}.
+
+To obtain~\eqref{eq:random-mod}, group the absolutely convergent double sum by $g=\gcd(d,e)\in\mathcal{Q}_{\mathcal{P}}$. At each prime $p\in\mathcal{P}$, the event $p\nmid g$ corresponds to local factor
+\[
+  (1-\alpha_p)^2\left(1+\frac{2b_\alpha(p)}{p}\right)
+  =(1-\alpha_p)^2\left(1+\frac{2\alpha_p}{1-\alpha_p}\right)
+  =1-\alpha_p^2,
+\]
+while the event $p\mid g$ corresponds to local factor
+\[
+  (1-\alpha_p)^2\frac{b_\alpha(p)^2}{p^2}
+  =(1-\alpha_p)^2\frac{\alpha_p^2}{(1-\alpha_p)^2}
+  =\alpha_p^2.
+\]
+Hence the coefficient of $f_g(H)$ is precisely $A_\alpha(g)=\prod_{p\mid g}\alpha_p^2\prod_{p\in\mathcal{P}\setminus\{p\mid g\}}(1-\alpha_p^2)=J_\alpha\prod_{p\mid g}\frac{\alpha_p^2}{1-\alpha_p^2}$. Since $\sum_{p\in\mathcal{P}}\alpha_p^2<\infty$, Borel--Cantelli implies that $G_\alpha=\prod_{p\in\mathcal{P}}p^{X_p}$ is almost surely finite with probability mass function $A_\alpha(g)$, establishing~\eqref{eq:random-mod}.
+
+Finally, substituting $f_g(H)=\sum_{q\mid g,\,q>1}\Phi_q(H)$ from Lemma~\ref{lem:mobius} into~\eqref{eq:random-mod} and interchanging the absolutely convergent sums (note $|\Phi_q(H)|\le q^2$ and $\sum_{g:q\mid g}A_\alpha(g)=\mathbb{P}(q\mid G_\alpha)=a_\alpha(q)^2$) yields the second equality of~\eqref{eq:divisor-cov}:
+\[
+  V_\alpha(H)=\sum_{g\in\mathcal{Q}_{\mathcal{P}}}A_\alpha(g)\sum_{\substack{q\mid g\\ q>1}}\Phi_q(H)
+  =\sum_{q\in\mathcal{Q}_{\mathcal{P}}\setminus\{1\}}\Phi_q(H)\sum_{\substack{g\in\mathcal{Q}_{\mathcal{P}}\\ q\mid g}}A_\alpha(g)
+  =\sum_{q\in\mathcal{Q}_{\mathcal{P}}\setminus\{1\}}a_\alpha(q)^2\Phi_q(H).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extrema}]
+Because $G_\alpha$ is odd, $0\le f_g(H)\le (g^2-1)/4$ for all $g\in\mathcal{Q}_{\mathcal{P}}$. Moreover,
+\[
+  \mathbb{E}[G_\alpha^2]=\prod_{p\in\mathcal{P}}\bigl((1-\alpha_p^2)+p^2\alpha_p^2\bigr)
+  =\prod_{p\in\mathcal{P}}\bigl(1+(p^2-1)\alpha_p^2\bigr)=K_\alpha.
+\]
+Thus $0\le V_\alpha(H)\le (K_\alpha-1)/4=M_\alpha$. For any finite $H\ge 1$, choose $p\in\mathcal{P}$ with $\alpha_p\ne 0$ and $p>2H+1$; then $A_\alpha(p)>0$ and $0<f_p(H)=H(p-H)<(p^2-1)/4$, so both inequalities are strict: $0<V_\alpha(H)<M_\alpha$.
+
+Let $P_y=\prod_{p\in\mathcal{P},\,p\le y}p$. For $H=P_y$, every $g\mid P_y$ has $f_g(P_y)=0$. For $H_y=(P_y-1)/2$, every odd divisor $g\mid P_y$ satisfies $P_y=g(2k+1)$ for some $k\ge 0$, whence $H_y\equiv (g-1)/2\pmod g$ and $f_g(H_y)=(g^2-1)/4$ simultaneously. In either case, the discrepancy from the endpoint $0$ or $M_\alpha$ is bounded by
+\[
+  \sum_{\substack{g\in\mathcal{Q}_{\mathcal{P}}\\ P^+(g)>y}}A_\alpha(g)\frac{g^2-1}{4}
+  \le \frac{1}{4}\sum_{\substack{p\in\mathcal{P}\\ p>y}}\sum_{\substack{g\in\mathcal{Q}_{\mathcal{P}}\\ p\mid g}}A_\alpha(g)g^2
+  =\frac{K_\alpha}{4}\sum_{\substack{p\in\mathcal{P}\\ p>y}}\frac{p^2\alpha_p^2}{1+(p^2-1)\alpha_p^2}
+\]
+since $g^2-1<g^2$ and $\mathbb{E}[G_\alpha^2\mathbf{1}_{p\mid G_\alpha}]=K_\alpha\frac{p^2\alpha_p^2}{1+(p^2-1)\alpha_p^2}$. In the Goldbach case $\alpha_p=(p-1)^{-2}$, we have $p^2\alpha_p^2/(1+(p^2-1)\alpha_p^2)=b(p)^2/(1+2b(p)/p+b(p)^2)<(p-2)^{-2}$, whose sum over $p>y$ is bounded by $\int_y^\infty(t-2)^{-2}\,dt=(y-2)^{-1}$ for every integer $y\ge 3$. Since this tail tends to $0$ as $y\to\infty$, we obtain $\sup_{H\ge 1}V_\alpha(H)=M_\alpha$ and $\inf_{H\ge 1}V_\alpha(H)=0$.
+
+For the Ces\`aro mean, averaging $r(g-r)$ over $r\in\{0,1,\dots,g-1\}$ gives $\frac{1}{g}\sum_{r=0}^{g-1}r(g-r)=(g^2-1)/6$. Dominated convergence with majorant $A_\alpha(g)(g^2-1)/4$ yields
+\[
+  \lim_{L\to\infty}\frac{1}{L}\sum_{H=1}^L V_\alpha(H)=\sum_{g\in\mathcal{Q}_{\mathcal{P}}}A_\alpha(g)\frac{g^2-1}{6}=\frac{K_\alpha-1}{6}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:atomless}}
+\begin{proof}
+For each $g\in\mathcal{Q}_{\mathcal{P}}$, the function $H\mapsto f_g(H)$ depends only on $H\bmod g$, hence extends continuously to $\widetilde{f}_g:\Omega_{\mathcal{P}}\to[0,(g^2-1)/4]$ via CRT. Because $\sum_{g\in\mathcal{Q}_{\mathcal{P}}}A_\alpha(g)(g^2-1)/4=M_\alpha<\infty$, the series $\widetilde{V}_\alpha(\omega)=\sum_{g\in\mathcal{Q}_{\mathcal{P}}}A_\alpha(g)\widetilde{f}_g(\omega)$ converges uniformly on the compact space $\Omega_{\mathcal{P}}$, so $\widetilde{V}_\alpha$ is continuous. By CRT, the diagonal image of $\mathbb{Z}_{\ge 1}$ is dense in $\Omega_{\mathcal{P}}$, whence $\overline{\mathcal{R}_\alpha}=\widetilde{V}_\alpha(\Omega_{\mathcal{P}})$. Moreover, for every continuous $\phi:[0,M_\alpha]\to\mathbb{R}$, $\phi\circ\widetilde{V}_\alpha$ is uniformly approximated by functions depending on finitely many prime coordinates, on which $\mathbb{Z}_{\ge 1}$ is equidistributed; thus $L^{-1}\sum_{H=1}^L\phi(V_\alpha(H))\to\int_{\Omega_{\mathcal{P}}}\phi(\widetilde{V}_\alpha(\omega))\,d\mu_{\Omega}(\omega)$, proving weak convergence to $\nu_\alpha=(\widetilde{V}_\alpha)_*\mu_{\Omega}$.
+
+We now prove~\eqref{eq:concentration} and atomlessness. Fix $y\ge 3$, set $M=\prod_{q\in\mathcal{P},\,q\le y}q$, and choose any prime $p\in\mathcal{P}$ with $p>y$ and $\alpha_p\ne 0$. Factor $\Omega_{\mathcal{P}}=(\mathbb{Z}/p\mathbb{Z})\times\Omega_{\mathcal{P}}^{(p)}$, where $\Omega_{\mathcal{P}}^{(p)}=\prod_{q\in\mathcal{P}\setminus\{p\}}\mathbb{Z}/q\mathbb{Z}$, and fix an arbitrary $\omega^{(p)}\in\Omega_{\mathcal{P}}^{(p)}$. For $r\in\{0,1,\dots,p-1\}$, separate the terms of $\widetilde{V}_\alpha(r,\omega^{(p)})$ according to whether $p\mid g$:
+\[
+  \widetilde{V}_\alpha(r,\omega^{(p)})=C_0(\omega^{(p)})+A_\alpha(p)\bigl(Q(r)+R(r)\bigr),
+\]
+where $C_0(\omega^{(p)})=\sum_{p\nmid g}A_\alpha(g)\widetilde{f}_g(\omega^{(p)})$ does not depend on $r$, $w_{g'}=\prod_{q\mid g'}\frac{\alpha_q^2}{1-\alpha_q^2}$ for $g'\in\mathcal{Q}_{\mathcal{P}}$ with $p\nmid g'$, and
+\[
+  Q(r)=\sum_{g'\mid M}w_{g'}\widetilde{f}_{p g'}(r,\omega^{(p)}),
+  \qquad
+  R(r)=\sum_{\substack{g'\in\mathcal{Q}_{\mathcal{P}},\,p\nmid g'\\ P^+(g')>y}}w_{g'}\widetilde{f}_{p g'}(r,\omega^{(p)}).
+\]
+Since $0\le \widetilde{f}_{p g'}\le (p g')^2/4$, we have uniformly in $r$ and $\omega^{(p)}$ that
+\[
+  0\le R(r)\le \frac{p^2}{4}\sum_{\substack{g'\in\mathcal{Q}_{\mathcal{P}}\\ P^+(g')>y}}(g')^2 w_{g'}=\frac{p^2}{4}\varepsilon_y,
+\]
+where $\varepsilon_y=\frac{K_\alpha}{J_\alpha}-\prod_{q\in\mathcal{P},\,q\le y}\bigl(1+\frac{q^2\alpha_q^2}{1-\alpha_q^2}\bigr)\to 0$ as $y\to\infty$.
+
+Now partition $\{0,1,\dots,p-1\}$ into residue classes $r\equiv r_0\pmod M$ ($0\le r_0<M$). Fix $r_0$. For each divisor $g'\mid M$, since $\gcd(p,g')=1$, there exists a unique integer $c_{g'}\in\{0,1,\dots,g'-1\}$ such that $r_0+c_{g'}p\equiv \omega_{g'}\pmod{g'}$, where $\omega_{g'}\in\mathbb{Z}/g'\mathbb{Z}$ is the residue determined by $\omega^{(p)}$. For every $r\in\{0,1,\dots,p-1\}$ with $r\equiv r_0\pmod M$, we have $r\equiv r_0\pmod{g'}$, hence $r+c_{g'}p\equiv \omega_{g'}\pmod{g'}$ and $r+c_{g'}p\equiv r\pmod p$, while $0\le r+c_{g'}p<p+(g'-1)p=p g'$. By uniqueness of CRT residues, the representative of $(r,\omega^{(p)})$ modulo $p g'$ is literally $r+c_{g'}p$. Therefore, on the progression $r\equiv r_0\pmod M$,
+\[
+  Q(r)=\sum_{g'\mid M}w_{g'}(r+c_{g'}p)(p g'-r-c_{g'}p)=-W_M r^2+B r+C
+  =Q_{\max}-W_M(r-r_*)^2,
+\]
+for real constants $B,C,Q_{\max},r_*$ depending only on $(r_0,\omega^{(p)})$, with leading coefficient $W_M=\sum_{g'\mid M}w_{g'}\ge w_1=1$.
+
+Fix $x\in\mathbb{R}$ and $\delta\ge 0$. If $\widetilde{V}_\alpha(r,\omega^{(p)})\in[x,x+\delta]$, then writing $\tilde{x}=(x-C_0(\omega^{(p)}))/A_\alpha(p)$ and $\Delta=\frac{p^2}{4}\varepsilon_y+\frac{\delta}{A_\alpha(p)}$, we must have $Q(r)\in[\tilde{x}-\frac{p^2}{4}\varepsilon_y,\tilde{x}+\frac{\delta}{A_\alpha(p)}]$, an interval of length $\Delta$. Because $W_M\ge 1$, this forces $(r-r_*)^2\in[a,b]$ for an interval $[a,b]$ of length $b-a=\Delta/W_M\le\Delta$.
+\begin{itemize}
+  \item If $b<0$, there are no solutions.
+  \item If $a<0\le b$, then $|r-r_*|\le\sqrt{b}\le\sqrt{\Delta}$, so $r$ lies in a single interval of length $2\sqrt{\Delta}$, containing at most $\frac{2\sqrt{\Delta}}{M}+1$ integers $r\equiv r_0\pmod M$.
+  \item If $0\le a\le b$, then $|r-r_*|\in[\sqrt{a},\sqrt{b}]$. Since $\sqrt{b}-\sqrt{a}\le\sqrt{b-a}\le\sqrt{\Delta}$, $r$ lies in the union of two intervals each of length at most $\sqrt{\Delta}$, containing at most $2(\frac{\sqrt{\Delta}}{M}+1)=\frac{2\sqrt{\Delta}}{M}+2$ integers $r\equiv r_0\pmod M$.
+\end{itemize}
+In all cases, each residue class modulo $M$ contributes at most $\frac{2\sqrt{\Delta}}{M}+2$ values of $r$. Summing over all $M$ residue classes $r_0$ and dividing by $p$ gives
+\[
+  \frac{1}{p}\#\bigl\{r\in\{0,\dots,p-1\}:\widetilde{V}_\alpha(r,\omega^{(p)})\in[x,x+\delta]\bigr\}
+  \le \frac{2\sqrt{\Delta}}{p}+\frac{2M}{p}
+  =\sqrt{\varepsilon_y+\frac{4\delta}{p^2 A_\alpha(p)}}+\frac{2M}{p}.
+\]
+Integrating over $\omega^{(p)}\in\Omega_{\mathcal{P}}^{(p)}$ by Fubini's theorem yields~\eqref{eq:concentration}. Setting $\delta=0$, letting $p\to\infty$ through $\{p\in\mathcal{P}:\alpha_p\ne 0\}$ gives $\nu_\alpha(\{x\})\le\sqrt{\varepsilon_y}$, and letting $y\to\infty$ gives $\nu_\alpha(\{x\})=0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:gaps}}
+We specialize to the Goldbach singular series ($\mathcal{P}=\{p>2\}$, $\alpha_p=(p-1)^{-2}$).
+\begin{lemma}[Conditional divisor bound]\label{lem:cond-div}
+If $m\in\mathcal{Q}_{\mathcal{P}}$ divides $H$, then for every $g\in\mathcal{Q}_{\mathcal{P}}$,
+\[
+  f_g(H)\le \frac{g^2-\gcd(m,g)^2}{4},
+  \qquad\text{and hence}\qquad
+  \sup_{m\mid H}V(H)\le \frac{K-\mathbb{E}[\gcd(m,G)^2]}{4}.
+\]
+\end{lemma}
+\begin{proof}
+Write $d=\gcd(m,g)$ and $g=d g'$ with $g'$ odd. Since $d\mid m\mid H$, we have $r_g=d s$ for some integer $0\le s<g'$, so $f_g(H)=d^2 s(g'-s)\le d^2((g')^2-1)/4=(g^2-d^2)/4$. Taking expectations over $G$ yields the second inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaps}]
+\textbf{(1) Analytic primary gap ($p=3$).}
+We have $A(3)=J/15$. If $3\nmid H$, then $f_3(H)=2$, so $V(H)\ge 2J/15$. If $3\mid H$, then $f_3(H)=0$ and $V(H)\le M-2J/15$ (and by Lemma~\ref{lem:cond-div} with $m=3$, even more sharply $V(H)\le (K-3/2)/4$, since $\mathbb{E}[\gcd(3,G)^2]=1+(9-1)/16=3/2$). For a purely elementary proof with no computer assistance, note that
+\[
+  J\ge 1-\sum_{p>2}\frac{1}{(p-1)^4}\ge 1-\sum_{k\ge 1}\frac{1}{(2k)^4}
+  \ge 1-\frac{1}{16}\left(1+\int_1^\infty t^{-4}\,dt\right)=\frac{11}{12}.
+\]
+For $K$, isolating $p=3$ (where $1+(3+1)/2^3=3/2$) and using $\log(1+x)\le x$ together with $\frac{p+1}{(p-1)^3}=\frac{1}{(p-1)^2}+\frac{2}{(p-1)^3}$ gives
+\[
+  \log\!\left(\frac{K}{3/2}\right)\le \sum_{k\ge 2}\left(\frac{1}{4k^2}+\frac{1}{4k^3}\right)
+  \le \frac{1}{16}+\frac{1}{32}+\int_2^\infty\left(\frac{1}{4t^2}+\frac{1}{4t^3}\right)dt
+  =\frac{1}{16}+\frac{1}{32}+\frac{1}{8}+\frac{1}{32}=\frac{1}{4}.
+\]
+By a geometric majorant for the exponential series, $e^{1/4}\le 1+\frac{1}{4}+\frac{(1/4)^2}{2(1-1/4)}=\frac{31}{24}$, so $K\le \frac{3}{2}\cdot\frac{31}{24}=\frac{31}{16}$ and $M\le 15/64$. Thus no value of $V(H)$ lies in the nonempty open interval $(15/64-11/90,\,11/90)$. By Theorem~\ref{thm:atomless}, the limiting masses of $\{3\mid H\}$ and $\{3\nmid H\}$ are $1/3$ and $2/3$.
+
+\textbf{(2) Certified secondary gap ($p=5$ inside $3\mid H$).}
+Let $P_{17}=\prod_{3\le p\le 17}p=255255$, and factor $G=G_{\le 17}G_{>17}$ with $J_{>17}=\mathbb{P}(G_{>17}=1)=\prod_{p>17}(1-(p-1)^{-4})$ and $K_{\le 17}=\mathbb{E}[G_{\le 17}^2]$. For any $H\ge 1$,
+\[
+  V(H)=J_{>17}V_{\le 17}(H)+\sum_{\substack{g\in\mathcal{Q}\\ P^+(g)>17}}A(g)f_g(H),
+\]
+where $V_{\le 17}(H)=\mathbb{E}[f_{G_{\le 17}}(H)]$ is $P_{17}$-periodic with exact rational values. In particular,
+\[
+  \inf_{\substack{3\mid H\\ 5\nmid H}}V(H)\ge J_{>17}\min_{\substack{0\le H<P_{17}\\ 3\mid H,\,5\nmid H}}V_{\le 17}(H).
+\]
+Conversely, when $15\mid H$, Lemma~\ref{lem:cond-div} gives $f_g(H)\le (g^2-\gcd(15,g)^2)/4$ for every $g$. Since $\gcd(15,G)=\gcd(15,G_{\le 17})$ has $\mathbb{E}[\gcd(15,G)^2]=(1+8/16)(1+24/256)=105/64$, summing the conditional bound over $\{P^+(g)>17\}$ yields
+\[
+  \sup_{15\mid H}V(H)\le J_{>17}\max_{\substack{0\le H<P_{17}\\ 15\mid H}}V_{\le 17}(H)+T_{17}^{(15)},
+  \qquad
+  T_{17}^{(15)}=\frac{(K-105/64)-J_{>17}(K_{\le 17}-105/64)}{4}.
+\]
+The standard-library script \texttt{experiment.py} evaluates the finite minimum (over $68068$ residue classes, attained at $H=51051$) and maximum (over $17017$ residue classes, attained at $H=76575$) in exact integer arithmetic modulo $D=\prod_{3\le p\le 17}(p-1)^4$, and encloses $K$ and $J_{>17}$ using exact $10^{24}$-scaled integer intervals over all odd primes $p\le y=10000$ together with the analytic tail bounds $K_{>y}\le (1-(y-1)^{-1}-(y-1)^{-2})^{-1}$ and $J_{>y}\ge 1-(3(y-1)^3)^{-1}$. This produces the rigorous rational inequalities
+\[
+  \sup_{15\mid H}V(H)\le 0.0295877101 < 0.0297239946\le \inf_{\substack{3\mid H\\ 5\nmid H}}V(H),
+\]
+establishing a strictly positive gap of width at least $1.36\times 10^{-4}$ separating $\{15\mid H\}$ (mass $1/15$) from $\{3\mid H,\,5\nmid H\}$ (mass $4/15$).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:finite-sample}}
+\begin{proof}
+Let $a(n)=1/n$ for odd $n\ge 1$ and $a(n)=0$ for even $n$. For any nonnegative multiplicative function $u$ supported on odd squarefree integers with $u(1)=1$, write $u=a*h$ by Dirichlet convolution. At odd primes $p$, $h(p)=u(p)-1/p$, $h(p^2)=-u(p)/p$, and $h(p^r)=0$ for $r\ge 3$; at $p=2$, $h(2^r)=0$ for $r\ge 1$. If $U=\sum_{n\ge 1}|h(n)|<\infty$, then for every $D\ge 1$ with $L=1+\log D$,
+\[
+  \sum_{n\le D}u(n)\le \sum_{k\le D}|h(k)|\sum_{m\le D/k}\frac{1}{m}\le U L,
+  \qquad
+  \sum_{n>D}\frac{u(n)}{n}\le \sum_{k\ge 1}\frac{|h(k)|}{k}\sum_{m>D/k}\frac{1}{m^2}\le \frac{2U}{D},
+\]
+since $\sum_{m>z}m^{-2}\le 2/z$ for all $z>0$ (using $\lfloor z\rfloor\ge z/2$ for $z\ge 1$, and $\sum_{m\ge 1}m^{-2}=\pi^2/6<2$ for $z<1$).
+
+Apply this to $u=b$ (where $b(p)=(p-2)^{-1}$) and $u=c$ (where $c(p)=\frac{p}{(p-1)(p-2)}$). Using the telescoping sum $\sum_{n\ge 3\text{ odd}}\frac{1}{n(n-2)}=\frac{1}{2}$ and $\frac{4p-2}{p-1}\le 5$ for $p\ge 3$:
+\begin{align*}
+  U_b&=\prod_{p>2}\left(1+\frac{3}{p(p-2)}\right)\le e^{3/2}<4.5,\\
+  U_c&=\prod_{p>2}\left(1+\frac{4p-2}{p(p-1)(p-2)}\right)\le e^{5/2}<12.2.
+\end{align*}
+Moreover, $C_2=\prod_{p>2}(1-(p-1)^{-2})<\frac{3}{4}\cdot\frac{15}{16}\cdot\frac{35}{36}=\frac{175}{256}<0.7$.
+
+For any odd squarefree $d$, $\sum_e b(e)/\operatorname{lcm}(d,e)=(C_2^{-1}/d)\prod_{p\mid d}\frac{p}{p-1}$, so
+\[
+  \sum_{\substack{d>D\text{ or }e>D}}\frac{b(d)b(e)}{\operatorname{lcm}(d,e)}
+  \le 2\sum_{d>D}\frac{b(d)}{C_2 d}\prod_{p\mid d}\frac{p}{p-1}
+  =\frac{2}{C_2}\sum_{d>D}\frac{c(d)}{d}
+  \le \frac{4 U_c}{C_2 D}.
+\]
+Now fix $1\le j,k\le H$. For $1\le m\le X$, every divisor of $m+j$ or $m+k$ is at most $D=X+H$. For any pair $(d,e)$ with $d,e\le D$, the empirical density of $\{1\le m\le X:d\mid m+j,\,e\mid m+k\}$ differs from its full-period density by at most $1/X$. Hence the empirical second cross moment $X^{-1}\sum_{m=1}^X W(m+j)W(m+k)$ differs from its limit by at most
+\[
+  \frac{C_2^2}{X}\left(\sum_{d\le D}b(d)\right)^2 + C_2^2\cdot\frac{4 U_c}{C_2 D}
+  \le \frac{C_2^2 U_b^2 L^2}{X}+\frac{4 C_2 U_c}{D}.
+\]
+Similarly, each shifted first moment $X^{-1}\sum_{m=1}^X W(m+j)$ differs from $1$ by at most $C_2 U_b L/X+2C_2 U_b/D$. Expanding $(W(m+j)-1)(W(m+k)-1)$ and summing over all $H^2$ pairs $(j,k)$ gives
+\[
+  |V_X(H)-V(H)|\le H^2\left(\frac{C_2^2 U_b^2 L^2+2C_2 U_b L}{X}+\frac{4C_2 U_c+4C_2 U_b}{D}\right).
+\]
+Since $D\ge X$, $L\ge 1$, $C_2<0.7$, $U_b<4.5$, and $U_c<12.2$, the total coefficient is bounded by
+\[
+  0.49(20.25)+1.4(4.5)+2.8(12.2)+2.8(4.5)=62.9825<63.\qedhere
+\]
+\end{proof}
+
+\section{Computational Verification and Auxiliary Formalization}
+Two independent verification artifacts accompany this manuscript:
+\begin{enumerate}
+  \item \textbf{Exact Python verification (\texttt{support/experiment.py}).} Using Python's standard library only (exact integers and \texttt{fractions.Fraction}, zero floating-point decisions), the script verifies: (i) all $1278$ finite-product window lengths across $P\in\{3,15,105,1155\}$ and $134$ direct period-mean checks; (ii) the signed multiplicative Ramanujan identity on $P=105$ for $H=1,\dots,24$; (iii) the rigorous $10^{24}$-scaled integer-interval enclosure $0.19235258<M<0.19239684$; and (iv) the exact integer/rational certificate for the secondary range gap in Theorem~\ref{thm:gaps}(2) at $P_{17}=255255$, $y=10000$.
+  \item \textbf{Auxiliary Lean 4 formalization (\texttt{WindowVariance.lean}).} Checked in Lean 4.36.0 with pinned Mathlib, the file formally verifies $17$ declarations (plus $1$ supporting lemma) using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorry}. These cover the discrete odd-residue extrema, simultaneous primorial residue maximization, noncoprime CRT pair cardinality, CRT covariance algebra, general multiplicative local Euler identities (\texttt{general\_local\_identities}), conditional divisor bound (\texttt{cond\_div\_residue\_gap}), $\mathbb{E}[\gcd(15,G)^2]=105/64$, and the square-root and quadratic fiber-localization lemmas underlying Theorem~\ref{thm:atomless}. \emph{Scope boundary:} the infinite-series limit passages, weak convergence on $\Omega_{\mathcal{P}}$, and the top-line analytic theorems themselves remain paper proofs (\texttt{top\_line\_formalized: 0}).
+\end{enumerate}
+
+\section{Discussion and Limitations}
+Several natural questions remain open. First, for the Goldbach singular series, our certificate establishes two gaps (three bands) driven by $p=3$ and $p=5$ inside $3\mid H$; numerical inspection suggests that the $p=7$ splitting inside $15\mid H$ is narrower than the tail $p\ge 11$, raising the question of whether $\overline{\mathcal{R}}$ has only finitely many connected components (or exactly three). Second, while Theorem~\ref{thm:atomless} proves that $\nu_\alpha$ is continuous (atomless), it does not determine whether $\nu_\alpha$ is singular continuous or has an absolutely continuous component. Third, numerical experiments indicate that $|V_X(H)-V(H)|$ decays significantly faster in $H/X$ than the elementary $O(H^2(\log(X+H))^2/X)$ bound of Theorem~\ref{thm:finite-sample}; sharpening the $H$-dependence via large-sieve or Ramanujan-tail methods is a natural follow-up problem. Finally, all results concern the deterministic singular series $W(n)$ and do not imply statements about prime representations.
+
+\section*{AI Contribution and Reproducibility Statements}
+\textbf{AI Contribution Statement.} The initial problem formulation, research workspace organization, verification supervision, and publication governance were directed by Shaoxun Fang. Mathematical derivations, literature comparisons, Python verification scripts, Lean 4 auxiliary proofs, and LaTeX manuscript drafting were performed with substantial autonomous AI assistance. Independent human peer review of all proofs is pending prior to journal publication.
+
+\textbf{Reproducibility Statement.} All LaTeX sources, exact Python verification scripts, Lean 4 auxiliary proofs, pinned toolchain manifests, and SHA-256 checksums are archived at \url{https://github.com/ShakeCrane/Mathematics}. Running \texttt{python tools/verify.py -{}-experiments -{}-lean} reproduces the checksum audit, exact arithmetic certificates, and Lean axiom checks.
 
 \begin{thebibliography}{9}
-\bibitem{languasco} A. Languasco, A singular series average and Goldbach numbers in short intervals, Acta Arith. (1998). \href{https://research.unipd.it/handle/11577/122139}{Bibliographic record}.
-\bibitem{goldston} D. A. Goldston and A. I. Suriajaya, The error term in the Ces\`aro mean of the prime pair singular series, J. Number Theory 227 (2021), 144--157. \href{https://doi.org/10.1016/j.jnt.2021.03.004}{doi:10.1016/j.jnt.2021.03.004}.
-\end{thebibliography}\end{document}
+\bibitem{friedlander-goldston} J. B. Friedlander and D. A. Goldston, Some singular series averages and the distribution of Goldbach numbers in short intervals, \emph{Illinois J. Math.} \textbf{39} (1995), 158--180. \href{https://doi.org/10.1215/ijm/1255986635}{doi:10.1215/ijm/1255986635}.
+\bibitem{gadiyar-padma} H. G. Gadiyar and R. Padma, Ramanujan--Fourier series, the Wiener--Khintchine formula and the distribution of prime pairs, \emph{Physica A} \textbf{269} (1999), 503--510. \href{https://doi.org/10.1016/S0378-4371(99)00171-5}{doi:10.1016/S0378-4371(99)00171-5}.
+\bibitem{goldston-hunts-ngotiaoco} D. A. Goldston, J. Z. Hunts, and T. Ngotiaoco, The tail of the singular series for the prime pair and Goldbach problems, \emph{Funct. Approx. Comment. Math.} \textbf{56} (2017), 117--141. \href{https://arxiv.org/abs/1409.2151}{arXiv:1409.2151}.
+\bibitem{goldston-suriajaya} D. A. Goldston and A. I. Suriajaya, The error term in the Ces\`aro mean of the prime pair singular series, \emph{J. Number Theory} \textbf{227} (2021), 144--157. \href{https://doi.org/10.1016/j.jnt.2021.03.004}{doi:10.1016/j.jnt.2021.03.004}.
+\bibitem{languasco} A. Languasco, A singular series average and Goldbach numbers in short intervals, \emph{Acta Arith.} \textbf{83} (1998), 171--179. \href{https://eudml.org/doc/207113}{EuDML:207113}.
+\bibitem{montgomery-soundararajan} H. L. Montgomery and K. Soundararajan, Primes in short intervals, \emph{Commun. Math. Phys.} \textbf{252} (2004), 589--617. \href{https://arxiv.org/abs/math/0409258}{arXiv:math/0409258}.
+\end{thebibliography}
+\end{document}

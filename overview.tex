@@ -9,30 +9,31 @@
 \hypersetup{pdfauthor={Shaoxun Fang And AI Assistant}}
 \begin{document}
 \maketitle
-Four AI-generated mathematical manuscripts in three result families. These are research drafts; independent correctness and priority review are outstanding. The finite auxiliary Lean results do not establish the full main theorems.
+Four AI-assisted mathematical manuscripts in three result families (version 0.3.0). Independent human peer review is pending. None of the four manuscripts has a fully formalized top-line theorem (\texttt{top\_line\_formalized: 0}).
 
-\section*{Family 001: Analysis / Number theory}
+\section*{Family 002 (Primary Submission Candidate): Number theory}
+\textbf{Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series}\par
+Status: \texttt{READY\_FOR\_SUBMISSION} (preprint package prepared in \texttt{submission/}; human author review and venue sign-off required). Exact random squarefree modulus law for general multiplicative Ramanujan series, sharp unattained extrema, atomlessness of the limiting distribution, three-band range separation for the Goldbach singular series (two gaps: analytic $p=3$ gap and exact integer-interval certified $p=5$ gap at $P_{17}=255255$), and uniform finite-sample bound $63H^2(1+\log(X+H))^2/X$.\par
+\emph{Verification:} 17 checked Lean declarations (plus 1 supporting lemma) and exact Python integer/rational certificates; infinite analytic passages remain paper proofs.\par
+\href{https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026}{Manuscript and supporting artifacts}\par
+
+\section*{Family 001: Analysis / Number theory / Probability}
 \textbf{Exact Fourier extremizers of periodic doubling orbits}\par
-Exact modular Fourier extremizers, including the exceptional period four; a sharp uniform gap and asymptotic.\par
-\emph{Verification:} Five finite abstract ingredients; the all-period classification, computation, and asymptotic are not fully formalized.\par
+Status: \texttt{RESEARCH\_NOTE\_ONLY} (full priority audit against doubling-map ergodic optimization pending). Exact modular Fourier extremizers, including the exceptional period four; sharp uniform gap $3/2$ and asymptotic.\par
+\emph{Verification:} Five finite abstract Lean ingredients and exact integer-interval certificate ($t\le 56$, 3312 representatives).\par
 \href{https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026}{Manuscript and supporting artifacts}\par
 
 \textbf{Cutoff for directed dyadic random walks on Mersenne cycles}\par
-A candidate total-variation cutoff for a directed, nonlazy dyadic walk on all Mersenne moduli.\par
-\emph{Verification:} Three finite auxiliary lemmas; the cutoff theorem is not formalized.\par
+Status: \texttt{RESEARCH\_NOTE\_ONLY} (modest directed/nonlazy Mersenne extension of Hough 2017; same leading constant $c$). Candidate total-variation cutoff at $t\log t/(2c)$.\par
+\emph{Verification:} Three finite auxiliary Lean lemmas; cutoff theorem is unformalized.\par
 \href{https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026}{Manuscript and supporting artifacts}\par
-
-\section*{Family 002: Number theory}
-\textbf{Sharp window variance of the Goldbach singular series}\par
-Exact limiting window variance, sharp endpoints, a disconnected range closure, and a finite-sample bound.\par
-\emph{Verification:} Twelve finite checked declarations and one supporting lemma; the infinite-window variance theorem is not formalized.\par
-\href{https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026}{Manuscript and supporting artifacts}\par
 
 \section*{Family 003: Number theory / Combinatorics}
 \textbf{Sharp localization thresholds for four-term cubic collisions}\par
-A candidate sharp square-root threshold for separated four-term equal-cube collisions.\par
-\emph{Verification:} Eighteen finite declarations; the real limiting threshold is not itself formalized.\par
+Status: \texttt{RESEARCH\_NOTE\_ONLY} (elementary unequal-linear-sum variant of Garaev--Garayev--Konyagin 2026). Sharp square-root threshold $\sqrt{3/2}$ with explicit separated family.\par
+\emph{Verification:} 18 finite Lean declarations; real limiting threshold is unformalized.\par
 \href{https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026}{Manuscript and supporting artifacts}\par
+
 \section*{Scope}
-No claim of a proof of binary Goldbach is made. The repository is an archive of research candidates, not peer-reviewed publications. The manuscript map and per-paper citation entries accompany the collection.
+No claim of a proof of binary Goldbach is made. The repository is an archive of AI-assisted mathematical drafts and reproducible verification artifacts, not peer-reviewed publications.
 \end{document}
