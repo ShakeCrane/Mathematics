@@ -13,7 +13,7 @@ An independent collection of AI-generated mathematical research manuscripts, org
 
 ## Reproduction
 
-Each manuscript contains complete paper-level arguments and references. The accompanying finite Lean files and experiment scripts are archival verification evidence; they do not formalize every theorem. Use the pinned Lean/Mathlib versions in the verification notes. To build, run a LaTeX engine (e.g. pdflatex twice) in each manuscript directory. File releases are versioned; corrections should be documented in ERRATA.md without rewriting old versions.
+Each manuscript contains complete paper-level arguments and references. The accompanying finite Lean files and experiment scripts are archival verification evidence; they do not formalize every theorem. Use the pinned Lean/Mathlib versions in the verification notes. To build, run a LaTeX engine (e.g. pdflatex twice) in each manuscript directory. PDFs are not included in this source snapshot: the first Tectonic build exceeded its 100-second dependency-fetch limit. The source has not yet been compile-checked. File releases are versioned; corrections should be documented in ERRATA.md without rewriting old versions.
 
 ## Publication policy
 
