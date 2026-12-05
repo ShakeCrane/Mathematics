@@ -2,7 +2,7 @@
 
 This repository contains AI-assisted mathematical research manuscripts, reproducible verification artifacts, and pre-submission materials, credited to Shaoxun Fang And AI Assistant. It is organized after [OpenAI/math](https://github.com/openai/math), but is independent of OpenAI and Goldbach.tech.
 
-**Research archive; not peer reviewed.** Version 0.3.0 advances the Goldbach singular-series window variance manuscript (`Family 002`) to a self-contained pre-submission candidate (`READY_FOR_SUBMISSION` for alphaXiv AI Track, pending human author sign-off), while keeping the other three manuscripts as public research notes (`RESEARCH_NOTE_ONLY`). None of the four manuscripts has a fully formalized top-line theorem (`top_line_formalized: 0`). No claim to have solved binary Goldbach is made. No license has been selected yet; venue-specific authorship and licensing requirements must be confirmed by the human author prior to upload.
+**Research archive; not peer reviewed.** Version 0.3.1 advances the Goldbach singular-series window variance manuscript (`Family 002`) to a self-contained pre-submission candidate (`READY_FOR_SUBMISSION` for alphaXiv AI Track, pending human author sign-off), while keeping the other three manuscripts as public research notes (`RESEARCH_NOTE_ONLY`). None of the four manuscripts has a fully formalized top-line theorem (`top_line_formalized: 0`). No claim to have solved binary Goldbach is made. No license has been selected yet; venue-specific authorship and licensing requirements must be confirmed by the human author prior to upload.
 
 ## Navigating the collection
 

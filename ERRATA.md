@@ -10,3 +10,9 @@ The v0.2.2 maintenance changes address local-path redaction, missing historical 
 
 - **Family 002 (Goldbach singular series window variance)** deepened and rewritten as a 12-page preprint (`READY_FOR_SUBMISSION` for alphaXiv AI Track, pending human author sign-off): unified multiplicative Ramanujan framework, atomlessness and concentration bound for the limiting law, certified secondary range gap separating $15 \mid H$ from $3 \mid H,\, 5 \nmid H$ via exact integer-interval arithmetic at $P_{17}=255255$, sharpened finite-sample constant (`63`, down from `107`), and 5 new Lean 4 declarations (17 total).
 - **Families 001 & 003** classified as `RESEARCH_NOTE_ONLY` after prior-art comparison (Hough 2017, Pintz–Ruzsa 2003, Garaev–Garayev–Konyagin 2026). Note for Family 001b (Cutoff): Section 3's phrasing "backward gaps" refers to the forward distance ($< L$) from each unmarked change to the next change, encoded while stepping backward from marked changes; the counting bound $2 t^K (2L)^R$ is unaffected.
+
+## 2026-12-05: v0.3.1 numerical and submission-policy precision
+
+The v0.3.0 secondary-gap proof printed nearest-rounded values as one-sided bounds. Exact rational evaluation gives the safe outward bounds sup(15|H) V(H) <= 0.0295877102 and inf(3|H, 5 not dividing H) V(H) >= 0.0297239946, hence a gap of at least 0.0001362844. The earlier 0.0295877101 upper bound and 0.0001362845 width were false by less than 5e-11; the coarser theorem statement 0.029588 < 0.029723 remains valid. The primary-gap decimal 0.06736 was not supported by the stated enclosure; it is replaced by the analytic bound 7/64 = 0.109375, still sufficient for the gap. Theorem 4.2 now excludes the case where no prime in P is at most y, which would otherwise produce H=0.
+
+The alphaXiv guide now distinguishes its published AI Track policy, screening (not peer review), hosting license, optional irrevocable CC license, and unresolved AI-byline handling.

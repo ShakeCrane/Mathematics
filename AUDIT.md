@@ -10,3 +10,7 @@ All four independent auxiliary Lean files were recompiled via `lake env lean` in
 | Sharp-Window | 17 | PASS | `READY_FOR_SUBMISSION` (alphaXiv AI Track; pending human sign-off) |
 
 No top-line theorem is fully formalized (`top_line_formalized: 0`). Independent human mathematical peer review, license selection, and venue-specific authorship confirmation remain pending before external submission.
+
+## v0.3.1 follow-up audit — 2026-12-05
+
+Re-read the v0.3.0 source and independently re-ran tools/verify.py --experiments --lean in the isolated audit checkout; all four experiments and all four Lean files passed. The package checksums and source archive contents were verified against the repository. Two one-sided decimal claims in the v0.3.0 proof were found to use nearest rounding: the exact rational upper certificate for the secondary gap is 0.02958771014607149..., so <= 0.0295877101 was false; the exact gap is 0.000136284491353..., so >= 0.0001362845 was false. v0.3.1 changes to outward-rounded rational endpoints and adds exact assertions to the script. The displayed primary-gap bound 0.06736 was not justified by the published interval enclosure; it is replaced by the analytically proved 7/64 bound. A small domain qualification was added to Theorem 4.2. No top-line theorem is fully formalized; human mathematical review and venue author/rights confirmation remain pending.

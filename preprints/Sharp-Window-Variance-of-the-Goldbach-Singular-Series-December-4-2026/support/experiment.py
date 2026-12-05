@@ -91,9 +91,11 @@ def check_infinite_bounds_and_second_gap():
     K_hi_full = (K_hi_int * k_rem_num + k_rem_den - 1) // k_rem_den
     M_lo = (F(K_lo_int, B) - 1) / 4
     M_hi = (F(K_hi_full, B) - 1) / 4
+    assert M_lo > F(19235258, 10**8)
+    assert M_hi < F(19239684, 10**8)
     print(
-        'rigorous enclosing decimals for M:', float(M_lo), float(M_hi),
-        'using exact integer-interval endpoints; rounded displays only', flush=True
+        'rigorous enclosing decimals for M: 0.19235258 < M < 0.19239684 '
+        '(exact rational endpoint assertions; float display not used for decisions)', flush=True
     )
 
     # 2. Exact integer/rational certificate for the second range gap at P_17 = 255255
@@ -164,11 +166,19 @@ def check_infinite_bounds_and_second_gap():
     sup_15_hi = J_hi_f * F(max_15, D) + T17_cond15_hi
     inf_3_not5_lo = J_lo_f * F(min_3_not5, D)
     assert inf_3_not5_lo > sup_15_hi, (sup_15_hi, inf_3_not5_lo)
+    # Published decimal endpoints are outward-rounded exact rationals.
+    scale = 10**10
+    sup_upper = F(295877102, scale)
+    inf_lower = F(297239946, scale)
+    gap_lower = inf_lower - sup_upper
+    assert sup_15_hi <= sup_upper, (sup_15_hi, sup_upper)
+    assert inf_3_not5_lo >= inf_lower, (inf_3_not5_lo, inf_lower)
+    assert gap_lower == F(1362844, scale)
     print(
         f'second gap certificate (P_17=255255, y={y}): '
-        f'sup(15|H)<={float(sup_15_hi):.10f} (at H={max_H}), '
-        f'inf(3|H,5∤H)>={float(inf_3_not5_lo):.10f} (at H={min_H}), '
-        f'certified width>={float(inf_3_not5_lo - sup_15_hi):.10f}', flush=True
+        f'sup(15|H)<=0.0295877102 (at H={max_H}), '
+        f'inf(3|H,5∤H)>=0.0297239946 (at H={min_H}), '
+        f'certified width>=0.0001362844', flush=True
     )
 
 if __name__ == '__main__':

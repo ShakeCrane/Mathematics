@@ -3,6 +3,6 @@ primes [3, 5] P 15 all formula windows 15 direct windows 15 peak 41/256 approx 0
 primes [3, 5, 7] P 105 all formula windows 105 direct windows 105 peak 101/576 approx 0.1753472222222222 maximizers [52, 53]
 primes [3, 5, 7, 11] P 1155 all formula windows 1155 direct windows 11 peak 5197/28800 approx 0.1804513888888889 maximizers [577, 578]
 signed multiplicative identity (P=105, H=1..24): EXACT PASS
-rigorous enclosing decimals for M: 0.19235258603697586 0.1923968345696969 using exact integer-interval endpoints; rounded displays only
-second gap certificate (P_17=255255, y=10000): sup(15|H)<=0.0295877101 (at H=76575), inf(3|H,5∤H)>=0.0297239946 (at H=51051), certified width>=0.0001362845
+rigorous enclosing decimals for M: 0.19235258 < M < 0.19239684 (exact rational endpoint assertions; float display not used for decisions)
+second gap certificate (P_17=255255, y=10000): sup(15|H)<=0.0295877102 (at H=76575), inf(3|H,5∤H)>=0.0297239946 (at H=51051), certified width>=0.0001362844
 PASS

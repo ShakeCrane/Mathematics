@@ -1,7 +1,7 @@
 # Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series
 
 - **Status:** `READY_FOR_SUBMISSION` (alphaXiv AI Track; pending human author review and upload)
-- **PDF:** [article.pdf](article.pdf) (12 pages, v0.3.0)
+- **PDF:** [article.pdf](article.pdf) (12 pages, v0.3.1)
 - **LaTeX source:** [build/source/main.tex](build/source/main.tex)
 - **Submission package:** [submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/](../../submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/)
 - **Auxiliary Lean 4 proofs:** [WindowVariance.lean](../../lean/auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/WindowVariance.lean) (17 checked declarations + 1 supporting lemma; `top_line_formalized: 0`)
@@ -19,7 +19,7 @@ This manuscript studies the arithmetic singular series $W(n) = \mathfrak{S}(2n)/
   title        = {Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series},
   year         = {2026},
   month        = dec,
-  version      = {0.3.0},
+  version      = {0.3.1},
   howpublished = {Preprint, \url{https://github.com/ShakeCrane/Mathematics}}
 }
 ```

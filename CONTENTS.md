@@ -1,6 +1,6 @@
 # Manuscript map
 
-Four manuscripts in three result families (version 0.3.0). None has a fully formalized top-line theorem (`top_line_formalized: 0`).
+Four manuscripts in three result families (version 0.3.1). None has a fully formalized top-line theorem (`top_line_formalized: 0`).
 
 ## Family 002 — Primary Submission Candidate
 

@@ -11,11 +11,11 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\draftnotice}{\noindent\textbf{Preprint manuscript, version 0.3.0.} AI-assisted mathematical research and compilation; independent human peer review pending. This paper studies the arithmetic Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$ and related multiplicative Ramanujan series; it makes no claim regarding actual prime-pair counts or the binary Goldbach conjecture.}
+\newcommand{\draftnotice}{\noindent\textbf{Preprint manuscript, version 0.3.1.} AI-assisted mathematical research and compilation; independent human peer review pending. This paper studies the arithmetic Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$ and related multiplicative Ramanujan series; it makes no claim regarding actual prime-pair counts or the binary Goldbach conjecture.}
 
 \title{Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series}
 \author{Shaoxun Fang And AI Assistant\\\small AI-assisted mathematical research manuscript}
-\date{4 December 2026}
+\date{5 December 2026}
 \hypersetup{
   pdftitle={Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series},
   pdfauthor={Shaoxun Fang And AI Assistant}
@@ -94,11 +94,11 @@ with $a_\alpha(1)=b_\alpha(1)=1$, and $a_\alpha(n)=b_\alpha(n)=0$ for $n\notin\m
 \]
 converges absolutely, since $p\mid n$ for only finitely many $p$ and $1+\alpha_p c_p(n)=1-\alpha_p$ otherwise. For the binary Goldbach specialization, we take $\mathcal{P}=\{p>2\}$ and $\alpha_p=(p-1)^{-2}$, which gives
 \[
-  C_\alpha=C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right),
-  \quad
-  b_\alpha(p)=\frac{p/(p-1)^2}{1-1/(p-1)^2}=\frac{1}{p-2},
-  \quad
-  W_\alpha(n)=W(n)=\frac{\mathfrak{S}(2n)}{2},
+\begin{aligned}
+  C_\alpha=C_2&=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right),\\
+  b_\alpha(p)&=\frac{p/(p-1)^2}{1-1/(p-1)^2}=\frac{1}{p-2},\\
+  W_\alpha(n)&=W(n)=\frac{\mathfrak{S}(2n)}{2}.
+\end{aligned}
 \]
 and
 \[
@@ -143,7 +143,7 @@ Assume $(\mathcal{P},\alpha)$ satisfies~\eqref{eq:admissible} and that $\{p\in\m
     \qquad
     \lim_{L\to\infty}\frac{1}{L}\sum_{H=1}^L V_\alpha(H)=\frac{K_\alpha-1}{6}=\frac{2}{3}M_\alpha.
   \]
-  \item For $y\ge 3$, let $P_y=\prod_{p\in\mathcal{P},\,p\le y}p$. Then both $M_\alpha-V_\alpha((P_y-1)/2)$ and $V_\alpha(P_y)$ are bounded above by
+  \item For every $y\ge 3$ such that $\mathcal{P}\cap[3,y]\ne\varnothing$, put $P_y=\prod_{p\in\mathcal{P},\,p\le y}p$. Then both $M_\alpha-V_\alpha((P_y-1)/2)$ and $V_\alpha(P_y)$ are bounded above by
   \[
     \frac{K_\alpha}{4}\sum_{\substack{p\in\mathcal{P}\\ p>y}}\frac{p^2\alpha_p^2}{1+(p^2-1)\alpha_p^2}.
   \]
@@ -166,7 +166,7 @@ Assume $(\mathcal{P},\alpha)$ satisfies~\eqref{eq:admissible} and let $\Omega_{\
 \begin{theorem}[Three-band range separation for the Goldbach singular series]\label{thm:gaps}
 For the binary Goldbach singular series $W(n)=\mathfrak{S}(2n)/2$, let $\overline{\mathcal{R}}=\overline{\{V(H):H\ge 1\}}$ and let $\nu$ be its limiting distribution.
 \begin{enumerate}
-  \item \textbf{Analytic primary gap ($p=3$).} The open interval $(15/64-11/90,\,11/90)\approx(0.11215,0.12222)$ is disjoint from $\overline{\mathcal{R}}$, proved without numerical computation. More sharply, $\sup_{3\mid H}V(H)\le (K-3/2)/4<0.06736$, separating $\{H:3\mid H\}$ (limiting mass $1/3$) from $\{H:3\nmid H\}$ (limiting mass $2/3$).
+  \item \textbf{Analytic primary gap ($p=3$).} The open interval $(15/64-11/90,\,11/90)\approx(0.11215,0.12222)$ is disjoint from $\overline{\mathcal{R}}$, proved without numerical computation. More sharply, $\sup_{3\mid H}V(H)\le (K-3/2)/4\le 7/64=0.109375$, separating $\{H:3\mid H\}$ (limiting mass $1/3$) from $\{H:3\nmid H\}$ (limiting mass $2/3$).
   \item \textbf{Certified secondary gap ($p=5$ inside $3\mid H$).} Using the conditional bound $f_g(H)\le (g^2-\gcd(15,g)^2)/4$ for $15\mid H$ together with the exact integer-interval certificate in \texttt{experiment.py} at $P_{17}=255255$, we have
   \[
     \sup_{15\mid H}V(H)<0.029588<0.029723<\inf_{\substack{3\mid H\\ 5\nmid H}}V(H).
@@ -375,15 +375,16 @@ where $V_{\le 17}(H)=\mathbb{E}[f_{G_{\le 17}}(H)]$ is $P_{17}$-periodic with ex
 \]
 Conversely, when $15\mid H$, Lemma~\ref{lem:cond-div} gives $f_g(H)\le (g^2-\gcd(15,g)^2)/4$ for every $g$. Since $\gcd(15,G)=\gcd(15,G_{\le 17})$ has $\mathbb{E}[\gcd(15,G)^2]=(1+8/16)(1+24/256)=105/64$, summing the conditional bound over $\{P^+(g)>17\}$ yields
 \[
-  \sup_{15\mid H}V(H)\le J_{>17}\max_{\substack{0\le H<P_{17}\\ 15\mid H}}V_{\le 17}(H)+T_{17}^{(15)},
-  \qquad
-  T_{17}^{(15)}=\frac{(K-105/64)-J_{>17}(K_{\le 17}-105/64)}{4}.
+\begin{aligned}
+  \sup_{15\mid H}V(H)&\le J_{>17}\max_{\substack{0\le H<P_{17}\\ 15\mid H}}V_{\le 17}(H)+T_{17}^{(15)},\\
+  T_{17}^{(15)}&=\frac{(K-105/64)-J_{>17}(K_{\le 17}-105/64)}{4}.
+\end{aligned}
 \]
 The standard-library script \texttt{experiment.py} evaluates the finite minimum (over $68068$ residue classes, attained at $H=51051$) and maximum (over $17017$ residue classes, attained at $H=76575$) in exact integer arithmetic modulo $D=\prod_{3\le p\le 17}(p-1)^4$, and encloses $K$ and $J_{>17}$ using exact $10^{24}$-scaled integer intervals over all odd primes $p\le y=10000$ together with the analytic tail bounds $K_{>y}\le (1-(y-1)^{-1}-(y-1)^{-2})^{-1}$ and $J_{>y}\ge 1-(3(y-1)^3)^{-1}$. This produces the rigorous rational inequalities
 \[
-  \sup_{15\mid H}V(H)\le 0.0295877101 < 0.0297239946\le \inf_{\substack{3\mid H\\ 5\nmid H}}V(H),
+  \sup_{15\mid H}V(H)\le 0.0295877102 < 0.0297239946\le \inf_{\substack{3\mid H\\ 5\nmid H}}V(H),
 \]
-establishing a strictly positive gap of width at least $1.36\times 10^{-4}$ separating $\{15\mid H\}$ (mass $1/15$) from $\{3\mid H,\,5\nmid H\}$ (mass $4/15$).
+establishing a strictly positive gap of width at least $1.362844\times 10^{-4}$ separating $\{15\mid H\}$ (mass $1/15$) from $\{3\mid H,\,5\nmid H\}$ (mass $4/15$).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:finite-sample}}
