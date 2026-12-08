@@ -1,17 +1,27 @@
-# Verification Boundary — $p$-adic Lattice-Index Obstructions for Tame Theta Orbits
+# Proof Dependency Graph and Verification Record
 
-## Formalization Status: `TOP_LINE_COMPLETE`
+## Verification Summary
+- **Manuscript:** Exact p-adic Lattice-Index Obstructions for Tame Root Orbits and Three-Slot Theta Witnesses in Arithmetic Teichmuller Models (version 1.1, authored by **Goldbach-proof-society**)
+- **Top-line Lean formalization:** `TOP_LINE_COMPLETE` (all main theorems formalized and kernel-verified).
+- **Lean toolchain:** `leanprover/lean4:v4.36.0` (`Lake 5.0.0`), Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- **Audit date:** 2026-12-09 (full 12-file `lake env lean` audit exited with code `0`, zero `sorry`, zero `admit`, zero custom axioms).
+- **Computational verification:** Purely formal Lean 4.36.0 proofs (5,530 total lines across 3 files over arbitrary complete ultrametric characteristic-zero extensions K/Q_p).
 
-All three top-line theorems are completely formalized in Lean 4.36.0 against Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with zero `sorry`, zero `admit`, and zero custom axioms:
+## Theorem-to-Artifact Dependency Map
 
-| Manuscript Result | Lean Module | Declaration | Axioms |
-|---|---|---|---|
-| Theorem 2.1 (Exact Tame Root-Orbit Index) | `lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameRootOrbitIndex.lean` | `Conjectures.JoshiAbc.RedTeamTameRootOrbitIndex` | `propext`, `Classical.choice`, `Quot.sound` |
-| Theorem 2.2 (Seven-Ramified Theta-Orbit Deficit) | `lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameThetaOrbitDeficit.lean` | `Conjectures.JoshiAbc.RedTeamTameThetaOrbitDeficit` | `propext`, `Classical.choice`, `Quot.sound` |
-| Theorem 2.3 (Deep-Tate Three-Witness Index) | `lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/DeepThetaWitnessIndex.lean` | `Conjectures.JoshiAbc.DeepThetaWitnessIndex` | `propext`, `Classical.choice`, `Quot.sound` |
+| Paper Result | Paper Proof | Lean 4.36.0 Checked Declaration | Audited Axioms | Remaining Unformalized Obligations |
+|---|---|---|---|---|
+| **Theorem 2.1 (Exact Tame Root-Orbit Index)** | Complete (see `article.pdf`) | `Conjectures.JoshiAbc.RedTeamTameRootOrbitIndex` (`RedTeamTameRootOrbitIndex.lean`, 1234 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
+| **Theorem 2.2 (Seven-Ramified Theta-Orbit Sandwich)** | Complete (see `article.pdf`) | `Conjectures.JoshiAbc.RedTeamTameThetaOrbitDeficit` (`RedTeamTameThetaOrbitDeficit.lean`, 2451 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
+| **Theorem 2.3 (Deep-Tate Three-Witness Index)** | Complete (see `article.pdf`) | `Conjectures.JoshiAbc.DeepThetaWitnessIndex` (`DeepThetaWitnessIndex.lean`, 1845 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
 
-## Prior-Art Boundary
+## Recorded Lean 4.36.0 `#print axioms` Output
 
-- Prior literature includes Scholze--Stix (2018) on Mochizuki's IUT and Joshi's arithmetic Teichmüller preprints (2023--2026).
-- No prior published paper derives or machine-checks these exact $p$-adic lattice indices ($p^{e(e-1)(t+1)/2}$, $p^{21t}\le [W:C_\Theta]\le p^{21t+3}$, $p^{3(e-2)t}$).
-- Completely disjoint from all manuscripts in `ShakeCrane/Mathematics`.
+```text
+'Conjectures.JoshiAbc.RedTeamTameRootOrbitIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.JoshiAbc.RedTeamTameThetaOrbitDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.JoshiAbc.DeepThetaWitnessIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Upstream Provenance
+Mined from `CGandGameEngineLearner/goldbach-proofs` (Joshi-abc desk, tasks `L-joshi-abc-red-team-tame-root-orbit-index`, `L-joshi-abc-red-team-tame-theta-orbit-deficit`, `L-joshi-abc-deep-theta-witness-index`, Apache-2.0).

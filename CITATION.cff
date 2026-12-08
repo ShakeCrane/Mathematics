@@ -1,9 +1,8 @@
 cff-version: 1.2.0
-message: "Please cite the specific manuscript version; this is an unreviewed preprint collection mined and formally verified from goldbach-proofs."
-title: Mathematics-Goldbach — AI-assisted research manuscript collection
+message: "Please cite the specific manuscript version; this is an unreviewed community preprint collection authored by Goldbach-proof-society and formally verified in Lean 4.36.0."
+title: Mathematics-Goldbach — Community-authored formally verified mathematics preprints
 authors:
-  - family-names: Fang
-    given-names: Shaoxun
-  - name: AI Assistant
-version: 1.0.0
+  - name: Goldbach-proof-society
+repository-code: "https://github.com/CGandGameEngineLearner/goldbach-proofs"
+version: 1.1.0
 date-released: 2026-12-09

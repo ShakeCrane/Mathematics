@@ -1,36 +1,38 @@
-# Dual fractional-packing obstruction for 17 unit squares at side $s = 4.661$
+# Dual Fractional-Packing Obstruction for 17 Unit Squares at $s = 4.661$
 
-Shaoxun Fang and AI Assistant — 9 December 2026
+- **Author:** Goldbach-proof-society (community collective following `CGandGameEngineLearner/goldbach-proofs` attribution norms)
+- **Status:** Preprint, version 1.1 (`TOP_LINE_COMPLETE` — Lean 4.36.0 kernel-verified)
+- **Date:** 9 December 2026
+- **Primary / Cross-List Categories:** `math.MG` (cross-list: `math.OC, cs.LO`)
+- **MSC 2020:** 52C15, 90C05, 68V20
+- **Upstream Source:** `CGandGameEngineLearner/goldbach-proofs` (Square Packing desk; tasks `L-square-packing-seventeen-weighted-sites-4661-refute`, `L-square-packing-seventeen-charge-angle-refutation`; Apache-2.0)
 
-**Status: manuscript candidate, version 1.0 (`TOP_LINE_COMPLETE` in Lean 4.36.0).** Both main theorems—the LP-duality refutation of all weighted rational point-piercing certificates at side $s\ge 4.661$ via a 560-square (70-orbit) fractional packing, and the explicit 568-site counterexample refuting the $0^\circ$--$45^\circ$ angle reduction—are completely formalized in Lean 4.36.0 with Mathlib (`fc4f59e5`) and audited against standard axioms only. The manuscript has not been independently peer reviewed.
+## Files
 
-## Main theorems
+- [Compiled PDF](article.pdf)
+- [LaTeX source](build/source/main.tex)
+- [Experiment script](support/experiment.py) and [experiment log](support/experiment.log)
+- [Verification record](support/verification.md)
+- [Submission release package](../../submission/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/)
 
-1. **Dual obstruction at $s=4.661$ (`Conjectures.SquarePacking.SeventeenWeightedSites4661Refute`):** There is no finite rational weighted site set $(X_j,Y_j,w_j)$ and $q>0$ with $\sum_j w_j < 17q$ piercing every admissible open unit square in $[0,4.661]^2$. Witness: 560 admissible open unit squares (70 $D_4$-orbits), total weight $136{,}270{,}632 = 17\cdot 8{,}015{,}919 + 9$, pointwise depth $\le 8{,}015{,}919$ certified across 49 exact rational boxes.
-2. **Failure of $0^\circ$--$45^\circ$ angle reduction (`Conjectures.SquarePacking.SeventeenChargeAngleRefutation`):** An explicit 568-site rational configuration pierces every admissible unit square with $0\le b\le a$ ($a^2+b^2=1$), yet misses the admissible unit square centered at $(3/2,2)$ with orientation $(3/5,4/5)$.
+## Verified Lean 4.36.0 Proofs
 
-## Provenance and verification boundary
+- [`lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean`](../../lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean) (`Conjectures.SquarePacking.SeventeenWeightedSites4661Refute`, 1187 lines) — `Theorem 2.1 (Dual Obstruction at s = 4.661)` — **VERIFIED** (`[propext, Classical.choice, Quot.sound]`, zero `sorry`)
+- [`lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean`](../../lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean) (`Conjectures.SquarePacking.SeventeenChargeAngleRefutation`, 172 lines) — `Theorem 2.2 (Failure of 0-45 deg Reduction)` — **VERIFIED** (`[propext, Classical.choice, Quot.sound]`, zero `sorry`)
 
-- Mined and verified from `CGandGameEngineLearner/goldbach-proofs` (Apache-2.0; tasks `L-square-packing-seventeen-weighted-sites-4661-refute` and `L-square-packing-seventeen-charge-angle-refutation`).
-- `build/source/main.tex` is the authoritative LaTeX source; `article.pdf` is compiled directly from it via Tectonic.
-- `lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean` and `SeventeenChargeAngleRefutation.lean` formally prove both top-line theorems (`[propext, Classical.choice, Quot.sound]`).
-- `support/experiment.py` and `support/experiment.log` independently verify the 568-site angle counterexample by exact rational arithmetic.
-- `support/verification.md` records the theorem-to-Lean map and prior-art boundary.
 
-## Build
+## Scope & Non-Claims
 
-```sh
-tectonic build/source/main.tex --outdir build
-cp build/main.pdf article.pdf
-```
+Refutes single-point weighted piercing certificates at $s\ge 4.661$ and non-symmetric $0^\circ$--$45^\circ$ angle reduction; does not exclude compound-charge lower bounds above $4.661$.
 
 ## Citation
 
 ```bibtex
-@misc{fang2026squarepacking17,
-  author = {Fang, Shaoxun and {AI Assistant}},
-  title  = {A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side $s = 4.661$ and Failure of the $0^\circ$--$45^\circ$ Angle Reduction},
-  year   = {2026},
-  note   = {Manuscript candidate, version 1.0 (Lean 4.36.0 TOP\_LINE\_COMPLETE)}
+@misc{goldbach2026squares17,
+  author       = {Goldbach-proof-society},
+  title        = {A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0-45 Degree Angle Reduction},
+  year         = {2026},
+  month        = {December},
+  note         = {Preprint, version 1.1 (Lean 4.36.0 kernel-verified; mined from CGandGameEngineLearner/goldbach-proofs)}
 }
 ```

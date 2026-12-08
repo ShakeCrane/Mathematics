@@ -1,17 +1,25 @@
-# Verification Boundary — Minimal Slice Protocols and Two-Orbit Cyclic Detectors
+# Proof Dependency Graph and Verification Record
 
-## Formalization Status: `TOP_LINE_COMPLETE`
+## Verification Summary
+- **Manuscript:** Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density (version 1.1, authored by **Goldbach-proof-society**)
+- **Top-line Lean formalization:** `TOP_LINE_COMPLETE` (all main theorems formalized and kernel-verified).
+- **Lean toolchain:** `leanprover/lean4:v4.36.0` (`Lake 5.0.0`), Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- **Audit date:** 2026-12-09 (full 12-file `lake env lean` audit exited with code `0`, zero `sorry`, zero `admit`, zero custom axioms).
+- **Computational verification:** Purely formal Lean 4.36.0 proofs (9,166 total lines across 2 files; no external numerical script required).
 
-Both top-line theorems are completely formalized in Lean 4.36.0 against Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with zero `sorry`, zero `admit`, and zero custom axioms:
+## Theorem-to-Artifact Dependency Map
 
-| Manuscript Result | Lean Module | Declaration | Axioms |
-|---|---|---|---|
-| Theorem 2.1 (Exact $n$-Column Minimal Slice Protocol) | `lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean` | `Conjectures.LogRank.MinimalSliceProtocol` | `propext`, `Classical.choice`, `Quot.sound` |
-| Theorem 2.2 (Two-Orbit Cyclic Full Detector) | `lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean` | `Conjectures.LogRank.TwoOrbitFullDetector` | `propext`, `Classical.choice`, `Quot.sound` |
+| Paper Result | Paper Proof | Lean 4.36.0 Checked Declaration | Audited Axioms | Remaining Unformalized Obligations |
+|---|---|---|---|---|
+| **Theorem 2.1 (Exact n-Column Minimal Slice Protocol)** | Complete (see `article.pdf`) | `Conjectures.LogRank.MinimalSliceProtocol` (`MinimalSliceProtocol.lean`, 1602 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
+| **Theorem 2.2 (Two-Orbit Cyclic Full Detector)** | Complete (see `article.pdf`) | `Conjectures.LogRank.TwoOrbitFullDetector` (`TwoOrbitFullDetector.lean`, 7564 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
 
-## Prior-Art Boundary
+## Recorded Lean 4.36.0 `#print axioms` Output
 
-- Prior literature on the log-rank conjecture studies general monochromatic rectangle density (Lovett 2016; Sudakov--Tomon; VibeMathed sub-square-root announcement). Those general rectangle-density results are explicitly excluded from this manuscript.
-- Targeted searches found no prior published paper establishing the exact $n$-column simultaneous detection/affine-uniqueness/rank-protocol theorem or the two-orbit cyclic full detector theorem at $n=3k+1$.
-- Upstream Apache-2.0 credit for the rank-sized protocol sub-lemma in `MinimalSliceProtocol.lean` (Hou Muyang, `goldbach-proofs` PR #88) is preserved verbatim.
-- Completely disjoint from all manuscripts in `ShakeCrane/Mathematics`.
+```text
+'Conjectures.LogRank.MinimalSliceProtocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.LogRank.TwoOrbitFullDetector' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Upstream Provenance
+Mined from `CGandGameEngineLearner/goldbach-proofs` (Log-Rank desk, tasks `L-log-rank-minimal-slice-protocol`, `L-log-rank-two-orbit-full-detector`, Apache-2.0). As recorded in the source header of `MinimalSliceProtocol.lean`, the rank-sized protocol sub-lemma and its supporting lemmas derive from **Hou Muyang**'s contribution in `CGandGameEngineLearner/goldbach-proofs` PR #88 (commit `94de74a4616ae7fb129c05b5a935bb51d6dbb7f6`, Apache-2.0).

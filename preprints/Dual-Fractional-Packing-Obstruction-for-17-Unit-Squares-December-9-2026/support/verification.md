@@ -1,16 +1,25 @@
-# Verification Boundary — Dual Fractional-Packing Obstruction for 17 Unit Squares
+# Proof Dependency Graph and Verification Record
 
-## Formalization Status: `TOP_LINE_COMPLETE`
+## Verification Summary
+- **Manuscript:** A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0-45 Degree Angle Reduction (version 1.1, authored by **Goldbach-proof-society**)
+- **Top-line Lean formalization:** `TOP_LINE_COMPLETE` (all main theorems formalized and kernel-verified).
+- **Lean toolchain:** `leanprover/lean4:v4.36.0` (`Lake 5.0.0`), Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- **Audit date:** 2026-12-09 (full 12-file `lake env lean` audit exited with code `0`, zero `sorry`, zero `admit`, zero custom axioms).
+- **Computational verification:** Exact Python Fraction verification confirmed 0 hits out of 568 rational sites for the admissible square centered at (3/2, 2) with orientation (3/5, 4/5).
 
-Both top-line theorems are completely formalized in Lean 4.36.0 against Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with zero `sorry`, zero `admit`, and zero custom axioms:
+## Theorem-to-Artifact Dependency Map
 
-| Manuscript Result | Lean Module | Declaration | Axioms |
-|---|---|---|---|
-| Theorem 2.1 (Obstruction at $s=4.661$) | `lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean` | `Conjectures.SquarePacking.SeventeenWeightedSites4661Refute` | `propext`, `Classical.choice`, `Quot.sound` |
-| Theorem 2.2 (Angle-Reduction Refutation) | `lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean` | `Conjectures.SquarePacking.SeventeenChargeAngleRefutation` | `propext`, `Classical.choice`, `Quot.sound` |
+| Paper Result | Paper Proof | Lean 4.36.0 Checked Declaration | Audited Axioms | Remaining Unformalized Obligations |
+|---|---|---|---|---|
+| **Theorem 2.1 (Dual Obstruction at s = 4.661)** | Complete (see `article.pdf`) | `Conjectures.SquarePacking.SeventeenWeightedSites4661Refute` (`SeventeenWeightedSites4661Refute.lean`, 1187 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
+| **Theorem 2.2 (Failure of 0-45 deg Reduction)** | Complete (see `article.pdf`) | `Conjectures.SquarePacking.SeventeenChargeAngleRefutation` (`SeventeenChargeAngleRefutation.lean`, 172 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
 
-## Prior-Art Boundary
+## Recorded Lean 4.36.0 `#print axioms` Output
 
-- Prior work on $n=17$ unit square packing gives upper bound $4.67553009\dots$ (Bidwell) and compound-charge lower bound $4.66044275$ (SquareMath R071).
-- No prior paper establishes a machine-checked LP-dual fractional packing refuting all weighted single-point piercing certificates at $s=4.661$ or formally refutes the $0^\circ$--$45^\circ$ angle-reduction shortcut for arbitrary weighted site sets.
-- Completely disjoint from all manuscripts in `ShakeCrane/Mathematics`.
+```text
+'Conjectures.SquarePacking.SeventeenWeightedSites4661Refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.SquarePacking.SeventeenChargeAngleRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Upstream Provenance
+Mined from `CGandGameEngineLearner/goldbach-proofs` (Square Packing desk, tasks `L-square-packing-seventeen-weighted-sites-4661-refute`, `L-square-packing-seventeen-charge-angle-refutation`, Apache-2.0).

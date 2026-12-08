@@ -1,37 +1,40 @@
-# Exact $n$-column minimal slice protocols and two-orbit cyclic detectors at one-third density
+# Exact $n$-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors
 
-Shaoxun Fang and AI Assistant — 9 December 2026
+- **Author:** Goldbach-proof-society (community collective following `CGandGameEngineLearner/goldbach-proofs` attribution norms)
+- **Status:** Preprint, version 1.1 (`TOP_LINE_COMPLETE` — Lean 4.36.0 kernel-verified)
+- **Date:** 9 December 2026
+- **Primary / Cross-List Categories:** `cs.CC` (cross-list: `math.CO, math.CA`)
+- **MSC 2020:** 68Q17, 05D05, 11K38, 42A05
+- **Upstream Source:** `CGandGameEngineLearner/goldbach-proofs` (Log-Rank desk; tasks `L-log-rank-minimal-slice-protocol`, `L-log-rank-two-orbit-full-detector`; Apache-2.0)
 
-**Status: manuscript candidate, version 1.0 (`TOP_LINE_COMPLETE` in Lean 4.36.0).** Both main theorems—the exact $n$-column minimal slice protocol and the two-orbit cyclic full detector for all sufficiently large $k$ ($n=3k+1$)—are completely formalized in Lean 4.36.0 with Mathlib (`fc4f59e5`) and audited against standard axioms only. The manuscript has not been independently peer reviewed.
+## Files
 
-## Main theorems
+- [Compiled PDF](article.pdf)
+- [LaTeX source](build/source/main.tex)
+- [Verification record](support/verification.md)
+- [Submission release package](../../submission/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/)
 
-For all sufficiently large $k$ and $n=3k+1$:
+## Verified Lean 4.36.0 Proofs
 
-1. **Exact $n$-column minimal slice protocol (`Conjectures.LogRank.MinimalSliceProtocol`):** There exists a family $Y\subseteq\binom{[n]}{k}$ of exact cardinality $|Y|=n$ that detects every interior row ($2\le |A|\le n-2$), forces affine uniqueness on the entire $k$-slice, and yields a deterministic $(\operatorname{rank}(M)+1)$-message protocol for every shifted-intersection $\{0,1\}$-matrix $M_{i,B}=|A_i\cap B|-a$ on $Y$.
-2. **Two-orbit cyclic full detector (`Conjectures.LogRank.TwoOrbitFullDetector`):** There exists a single $k$-subset $S\subseteq\mathbb{Z}/n\mathbb{Z}$ such that $\operatorname{orbit}(I)\cup\operatorname{orbit}(S)$ detects every interior row, proved via a self-contained Spencer discrepancy + Rudin--Shapiro + Fejér smoothing + probabilistic perturbation pipeline.
+- [`lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean`](../../lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean) (`Conjectures.LogRank.MinimalSliceProtocol`, 1602 lines) — `Theorem 2.1 (Exact n-Column Minimal Slice Protocol)` — **VERIFIED** (`[propext, Classical.choice, Quot.sound]`, zero `sorry`)
+- [`lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean`](../../lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean) (`Conjectures.LogRank.TwoOrbitFullDetector`, 7564 lines) — `Theorem 2.2 (Two-Orbit Cyclic Full Detector)` — **VERIFIED** (`[propext, Classical.choice, Quot.sound]`, zero `sorry`)
 
-## Provenance and verification boundary
 
-- Mined and verified from `CGandGameEngineLearner/goldbach-proofs` (Apache-2.0; tasks `L-log-rank-minimal-slice-protocol` and `L-log-rank-two-orbit-full-detector`). The rank-sized protocol sub-lemma credits Hou Muyang's PR #88 (`94de74a4`, Apache-2.0).
-- `build/source/main.tex` is the authoritative LaTeX source; `article.pdf` is compiled directly from it via Tectonic.
-- `lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean` (1,600 lines) and `TwoOrbitFullDetector.lean` (7,562 lines) formally prove both top-line theorems (`[propext, Classical.choice, Quot.sound]`).
-- `support/verification.md` records the theorem-to-Lean map and prior-art boundary.
+### Contributor Attribution
+As recorded in the source header of `MinimalSliceProtocol.lean`, the rank-sized protocol sub-lemma and its supporting lemmas derive from **Hou Muyang**'s contribution in `CGandGameEngineLearner/goldbach-proofs` PR #88 (commit `94de74a4616ae7fb129c05b5a935bb51d6dbb7f6`, Apache-2.0).
 
-## Build
+## Scope & Non-Claims
 
-```sh
-tectonic build/source/main.tex --outdir build
-cp build/main.pdf article.pdf
-```
+Establishes structural slice-detection and minimal-protocol theorems at density $n=3k+1$; makes no claim to resolve the general Lovász--Saks log-rank conjecture.
 
 ## Citation
 
 ```bibtex
-@misc{fang2026minimalslice,
-  author = {Fang, Shaoxun and {AI Assistant}},
-  title  = {Exact $n$-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density},
-  year   = {2026},
-  note   = {Manuscript candidate, version 1.0 (Lean 4.36.0 TOP\_LINE\_COMPLETE)}
+@misc{goldbach2026logrank,
+  author       = {Goldbach-proof-society},
+  title        = {Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density},
+  year         = {2026},
+  month        = {December},
+  note         = {Preprint, version 1.1 (Lean 4.36.0 kernel-verified; mined from CGandGameEngineLearner/goldbach-proofs)}
 }
 ```

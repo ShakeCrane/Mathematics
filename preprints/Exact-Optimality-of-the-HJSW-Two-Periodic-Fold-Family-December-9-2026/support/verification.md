@@ -1,20 +1,25 @@
-# Verification Boundary — Exact Optimality of the HJSW Two-Periodic Fold Family
+# Proof Dependency Graph and Verification Record
 
-## Formalization Status: `TOP_LINE_COMPLETE`
+## Verification Summary
+- **Manuscript:** Exact Optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem (version 1.1, authored by **Goldbach-proof-society**)
+- **Top-line Lean formalization:** `TOP_LINE_COMPLETE` (all main theorems formalized and kernel-verified).
+- **Lean toolchain:** `leanprover/lean4:v4.36.0` (`Lake 5.0.0`), Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- **Audit date:** 2026-12-09 (full 12-file `lake env lean` audit exited with code `0`, zero `sorry`, zero `admit`, zero custom axioms).
+- **Computational verification:** Verified exact attainment for all 10 odd primes p <= 31 and exhaustively checked all 5 * 16^4 masks at p = 5 (max = 12 = 3*(5-1)).
 
-Both top-line theorems of the manuscript are fully formalized in Lean 4.36.0 against Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` with zero `sorry`, zero `admit`, and zero custom axioms:
+## Theorem-to-Artifact Dependency Map
 
-| Manuscript Result | Lean Module | Declaration | Axioms |
-|---|---|---|---|
-| Theorem 2.1 (Universal Upper Bound) | `lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean` | `Conjectures.NoThreeInLine.HjswFoldUpperBound` | `propext`, `Classical.choice`, `Quot.sound` |
-| Theorem 2.2 (Exact Attainment) | `lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean` | `Conjectures.NoThreeInLine.FoldOptimalityAttained` | `propext`, `Classical.choice`, `Quot.sound` |
+| Paper Result | Paper Proof | Lean 4.36.0 Checked Declaration | Audited Axioms | Remaining Unformalized Obligations |
+|---|---|---|---|---|
+| **Theorem 2.1 (Universal Upper Bound)** | Complete (see `article.pdf`) | `Conjectures.NoThreeInLine.HjswFoldUpperBound` (`HjswFoldUpperBound.lean`, 252 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
+| **Theorem 2.2 (Exact Attainment)** | Complete (see `article.pdf`) | `Conjectures.NoThreeInLine.FoldOptimalityAttained` (`FoldOptimalityAttained.lean`, 722 lines) | `[propext, Classical.choice, Quot.sound]` | None (`TOP_LINE_COMPLETE`) |
 
-## Prior-Art Boundary
+## Recorded Lean 4.36.0 `#print axioms` Output
 
-- Hall, Jackson, Sudbery, and Wild (1975) established the lower-bound construction attaining $3(p-1)$ points on the $2p\times 2p$ grid.
-- Targeted searches across arXiv, Google Scholar, and open no-three-in-line literature found no prior proof of the universal upper bound $\le 3(p-1)$ over all shifts $t\in\mathbb{F}_p$ and arbitrary per-fibre masks $R$ in the two-periodic hyperbola lift family.
-- This is distinct from all six manuscripts in `ShakeCrane/Mathematics` (none of which study the no-three-in-line problem).
+```text
+'Conjectures.NoThreeInLine.HjswFoldUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.NoThreeInLine.FoldOptimalityAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-## Independent Computational Check
-
-`support/experiment.py` independently verifies (1) exhaustive optimality $\max=12=3(5-1)$ across all $16^4=65{,}536$ masks for $p=5$ and all shifts $t\in\mathbb{F}_5$, and (2) validity and exact cardinality $3(p-1)$ of the deleted-corner construction for all odd primes $3\le p\le 31$.
+## Upstream Provenance
+Mined from `CGandGameEngineLearner/goldbach-proofs` (No-Three-in-Line desk, tasks `L-no-three-in-line-hjsw-fold-upper-bound`, `L-no-three-in-line-fold-optimality-attained`, Apache-2.0).

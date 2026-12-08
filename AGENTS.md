@@ -35,7 +35,7 @@
 ## 2. 溯源、许可与归属规范
 
 1. 所有源自 `CGandGameEngineLearner/goldbach-proofs`（Apache-2.0）的 Lean 证明与命题，必须在论文 `README.md`、`support/verification.md` 与 `main.tex` 的 Provenance / Acknowledgments 中写明上游任务 ID、模块名及开源归属（如源文件中注明具体社区贡献者与 PR，须如实保留）。
-2. 默认作者署名遵循仓库规范 `Shaoxun Fang and AI Assistant`；若未来向外部平台投稿，须由用户最终确认署名、社区致谢及许可方式。
+2. 作者署名统一采用社区集体署名 `Goldbach-proof-society`，并遵循上游 `CGandGameEngineLearner/goldbach-proofs` 仓库的社区归属规范（清晰保留上游仓库来源、任务 ID、Apache-2.0 溯源及源码中注明的具体个人贡献者与 PR 致谢）；外部平台投稿时由用户最终确认发布渠道与许可条款。
 3. 未经用户明确批准，不得添加仓库级 `LICENSE` 或代表用户执行外部投稿、选择不可撤销的 CC 许可或发布声明。
 
 ## 3. Lean 4 形式化硬性标准

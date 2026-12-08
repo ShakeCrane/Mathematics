@@ -1,7 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=1.05in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,microtype,xurl}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\emergencystretch=2em
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -10,20 +12,19 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{Sharp First-Crossing Radical Prefix Bounds and a $7/12$ Top-Three Factor Product Inequality for Odd Perfect Numbers}
-\author{Shaoxun Fang and AI Assistant\\
-\small AI-assisted mathematical research manuscript (mined and formal-verified from \texttt{goldbach-proofs})}
+\author{Goldbach-proof-society\thanks{Community-authored, machine-verified research manuscript compiled from formally verified results of the open Apache-2.0 repository \nolinkurl{https://github.com/CGandGameEngineLearner/goldbach-proofs} (Odd Perfect Numbers research desk).}}
 \date{9 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{center}
-\textbf{Research manuscript, version 1.0 (TOP\_LINE\_COMPLETE in Lean 4.36.0).}\\
-All three main theorems are completely formalized in Lean~4.36.0 with Mathlib and audited against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The manuscript has not been independently peer reviewed.
+\small\textbf{Preprint, version 1.1 (\texttt{TOP\_LINE\_COMPLETE}, Lean~4.36.0 kernel-verified).}\\
+All three main theorems are completely formalized in Lean~4.36.0 with Mathlib (\texttt{fc4f59e5}) and verified against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry}.
 \end{center}
 
 \begin{abstract}
-Any odd perfect number $n$ satisfies the Euler abundancy identity $\prod_{p\mid n}\frac{p}{p-1}>2$, equivalently $\prod_{p\mid n}(1-1/p)<1/2$, and has the Euler factorization $n=q^\alpha m^2$ with special (Euler) prime $q\equiv\alpha\equiv 1\pmod 4$. Bounding the radical of the first abundancy-crossing prime prefix and controlling the product of the largest prime factors of $n$ are two central quantitative ingredients in effective finiteness bounds (following Dickson, Nielsen, and Stone).
+Any odd perfect number $n$ satisfies the Euler abundancy identity $\prod_{p\mid n}\frac{p}{p-1}>2$, equivalently $\prod_{p\mid n}(1-1/p)<1/2$, and has the Euler factorization $n=q^\alpha m^2$ with special (Euler) prime $q\equiv\alpha\equiv 1\pmod 4$. Bounding the radical of the first abundancy-crossing prime prefix and controlling the product of the largest prime factors of $n$ are two central quantitative ingredients in effective finiteness bounds (following Dickson and Nielsen).
 
 We prove two sharp, unconditional improvements, both completely machine-checked in Lean~4.36.0:
 \begin{enumerate}
@@ -35,7 +36,7 @@ F_k(8/5) & \text{if } 5\in A,\\
 F_k(3/2) & \text{if } \min A\ge 7.
 \end{cases}
 \]
-This refines Stone's first-crossing product recursion by exploiting the odd-prime gap structure and the initial Euler-product defect.
+This refines the classical Sylvester-type first-crossing product recursion by exploiting the odd-prime gap structure and the initial Euler-product defect.
 \item \textbf{Top-three factor product bound $(abc)^{12}<(2n)^7$:} If $n$ is an odd perfect number whose three largest prime factors $a<b<c$ have exact $p$-adic valuations $v_a(n)=2$, $v_b(n)=2$, and $v_c(n)=1$ (so the Euler prime $c$ is the largest prime factor of $n$), then
 \[
 (abc)^{12} < (2n)^7,
@@ -44,9 +45,16 @@ strictly improving the $3/5=7.2/12$ exponent barrier arising from overlapping di
 \end{enumerate}
 \end{abstract}
 
+\noindent\textbf{2020 Mathematics Subject Classification:} 11A25, 11N37, 68V20.\\
+\textbf{Keywords:} odd perfect numbers, abundancy index, radical prefix bounds, Sylvester recurrence, formal verification, Lean~4.
+
 \section{Introduction}
 
-An odd integer $n\ge 1$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)=\sum_{d\mid n}d$. Since $\sigma(n)/n=\prod_{p^e\parallel n}\frac{p^{e+1}-1}{p^e(p-1)}<\prod_{p\mid n}\frac{p}{p-1}$, any odd perfect number must satisfy $\prod_{p\mid n}(1-1/p)<1/2$. Ordering the prime factors of $n$, the minimal prefix $A$ that first crosses $\prod_{p\in A}(1-1/p)\le 1/2$ controls the radical of $n$ via doubly exponential Sylvester/Cook--Stone recurrences~\cite{Nielsen2003,Stone2020}. When $3\nmid n$, all prime factors satisfy $p\ge 5$; separating the case $5\in A$ from $\min A\ge 7$ allows tighter base constants $8/5$ and $3/2$ in the doubly exponential envelope $F_k(t)=t^{2^k}-t^{2^{k-1}}$.
+An odd integer $n\ge 1$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)=\sum_{d\mid n}d$. Since
+\[
+\frac{\sigma(n)}{n}=\prod_{p^e\parallel n}\frac{p^{e+1}-1}{p^e(p-1)}<\prod_{p\mid n}\frac{p}{p-1},
+\]
+any odd perfect number must satisfy $\prod_{p\mid n}(1-1/p)<1/2$. Ordering the prime factors of $n$, the minimal prefix $A$ that first crosses $\prod_{p\in A}(1-1/p)\le 1/2$ controls the radical of $n$ via doubly exponential Sylvester-type recurrences~\cite{Dickson1913,Nielsen2003,Nielsen2015}. When $3\nmid n$, all prime factors satisfy $p\ge 5$; separating the case $5\in A$ from $\min A\ge 7$ allows tighter base constants $8/5$ and $3/2$ in the doubly exponential envelope $F_k(t)=t^{2^k}-t^{2^{k-1}}$.
 
 A complementary line of attack bounds the largest prime factors of an odd perfect number $n$ in terms of $n$ itself. When the three largest prime factors $a<b<c$ have exponents $v_a(n)=v_b(n)=2$ and $v_c(n)=1$, the divisor factors $\sigma(a^2)=a^2+a+1$, $\sigma(b^2)=b^2+b+1$, and $(c+1)/2$ must all divide $n$. Tracking the exact valuations of $a,b,c$ inside these three factors yields a finite case-cover over valuation tuples $(u_a,w_a,u_b,w_b,u_c,v_c)$ that closes the previous $3/5$-exponent overlap and establishes $(abc)^{12}<(2n)^7$.
 
@@ -85,14 +93,14 @@ Let $n$ be an odd perfect number, and let $a<b<c$ be its three largest prime fac
 \section{Proof Architecture}
 
 \subsection{First-Crossing Radical Prefixes (Theorems~\ref{thm:five} and~\ref{thm:rough})}
-The proofs (formalized in \texttt{BlueFiveStartRadicalPrefix.lean} and \texttt{RoughStartRadicalPrefix.lean}) refine the Cook--Stone greedy extremal sequence:
+The proofs (formalized in \nolinkurl{BlueFiveStartRadicalPrefix.lean} and \nolinkurl{RoughStartRadicalPrefix.lean}) refine the greedy extremal Sylvester sequence:
 \begin{enumerate}
-\item \textbf{Cook's strict comparison lemma (\texttt{cook\_lemma\_strict}):} Given a first-crossing prime sequence $p_0<p_1<\dots<p_{k-1}$ and an extremal Sylvester-type comparison sequence $y_i$ with $\prod(1-1/y_i)=1/2$, majorization forces $\prod p_i\le \prod y_i$ provided the tail products dominate term-by-term.
-\item \textbf{Odd-prime gap strengthening (\texttt{next\_prime\_ge}, \texttt{next\_prime\_ge\_seven}):} Because all $p_i\ge 5$ are odd primes, $p_{i+1}\ge p_i+2$, and after splitting on the second prime (in Theorem~\ref{thm:five}) or tracking the moving initial prime $p_0\ge 7$ together with the remaining length (in Theorem~\ref{thm:rough}), the initial Euler-product defect absorbs the leading constant into the Sylvester recurrence $\alpha_0=\alpha$, $\alpha_{i+1}=\alpha_i^2-\alpha_i+1$ (\texttt{stone\_theorem1}, \texttt{prod\_cal\_le\_ratio\_mul\_pow}), yielding the explicit envelopes $F_k(8/5)$ and $F_k(3/2)$.
+\item \textbf{Strict comparison lemma (\nolinkurl{cook_lemma_strict}):} Given a first-crossing prime sequence $p_0<p_1<\dots<p_{k-1}$ and an extremal Sylvester-type comparison sequence $y_i$ with $\prod(1-1/y_i)=1/2$, majorization forces $\prod p_i\le \prod y_i$ provided the tail products dominate term-by-term.
+\item \textbf{Odd-prime gap strengthening (\nolinkurl{next_prime_ge}, \nolinkurl{next_prime_ge_seven}):} Because all $p_i\ge 5$ are odd primes, $p_{i+1}\ge p_i+2$, and after splitting on the second prime (in Theorem~\ref{thm:five}) or tracking the moving initial prime $p_0\ge 7$ together with the remaining length (in Theorem~\ref{thm:rough}), the initial Euler-product defect absorbs the leading constant into the Sylvester recurrence $\alpha_0=\alpha$, $\alpha_{i+1}=\alpha_i^2-\alpha_i+1$ (\nolinkurl{stone_theorem1}, \nolinkurl{prod_cal_le_ratio_mul_pow}), yielding the explicit envelopes $F_k(8/5)$ and $F_k(3/2)$.
 \end{enumerate}
 
 \subsection{Top-Three Factor Product Inequality (Theorem~\ref{thm:top3})}
-The proof (formalized in \texttt{RedBEulerTopThreeProduct.lean}) analyzes the prime-power decomposition of the three divisor factors
+The proof (formalized in \nolinkurl{RedBEulerTopThreeProduct.lean}) analyzes the prime-power decomposition of the three divisor factors
 \[
 A_0 = a^2+a+1,\qquad B_0 = b^2+b+1,\qquad C_0 = \frac{c+1}{2},
 \]
@@ -101,30 +109,51 @@ all of which divide $n$ because $\sigma(n)=2n$ and $v_a(n)=v_b(n)=2$, $v_c(n)=1$
 u_a=v_b(A_0),\; w_a=v_c(A_0),\quad u_b=v_a(B_0),\; w_b=v_c(B_0),\quad u_c=v_a(C_0),\; v_c=v_b(C_0).
 \]
 \begin{enumerate}
-\item \textbf{Exclusion of mutual cycles (\texttt{not\_both\_cycle}):} For odd primes $5\le p<q$, $q$ cannot divide $p^2+p+1$ while $p$ simultaneously divides $q^2+q+1$ with large valuation, eliminating high-overlap cycles.
-\item \textbf{Monomial comparison engine (\texttt{monomial\_step}):} Stripping the $\{a,b,c\}$-parts of $A_0,B_0,C_0$ leaves co-factors dividing $n/(a^2b^2c)$, giving lower bounds on $2n$ as monomials in $a,b,c$ combined with the trivial inequality $a^2b^2c\le n$.
-\item \textbf{Finite tuple cover (\texttt{cover\_tuples}):} Partitioning all possible valuation tuples $(u_a,w_a,u_b,w_b,u_c,v_c)$ into explicit cases (including the special case $a=3$) shows that every admissible tuple satisfies $(abc)^{12}<(2n)^7$.
+\item \textbf{Exclusion of mutual cycles (\nolinkurl{not_both_cycle}):} For odd primes $5\le p<q$, $q$ cannot divide $p^2+p+1$ while $p$ simultaneously divides $q^2+q+1$ with large valuation, eliminating high-overlap cycles.
+\item \textbf{Monomial comparison engine (\nolinkurl{monomial_step}):} Stripping the $\{a,b,c\}$-parts of $A_0,B_0,C_0$ leaves co-factors dividing $n/(a^2b^2c)$, giving lower bounds on $2n$ as monomials in $a,b,c$ combined with the trivial inequality $a^2b^2c\le n$.
+\item \textbf{Finite tuple cover (\nolinkurl{cover_tuples}):} Partitioning all possible valuation tuples $(u_a,w_a,u_b,w_b,u_c,v_c)$ into explicit cases (including the special case $a=3$) shows that every admissible tuple satisfies $(abc)^{12}<(2n)^7$.
 \end{enumerate}
 
-\section{Prior Art and Verification Scope}
+\section{Formal Verification and Prior Art}
 
-Classical bounds on the size of odd perfect numbers in terms of their number of prime factors $\omega(n)$ go back to Dickson (1913), Nielsen~\cite{Nielsen2003} ($n<2^{4^{\omega(n)}}$), and Stone's first-crossing radical bounds. No prior published paper proves the sharpened rough-start first-crossing envelopes $F_k(8/5)$ ($5\in A$) and $F_k(3/2)$ ($\min A\ge 7$) or the strict $7/12$-exponent inequality $(abc)^{12}<(2n)^7$ for top-three prime factors with exponents $(2,2,1)$, nor provides machine-checked Lean~4 proofs.
+Classical bounds on the size of odd perfect numbers in terms of their number of prime factors $\omega(n)$ go back to Dickson~\cite{Dickson1913} and Nielsen~\cite{Nielsen2003,Nielsen2015}. No prior published paper proves the sharpened rough-start first-crossing envelopes $F_k(8/5)$ ($5\in A$) and $F_k(3/2)$ ($\min A\ge 7$) or the strict $7/12$-exponent inequality $(abc)^{12}<(2n)^7$ for top-three prime factors with exponents $(2,2,1)$, nor provides machine-checked Lean~4 proofs.
 
-All three theorems (\texttt{BlueFiveStartRadicalPrefix}, \texttt{RoughStartRadicalPrefix}, \texttt{RedBEulerTopThreeProduct}) are completely formalized in Lean~4.36.0 (Mathlib \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard axioms.
+All three main theorems have been kernel-checked in Lean~4.36.0 (Mathlib commit \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard axioms (Table~\ref{tab:verify}). An independent exact-rational Python script (\nolinkurl{support/experiment.py}) also checks first-crossing prefixes starting at $5$, $7$, and $11$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Theorem-to-Lean kernel verification summary (Lean~4.36.0, Mathlib \texttt{fc4f59e5}).}
+\label{tab:verify}
+\begin{tabularx}{\textwidth}{l X r l}
+\toprule
+Result & Audited Lean Declaration & Lines & Axioms \\
+\midrule
+Theorem~\ref{thm:five} & \nolinkurl{Conjectures.OddPerfect.BlueFiveStartRadicalPrefix} & 961 & Standard 3 only \\
+Theorem~\ref{thm:rough} & \nolinkurl{Conjectures.OddPerfect.RoughStartRadicalPrefix} & 950 & Standard 3 only \\
+Theorem~\ref{thm:top3} & \nolinkurl{Conjectures.OddPerfect.RedBEulerTopThreeProduct} & 531 & Standard 3 only \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section*{Provenance and Acknowledgments}
-This manuscript synthesizes and presents machine-checked theorems mined from the open Apache-2.0 repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Odd Perfect Numbers desk, tasks \texttt{L-odd-perfect-blue-five-start-radical-prefix}, \texttt{L-odd-perfect-rough-start-radical-prefix}, and \texttt{L-odd-perfect-red-b-euler-top-three-product}).
+This manuscript is authored collectively by \textbf{Goldbach-proof-society} and presents machine-checked theorems from the open Apache-2.0 repository \nolinkurl{CGandGameEngineLearner/goldbach-proofs} (Odd Perfect Numbers desk, tasks \nolinkurl{L-odd-perfect-blue-five-start-radical-prefix}, \nolinkurl{L-odd-perfect-rough-start-radical-prefix}, and \nolinkurl{L-odd-perfect-red-b-euler-top-three-product}).
 
 \begin{thebibliography}{9}
+\bibitem{Dickson1913}
+L.~E. Dickson,
+\emph{Finiteness of the odd perfect and primitive abundant numbers with $n$ distinct prime factors},
+Amer. J. Math. \textbf{35} (1913), 413--422.
+
 \bibitem{Nielsen2003}
 P.~P. Nielsen,
 \emph{An upper bound for odd perfect numbers},
 Integers \textbf{3} (2003), A14, 9 pp.
 
-\bibitem{Stone2020}
-R.~Stone,
-\emph{First-crossing radical bounds for abundancy prefixes},
-Working note / elementary sieve bounds for odd perfect numbers.
+\bibitem{Nielsen2015}
+P.~P. Nielsen,
+\emph{Odd perfect numbers, Diophantine equations, and upper bounds},
+Math. Comp. \textbf{84} (2015), 2549--2560.
 \end{thebibliography}
 
 \end{document}
