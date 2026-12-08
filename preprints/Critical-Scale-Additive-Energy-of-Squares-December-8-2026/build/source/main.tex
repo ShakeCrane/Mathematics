@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Critical-Scale Additive Energy of Short Intervals of Squares}
+\author{Shaoxun Fang and AI Assistant\\\small AI-assisted mathematical research manuscript}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{Research manuscript, version 0.1.}\\
+The main asymptotic is proved on paper below. The argument has not been independently peer reviewed or formalized in Lean. The accompanying computation is a consistency check, not a proof of the asymptotic or of its error term.
+\end{center}
+
+\begin{abstract}
+For fixed $\lambda>0$, let
+\[
+ A_n(\lambda)=\{j^2:n\le j\le n+\lfloor\lambda\sqrt n\rfloor\}.
+\]
+We determine the mean nontrivial additive energy of these sets at the critical square-root scale. If $E_+(A)$ denotes the number of ordered solutions of $x_1+x_2=x_3+x_4$ in $A^4$, put
+\[
+ E^*(A)=E_+(A)-2|A|^2+|A|.
+\]
+We prove
+\[
+ \sum_{X\le n<2X}E^*(A_n(\lambda))
+ =C(\lambda)X^{3/2}+O_\lambda(X),
+\]
+where
+\[
+ C(\lambda)=\frac{16}{3}(2\sqrt2-1)
+ \sum_{1\le k<\lambda^2/8}
+ \left(\sum_{d\mid 2k}\frac{\varphi(d)}d\right)
+ \left(
+ \lambda\operatorname{arcosh}\frac{\lambda}{\sqrt{8k}}
+ -\sqrt{\lambda^2-8k}
+ \right).
+\]
+In particular, the mean nontrivial energy vanishes identically when $\lambda\le\sqrt8$, whereas $C(\lambda)>0$ for every $\lambda>\sqrt8$. The threshold agrees with the sharp Sidon threshold for short intervals of squares, while the theorem gives an explicit average-energy law above that threshold.
+\end{abstract}
+
+\section{Introduction}
+
+The additive energy of a finite set $A\subset\mathbb Z$ is
+\[
+ E_+(A)=\#\{(x_1,x_2,x_3,x_4)\in A^4:x_1+x_2=x_3+x_4\}.
+\]
+The trivial solutions contribute $2|A|^2-|A|$. Thus $E^*(A)$ counts precisely the nontrivial ordered additive collisions.
+
+We study the square set
+\[
+ A_n(\lambda)=\{j^2:n\le j\le n+H_n\},\qquad
+ H_n=\lfloor\lambda\sqrt n\rfloor,
+\]
+and its dyadic-block mean nontrivial energy. This is a critical-scale problem: the shortest nontrivial collision of two sums of squares first becomes possible at a window width asymptotic to $\sqrt{8n}$.
+
+Garaev, Garayev and Konyagin proved an exact short-interval Sidon threshold for squares and showed that the leading constant $\sqrt8$ is sharp; see Theorem 2.1 and Theorem 2.3 of \cite{GGK}. Their result determines when a collision can first occur. The present question is different: once the window is above the threshold, how many nontrivial ordered collisions occur on average, and what is the leading constant? The formula below answers this average-energy question. It does not improve the known Sidon threshold.
+
+\section{The exact parametrization}
+
+Write $m_n=|A_n(\lambda)|=H_n+1$ and
+\[
+ \mathcal E_\lambda(X)=\sum_{X\le n<2X}E^*(A_n(\lambda)).
+\]
+
+\begin{lemma}[Parametrization of square collisions]\label{lem:param}
+Every nontrivial equality between two unordered pairs of squares has, after ordering its four indices, the form
+\[
+ a^2+d^2=b^2+c^2,\qquad a<b\le c<d.
+\]
+There are unique positive integers $k,u,v$ with $u\le v$ such that
+\[
+ b=a+u+2k,\quad c=a+v+2k,\quad d=a+u+v+2k,
+ \quad uv=2k(a+k).
+\]
+Conversely, every positive $k,u,v$ with $2k\mid uv$ gives an integer solution by setting
+\[
+ a=\frac{uv}{2k}-k,\quad
+ b=a+u+2k,\quad c=a+v+2k,\quad d=a+u+v+2k.
+\]
+\end{lemma}
+
+\begin{proof}
+Order the four indices. Convexity of $x\mapsto x^2$ shows that a nontrivial pairing must pair the smallest and largest indices against the two middle indices. Put $u=d-c$ and $v=d-b$. From
+\[
+ (d-c)(d+c)=(b-a)(b+a)
+\]
+and $d+c>b+a$, we get $b-a>d-c$, so
+\[
+ q:=b+c-a-d=(b-a)-(d-c)>0.
+\]
+The equality of squares modulo $2$ implies that $q$ is even; write $q=2k$. The definitions give
+\[
+ b=a+u+q,\quad c=a+v+q,\quad d=a+u+v+q.
+\]
+Substitution into $a^2+d^2=b^2+c^2$ yields
+$2uv=2qa+q^2$, or $uv=q(a+q/2)=2k(a+k)$.
+The converse follows by reversing the calculation. Uniqueness follows from the definitions of $u,v$ and $k$.
+\end{proof}
+
+\begin{lemma}[Exact energy count]\label{lem:energy}
+For every $n\ge1$,
+\[
+ E^*(A_n(\lambda))
+ =4\sum_{k\ge1}\ \sum_{\substack{u,v\ge1\\2k\mid uv}}
+ \mathbf 1_{\{\,n\le a_{k,u,v},\
+ a_{k,u,v}+u+v+2k\le n+H_n\,\}},
+ \tag{2.1}
+\]
+where $a_{k,u,v}=uv/(2k)-k$. Moreover, any nonzero summand satisfies
+\[
+ 8k<\lambda^2.
+ \tag{2.2}
+\]
+\end{lemma}
+
+\begin{proof}
+A collision lies in the interval of indices $[n,n+H_n]$ exactly when its smallest index is at least $n$ and its largest index is at most $n+H_n$. Apply Lemma~\ref{lem:param}. In (2.1) we sum over ordered pairs $(u,v)$, so a collision with $b<c$ occurs twice and one with $b=c$ occurs once. The corresponding ordered additive-energy multiplicity is respectively $8$ and $4$. Thus each ordered pair contributes exactly $4$, proving (2.1).
+
+For a nonzero summand, put $a=a_{k,u,v}$ and $q=2k$. Then $a\ge n$ and
+\[
+ \lambda\sqrt n\ge H_n\ge u+v+q
+ \ge 2\sqrt{uv}+q
+ =2\sqrt{q(a+k)}+q
+ >2\sqrt{qn}.
+\]
+Hence $\lambda^2>4q=8k$.
+\end{proof}
+
+\section{The lattice-point average}
+
+For fixed $q\ge1$, define
+\[
+ \rho(q)=\frac1{q^2}
+ \#\{(r,s)\in(\mathbb Z/q\mathbb Z)^2:rs\equiv0\pmod q\}.
+\]
+
+\begin{lemma}[CRT density]\label{lem:density}
+For every positive integer $q$,
+\[
+ \rho(q)=\frac1q\sum_{d\mid q}\frac{\varphi(d)}d.
+\]
+For every compactly supported, piecewise Lipschitz function $F$ on $(0,\infty)^2$ with piecewise smooth boundary,
+\[
+ \sum_{\substack{u,v\ge1\\q\mid uv}}
+ F\left(\frac u{\sqrt X},\frac v{\sqrt X}\right)
+ =\rho(q)X\iint_{\mathbb R_{>0}^2}F(s,t)\,ds\,dt
+ +O_{q,F}(\sqrt X).
+ \tag{3.1}
+\]
+\end{lemma}
+
+\begin{proof}
+For each residue $u\bmod q$, the congruence $q\mid uv$ has exactly $\gcd(u,q)$ solutions $v\bmod q$. Therefore
+\[
+ q^2\rho(q)=\sum_{u\bmod q}\gcd(u,q)
+ =\sum_{g\mid q}g\,\varphi(q/g)
+ =q\sum_{d\mid q}\frac{\varphi(d)}d.
+\]
+This proves the density formula. For (3.1), split the sum into the finitely many residue classes $(u_0,v_0)\bmod q$ satisfying $q\mid u_0v_0$. On each class the scaled points form a square lattice of mesh $q/\sqrt X$. The standard two-dimensional Riemann-sum estimate for a compactly supported piecewise Lipschitz function with piecewise smooth boundary has error $O_{q,F}(\sqrt X)$. Summing over the admissible residue classes gives (3.1).
+\end{proof}
+
+For $q>0$ and $\lambda>2\sqrt q$, define
+\[
+ F_{q,\lambda}(s,t)
+ =\left(\lambda\sqrt{\frac{st}{q}}-s-t\right)_+
+ \mathbf 1_{\{q\le st\le2q\}},
+\]
+and let
+\[
+ I(q,\lambda)=\iint_{\mathbb R_{>0}^2}F_{q,\lambda}(s,t)\,ds\,dt.
+\]
+
+\begin{lemma}[Window-count approximation]\label{lem:window}
+Fix $\lambda>0$ and $k$ with $q=2k<\lambda^2/4$. Then
+\[
+ \sum_{\substack{u,v\ge1\\q\mid uv}}
+ \#\left\{X\le n<2X:
+ n\le a_{k,u,v},\
+ a_{k,u,v}+u+v+q\le n+\lfloor\lambda\sqrt n\rfloor
+ \right\}
+ =
+ \rho(q)I(q,\lambda)X^{3/2}+O_\lambda(X).
+ \tag{3.2}
+\]
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ s=\frac u{\sqrt X},\qquad t=\frac v{\sqrt X},\qquad
+ r=\frac{uv}{qX}.
+\]
+For every tuple counted on the left, $u+v+q\le\lambda\sqrt{2X}$, so $u,v=O_\lambda(\sqrt X)$ and there are $O_\lambda(X)$ possible pairs.
+
+First exclude the endpoint strips
+\[
+ |r-1|\le C_\lambda X^{-1/2},
+ \qquad |r-2|\le C_\lambda X^{-1/2},
+\]
+with $C_\lambda$ sufficiently large. Each strip contains $O_\lambda(\sqrt X)$ admissible lattice pairs: in the $(s,t)$ plane it has area $O_\lambda(X^{-1/2})$ inside a fixed compact region, and the residue-class lattice estimate gives the same order of magnitude. Each pair can be contained in at most $O_\lambda(\sqrt X)$ windows. Thus the total contribution of the endpoint strips is $O_\lambda(X)$.
+
+For the remaining pairs, the lower endpoint $n\le a:=uv/q-k$ and the upper condition
+\[
+ a+u+v+q\le n+\lfloor\lambda\sqrt n\rfloor
+\]
+show that the admissible $n$ form an interval of length
+\[
+ \lambda\sqrt a-(u+v)+O_\lambda(1)
+ =\sqrt X\left(\lambda\sqrt{\frac{st}{q}}-s-t\right)_+
+ +O_\lambda(1).
+\]
+Here we used $a=uv/q-k$ and the fact that $k$ is fixed. The floor changes the count by at most $O(1)$. Summing the $O(1)$ errors over $O_\lambda(X)$ pairs costs $O_\lambda(X)$. Applying Lemma~\ref{lem:density} to $F_{q,\lambda}$ gives
+\[
+ \sqrt X\left(\rho(q)X I(q,\lambda)+O_\lambda(\sqrt X)\right)
+ =\rho(q)I(q,\lambda)X^{3/2}+O_\lambda(X).
+\]
+Together with the endpoint-strip contribution this proves (3.2).
+\end{proof}
+
+\section{Evaluation of the main integral}
+
+\begin{lemma}\label{lem:integral}
+For $\lambda>2\sqrt q$,
+\[
+ I(q,\lambda)=\frac{4q}{3}(2\sqrt2-1)
+ \left(
+ \lambda\operatorname{arcosh}\frac{\lambda}{2\sqrt q}
+ -\sqrt{\lambda^2-4q}
+ \right).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the change of variables
+\[
+ s=\sqrt{qr}\,e^z,\qquad t=\sqrt{qr}\,e^{-z}.
+\]
+Its Jacobian is $q$, and $q\le st\le2q$ becomes $1\le r\le2$. Also
+\[
+ \lambda\sqrt{\frac{st}{q}}-s-t
+ =\sqrt r\,(\lambda-2\sqrt q\cosh z).
+\]
+Thus the positive support is $|z|<A$, where
+$A=\operatorname{arcosh}(\lambda/(2\sqrt q))$, and
+\[
+\begin{aligned}
+ I(q,\lambda)
+ &=q\int_1^2\sqrt r\,dr
+   \int_{-A}^{A}(\lambda-2\sqrt q\cosh z)\,dz\\
+ &=q\cdot\frac23(2\sqrt2-1)
+   \left(2\lambda A-4\sqrt q\sinh A\right).
+\end{aligned}
+\]
+Since $2\sqrt q\sinh A=\sqrt{\lambda^2-4q}$, the claimed formula follows.
+\end{proof}
+
+\section{Main theorem}
+
+\begin{theorem}[Critical-scale mean additive energy]\label{thm:main}
+For every fixed $\lambda>0$,
+\[
+ \mathcal E_\lambda(X)
+ =C(\lambda)X^{3/2}+O_\lambda(X),
+\]
+where
+\[
+ C(\lambda)=\frac{16}{3}(2\sqrt2-1)
+ \sum_{1\le k<\lambda^2/8}
+ \left(\sum_{d\mid 2k}\frac{\varphi(d)}d\right)
+ \left(
+ \lambda\operatorname{arcosh}\frac{\lambda}{\sqrt{8k}}
+ -\sqrt{\lambda^2-8k}
+ \right).
+ \tag{5.1}
+\]
+Consequently, $C(\lambda)=0$ for $0<\lambda\le\sqrt8$, and $C(\lambda)>0$ for $\lambda>\sqrt8$. In the former range, $E^*(A_n(\lambda))=0$ for every $n\ge1$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:energy}, only the finitely many integers $k<\lambda^2/8$ contribute. For each such $k$, apply Lemma~\ref{lem:window} with $q=2k$, and multiply by the factor $4$ in (2.1). Lemmas~\ref{lem:density} and \ref{lem:integral} give
+\[
+ 4\rho(q)I(q,\lambda)
+ =\frac{16}{3}(2\sqrt2-1)
+ \left(\sum_{d\mid q}\frac{\varphi(d)}d\right)
+ \left(
+ \lambda\operatorname{arcosh}\frac{\lambda}{2\sqrt q}
+ -\sqrt{\lambda^2-4q}
+ \right).
+\]
+Substituting $q=2k$ yields (5.1). Every summand is positive when $8k<\lambda^2$, so $C(\lambda)>0$ precisely when $\lambda>\sqrt8$. If $\lambda\le\sqrt8$, (2.2) excludes every nontrivial collision in every window, so the energy excess is identically zero.
+\end{proof}
+
+\begin{remark}
+The coefficient in (5.1) is continuous at each threshold $\lambda=\sqrt{8k}$ because the newly appearing summand tends to zero there. The theorem gives a full mean-energy law, not merely the existence of one collision above the Sidon threshold.
+\end{remark}
+
+\section{Numerical consistency checks}
+
+The accompanying standard-library Python script enumerates the factor parameters and counts every admissible window exactly, using integer arithmetic for all divisibility, floor-square-root, and interval decisions. The transcendental coefficient is evaluated only for comparison. The following table records the normalized exact counts; it is not used in the proof.
+
+\[
+\begin{array}{c|r|r|r}
+\lambda&C(\lambda)&X=10^4:\ \mathcal E_\lambda(X)/X^{3/2}
+&X=10^5:\ \mathcal E_\lambda(X)/X^{3/2}\\ \hline
+3&0.581012279&0.513360&0.5593586\\
+4&10.196292951&9.913040&10.1058563\\
+5&34.756123380&33.479480&34.3427800\\
+6&83.298841551&79.981172&82.2324978
+\end{array}
+\]
+The observed approach is consistent with an $O_\lambda(X)$ remainder, but numerical agreement does not establish that remainder.
+
+\section{Relation to prior work and open checks}
+
+Garaev--Garayev--Konyagin prove that the square sequence in a one-sided interval of length asymptotic to $\sqrt{8N}$ is Sidon, with a sharp endpoint, and that every fixed enlargement beyond $\sqrt{8N}$ eventually admits a collision \cite[Theorems 2.1 and 2.3]{GGK}. Gabdullin's work on trigonometric polynomials with square frequencies studies related short-interval additive relations and $L^4$ bounds \cite{Gabdullin}. These results establish the critical scale and motivate the present problem. The candidate contribution here is the explicit dyadic-block average of the nontrivial energy, including its arithmetic coefficient and $O_\lambda(X)$ error.
+
+The following checks remain important before submission:
+\begin{enumerate}
+\item A comprehensive search for earlier mean-value asymptotics for the number of equal sums of two squares in moving square-index windows, including work on local additive energy and Ramanujan expansions.
+\item Independent verification of the endpoint-strip count and the uniformity of the $O_\lambda(X)$ error in the lattice-sum passage.
+\item A separate audit of the ordered-energy multiplicity factor $4$ in (2.1), especially the diagonal case $u=v$.
+\item Lean formalization of the finite parametrization and exact multiplicity identity, if feasible. The asymptotic lattice-point argument is not formalized.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{GGK}
+M. Z. Garaev, F. M. Garayev and S. V. Konyagin,
+\emph{On Sidon sets with squares, cubes and quartics in short intervals},
+Analysis Mathematica 52 (2026), 949--970.
+\href{https://doi.org/10.1007/s10476-026-00184-y}{doi:10.1007/s10476-026-00184-y};
+\href{https://arxiv.org/abs/2602.08807}{arXiv:2602.08807}.
+\bibitem{Gabdullin}
+M. R. Gabdullin,
+\emph{Trigonometric polynomials with frequencies in the set of squares and divisors in a short interval},
+Journal of Fourier Analysis and Applications 30 (2024), Paper No. 2.
+\bibitem{CC}
+J. Cilleruelo and A. C\'ordoba,
+\emph{Trigonometric polynomials and lattice points},
+Proceedings of the American Mathematical Society 115 (1992), 899--905.
+\end{thebibliography}
+\end{document}
