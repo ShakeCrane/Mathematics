@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact $n$-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density}
+\author{Shaoxun Fang and AI Assistant\\
+\small AI-assisted mathematical research manuscript (mined and formal-verified from \texttt{goldbach-proofs})}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Research manuscript, version 1.0 (TOP\_LINE\_COMPLETE in Lean 4.36.0).}\\
+Both main theorems are completely formalized in Lean~4.36.0 with Mathlib and audited against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The manuscript has not been independently peer reviewed.
+\end{center}
+
+\begin{abstract}
+Let $n=3k+1$ and let $\binom{[n]}{k}$ denote the weight-$k$ Boolean slice at density approaching $1/3$. For two subsets $A,B\subseteq [n]$ and $a\in\mathbb{Z}$, say that $(A,B)$ is \emph{$a$-adjacent} if $|A\cap B|\in\{a,a+1\}$. A column family $Y\subseteq\binom{[n]}{k}$ \emph{detects} all interior rows if for every $A\subseteq [n]$ with $2\le |A|\le n-2$ and every $a\in\mathbb{Z}$, there exists $B\in Y$ with $|A\cap B|\notin\{a,a+1\}$. Such detecting families govern affine rigidity and low-rank communication protocols for $\{0,1\}$-matrices arising from shifted intersection counts $|A_i\cap B|-a$ in the study of the log-rank conjecture.
+
+We establish two sharp structural theorems for all sufficiently large $k$ ($n=3k+1$), both completely machine-checked in Lean~4.36.0:
+\begin{enumerate}
+\item \textbf{Exact $n$-column minimal slice protocol:} There exists a family $Y\subseteq\binom{[n]}{k}$ of \emph{exact} cardinality $|Y|=n$ (the linear-algebraic minimum) that simultaneously (i) detects every interior row, (ii) forces affine uniqueness on the entire $k$-slice, and (iii) guarantees a deterministic communication protocol of size $\operatorname{rank}(M)+1$ for every $\{0,1\}$-matrix $M_{i,B}=|A_i\cap B|-a$ whose rows satisfy $|A_i\cap B|\in\{a,a+1\}$ on $Y$.
+\item \textbf{Two-orbit cyclic full detector:} Letting $I=\{0,1,\dots,k-1\}\subset\mathbb{Z}/n\mathbb{Z}$, there exists a single $k$-subset $S\subseteq\mathbb{Z}/n\mathbb{Z}$ such that the union of just two cyclic translation orbits $\operatorname{orbit}(I)\cup\operatorname{orbit}(S)$ (cardinality at most $2n$) detects every interior row. The proof combines a self-contained Spencer three-valued discrepancy coloring, a Rudin--Shapiro cosine polynomial with Chebyshev root separation, nonnegative Fej\'er-kernel smoothing, and a finite probabilistic perturbation.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+In communication complexity, the Lov\'asz--Saks log-rank conjecture asks whether every Boolean matrix $M\in\{0,1\}^{m\times N}$ of real rank $r$ admits a deterministic communication protocol of cost $\operatorname{poly}(\log r)$. A natural structured testbed consists of $\{0,1\}$-matrices whose entries arise as shifted intersection sizes $M_{i,B}=|A_i\cap B|-a\in\{0,1\}$ between a family of row sets $A_i\subseteq[n]$ and a column family $Y\subseteq\binom{[n]}{k}$.
+
+If $Y$ detects every interior row ($2\le |A|\le n-2$), then any row $A_i$ satisfying $|A_i\cap B|\in\{a,a+1\}$ for all $B\in Y$ must be extremal: $|A_i|\in\{0,1,n-1,n\}$. Once rows are restricted to singletons, co-singletons, $\emptyset$, and $[n]$, the indicator vectors of $Y$ control both affine uniqueness on the full slice $\binom{[n]}{k}$ and the existence of an optimal $(\operatorname{rank}(M)+1)$-message protocol.
+
+Since the span of the indicator vectors of $\binom{[n]}{k}$ has dimension $n$ (for $2\le k\le n-2$), any column family $Y\subseteq\binom{[n]}{k}$ with affine uniqueness must have $|Y|\ge n$. Theorem~\ref{thm:minimal} shows that for all sufficiently large $k$ at one-third density $n=3k+1$, the exact minimum $|Y|=n$ suffices simultaneously for full interior detection, affine uniqueness, and rank-sized protocols. Theorem~\ref{thm:twoorbit} shows that under cyclic translation symmetry $\mathbb{Z}/n\mathbb{Z}$, just \emph{two} cyclic orbits---the canonical interval orbit $\operatorname{orbit}(I)$ together with a single seed orbit $\operatorname{orbit}(S)$---already detect every interior row.
+
+\section{Definitions and Main Theorems}
+
+Fix $k\ge 2$ and $n=3k+1$, identifying $[n]=\mathbb{Z}/n\mathbb{Z}=\operatorname{Fin} n$. Let $\mathcal{L}_k=\binom{[n]}{k}$. For $A,B\subseteq[n]$ and $a\in\mathbb{Z}$, define
+\[
+\operatorname{adj}(A,B,a) \iff |A\cap B|=a \;\vee\; |A\cap B|=a+1.
+\]
+A family $Y\subseteq\mathcal{L}_k$ \emph{detects all interior rows}, written $\operatorname{detects}(Y)$, if
+\[
+\forall A\subseteq[n],\quad 2\le |A|\le n-2 \implies \forall a\in\mathbb{Z},\;\exists B\in Y,\;\neg\operatorname{adj}(A,B,a).
+\]
+We say $Y$ has \emph{affine uniqueness on $\mathcal{L}_k$}, written $\operatorname{uniqueOn}(Y)$, if whenever $w:[n]\to\mathbb{R}$ and $c\in\mathbb{R}$ satisfy $\sum_{x\in B}w(x)=c$ for all $B\in Y$, we also have $\sum_{x\in B}w(x)=c$ for all $B\in\mathcal{L}_k$.
+
+For $S\subseteq\mathbb{Z}/n\mathbb{Z}$ and $t\in\mathbb{Z}/n\mathbb{Z}$, write $S+t=\{x+t:x\in S\}$ and $\operatorname{orbit}(S)=\{S+t:t\in\mathbb{Z}/n\mathbb{Z}\}$. Let $I=\{0,1,\dots,k-1\}\subseteq\mathbb{Z}/n\mathbb{Z}$.
+
+\begin{theorem}[Exact $n$-Column Minimal Slice Protocol]\label{thm:minimal}
+There exists an absolute constant $K\in\mathbb{N}$ such that for every $k\ge\max(K,2)$ and $n=3k+1$, there exists a nonempty family $Y\subseteq\binom{[n]}{k}$ with $|Y|=n$ satisfying:
+\begin{enumerate}
+\item $\operatorname{detects}(Y)$;
+\item $\operatorname{uniqueOn}(Y)$;
+\item for every $m\in\mathbb{N}$, every row family $A:\operatorname{Fin} m\to\mathcal{P}([n])$, and every $a\in\mathbb{Z}$ such that $\operatorname{adj}(A_i,B,a)$ holds for all $i\in\operatorname{Fin} m$ and $B\in Y$, the $\{0,1\}$-matrix $M\in\mathbb{R}^{m\times Y}$ defined by $M_{i,B}=|A_i\cap B|-a$ admits a deterministic protocol $(\operatorname{send},\operatorname{reply},\operatorname{out})$ with message set $\operatorname{Fin}(\operatorname{rank}(M)+1)$ computing $M$ exactly:
+\[
+\operatorname{out}(i,\operatorname{reply}(\operatorname{send}(i),B))=\mathrm{true} \iff M_{i,B}=1.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Two-Orbit Cyclic Full Detector]\label{thm:twoorbit}
+There exists an absolute constant $K\in\mathbb{N}$ such that for every $k\ge\max(K,2)$ and $n=3k+1$, there exists a $k$-subset $S\subseteq\mathbb{Z}/n\mathbb{Z}$ such that
+\[
+\operatorname{detects}\bigl(\operatorname{orbit}(I)\cup\operatorname{orbit}(S)\bigr).
+\]
+\end{theorem}
+
+\section{Proof Architecture of Theorem~\ref{thm:minimal}}
+
+The proof of Theorem~\ref{thm:minimal} (formalized in \texttt{MinimalSliceProtocol.lean}) proceeds in three stages:
+\begin{enumerate}
+\item \textbf{Probabilistic $k$-tuple selection (\texttt{selected\_tuple}):} Partition interior rows $A\subseteq[n]$ ($2\le|A|\le n-2$) into \emph{small/co-small rows} ($2\le\min(|A|,n-|A|)\le M$, with $M=10^6$, numbering at most $(M+1)n^M$) and \emph{large interior rows} ($M<\min(|A|,n-|A|)$, numbering at most $2^n$). Using exact hypergeometric concentration and union bounds over random $k$-tuples $f:\operatorname{Fin} k\to\mathcal{L}_k$ of $k$-subsets, for all sufficiently large $k$ there exists an injective $k$-tuple $f$ whose indicator vectors are linearly independent and whose $k$ columns already detect every interior row.
+\item \textbf{Basis completion to exact size $n$ (\texttt{completed\_basis}):} Because $\operatorname{span}\{\mathbf{1}_B:B\in\mathcal{L}_k\}=\mathbb{R}^n$ for $2\le k\le n-2$ (\texttt{span\_slice}), the $k$ linearly independent columns of $f$ extend to a basis $Y\subseteq\mathcal{L}_k$ of $\mathbb{R}^n$ of exact cardinality $|Y|=n$. Any linear functional constant on $Y$ is uniquely determined on $\mathbb{R}^n$ and hence constant on all of $\mathcal{L}_k$, establishing $\operatorname{uniqueOn}(Y)$, while monotonicity preserves $\operatorname{detects}(Y)$.
+\item \textbf{Rank-sized protocol (\texttt{rank\_sized\_protocol}):} When $\operatorname{detects}(Y)$ holds, every row $A_i$ with $\operatorname{adj}(A_i,B,a)$ for all $B\in Y$ has $|A_i|\in\{0,1,n-1,n\}$. Each such row is either constant on $Y$ or supported on a single coordinate (or its complement), so the distinct rows of $M$ lie in an affine family of dimension $\operatorname{rank}(M)$ whose evaluation on $Y$ is determined by at most $\operatorname{rank}(M)+1$ messages.
+\end{enumerate}
+
+\section{Proof Architecture of Theorem~\ref{thm:twoorbit}}
+
+Achieving full interior detection with only \emph{two} cyclic orbits $\operatorname{orbit}(I)\cup\operatorname{orbit}(S)$ is substantially harder than selecting $k$ unconstrained columns, because cyclic translates are strongly correlated. The self-contained proof in \texttt{TwoOrbitFullDetector.lean} (7,562 lines) builds a complete discrete harmonic-analysis and discrepancy pipeline:
+\begin{enumerate}
+\item \textbf{Spencer three-valued discrepancy coloring (\texttt{TwoOrbitDiscrepancy}):} A self-contained finite-combinatorics proof of Spencer's~\cite{Spencer1985} partial coloring lemma via Shannon entropy (Gibbs inequality), Rademacher Hoeffding bounds, and Hamming-ball counting, extended to arbitrary fractional starting vectors $x_0\in[-1,1]^n$ and iterated to a full $\pm 1$ coloring.
+\item \textbf{Rudin--Shapiro cosine polynomial (\texttt{TwoOrbitCosine}):} Constructs a flat Rudin--Shapiro cosine polynomial with exact parallelogram-law derivative bounds, Rolle/mean-value-theorem interval regularity, and Chebyshev root counting to isolate well-separated ``bad runs'' where the cosine spectrum is small.
+\item \textbf{Fej\'er-kernel smoothing and flat Littlewood seed (\texttt{TwoOrbitFejer}, \texttt{discrete\_flat\_littlewood\_seed}):} Applies nonnegative Fej\'er-kernel smoothing and two-stage discrepancy coloring to produce an odd sine polynomial large on every bad run at all $n$-th roots of unity, yielding a flat discrete Fourier seed $S_0\subseteq\mathbb{Z}/n\mathbb{Z}$ whose translates detect all large interior rows via Parseval / Fourier variance.
+\item \textbf{Probabilistic perturbation for small rows (\texttt{TwoOrbitPerturb}, \texttt{seed\_family\_exists}):} Perturbs $S_0$ to a nearby $k$-subset $S$ using a finite product-weight distribution, preserving the Fourier lower bound (\texttt{perturb\_fourier\_preserve}) while simultaneously killing all remaining small-row obstructions (rows that miss or contain every translate of $S$) via exact union bounds (\texttt{perturb\_small\_rows\_tail\_lt}).
+\end{enumerate}
+
+\section{Prior Art and Verification Scope}
+
+Spencer's six-standard-deviations discrepancy theorem~\cite{Spencer1985} and Lov\'asz--Saks / Lovett's work on the log-rank conjecture~\cite{Lovett2016} provide the classical background. No prior published paper establishes either the exact $n$-column simultaneous detection + affine-uniqueness + $(\operatorname{rank}(M)+1)$-protocol theorem (Theorem~\ref{thm:minimal}) or the two-orbit cyclic full detector theorem at one-third density (Theorem~\ref{thm:twoorbit}), nor formalizes Spencer's discrepancy lemma + Rudin--Shapiro / Fej\'er flat-polynomial construction in Lean~4.
+
+Both Theorem~\ref{thm:minimal} (\texttt{Conjectures.LogRank.MinimalSliceProtocol}) and Theorem~\ref{thm:twoorbit} (\texttt{Conjectures.LogRank.TwoOrbitFullDetector}) are completely formalized in Lean~4.36.0 (Mathlib \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard Lean axioms.
+
+\section*{Provenance and Acknowledgments}
+This manuscript synthesizes and presents machine-checked theorems mined from the open Apache-2.0 repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Log-Rank desk, tasks \texttt{L-log-rank-minimal-slice-protocol} and \texttt{L-log-rank-two-orbit-full-detector}). As recorded in the source header of \texttt{MinimalSliceProtocol.lean}, the rank-sized protocol sub-lemma and its supporting lemmas derive from Hou Muyang's contribution in \texttt{goldbach-proofs} PR~\#88 (commit \texttt{94de74a4616ae7fb129c05b5a935bb51d6dbb7f6}, Apache-2.0).
+
+\begin{thebibliography}{9}
+\bibitem{Spencer1985}
+J.~Spencer,
+\emph{Six standard deviations suffice},
+Trans. Amer. Math. Soc. \textbf{289} (1985), 679--706.
+
+\bibitem{Lovett2016}
+S.~Lovett,
+\emph{Communication is bounded by root of rank},
+J. ACM \textbf{63} (2016), Art. 1, 9 pp.
+\end{thebibliography}
+
+\end{document}

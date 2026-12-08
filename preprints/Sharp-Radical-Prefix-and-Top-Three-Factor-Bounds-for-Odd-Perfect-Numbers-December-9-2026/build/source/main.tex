@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp First-Crossing Radical Prefix Bounds and a $7/12$ Top-Three Factor Product Inequality for Odd Perfect Numbers}
+\author{Shaoxun Fang and AI Assistant\\
+\small AI-assisted mathematical research manuscript (mined and formal-verified from \texttt{goldbach-proofs})}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Research manuscript, version 1.0 (TOP\_LINE\_COMPLETE in Lean 4.36.0).}\\
+All three main theorems are completely formalized in Lean~4.36.0 with Mathlib and audited against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The manuscript has not been independently peer reviewed.
+\end{center}
+
+\begin{abstract}
+Any odd perfect number $n$ satisfies the Euler abundancy identity $\prod_{p\mid n}\frac{p}{p-1}>2$, equivalently $\prod_{p\mid n}(1-1/p)<1/2$, and has the Euler factorization $n=q^\alpha m^2$ with special (Euler) prime $q\equiv\alpha\equiv 1\pmod 4$. Bounding the radical of the first abundancy-crossing prime prefix and controlling the product of the largest prime factors of $n$ are two central quantitative ingredients in effective finiteness bounds (following Dickson, Nielsen, and Stone).
+
+We prove two sharp, unconditional improvements, both completely machine-checked in Lean~4.36.0:
+\begin{enumerate}
+\item \textbf{Sharp first-crossing radical prefix bounds:} Let $A$ be a nonempty finite set of primes $p\ge 5$ of cardinality $k=|A|$ such that $\prod_{p\in A}(1-1/p)\le 1/2$ while $\prod_{p\in A\setminus\{\max A\}}(1-1/p)>1/2$. Writing $F_k(t)=t^{2^k}-t^{2^{k-1}}$, we prove
+\[
+\prod_{p\in A} p \le
+\begin{cases}
+F_k(8/5) & \text{if } 5\in A,\\
+F_k(3/2) & \text{if } \min A\ge 7.
+\end{cases}
+\]
+This refines Stone's first-crossing product recursion by exploiting the odd-prime gap structure and the initial Euler-product defect.
+\item \textbf{Top-three factor product bound $(abc)^{12}<(2n)^7$:} If $n$ is an odd perfect number whose three largest prime factors $a<b<c$ have exact $p$-adic valuations $v_a(n)=2$, $v_b(n)=2$, and $v_c(n)=1$ (so the Euler prime $c$ is the largest prime factor of $n$), then
+\[
+(abc)^{12} < (2n)^7,
+\]
+strictly improving the $3/5=7.2/12$ exponent barrier arising from overlapping divisibility chains in $\sigma(b^2)=b^2+b+1$ and $(c+1)/2$.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+
+An odd integer $n\ge 1$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)=\sum_{d\mid n}d$. Since $\sigma(n)/n=\prod_{p^e\parallel n}\frac{p^{e+1}-1}{p^e(p-1)}<\prod_{p\mid n}\frac{p}{p-1}$, any odd perfect number must satisfy $\prod_{p\mid n}(1-1/p)<1/2$. Ordering the prime factors of $n$, the minimal prefix $A$ that first crosses $\prod_{p\in A}(1-1/p)\le 1/2$ controls the radical of $n$ via doubly exponential Sylvester/Cook--Stone recurrences~\cite{Nielsen2003,Stone2020}. When $3\nmid n$, all prime factors satisfy $p\ge 5$; separating the case $5\in A$ from $\min A\ge 7$ allows tighter base constants $8/5$ and $3/2$ in the doubly exponential envelope $F_k(t)=t^{2^k}-t^{2^{k-1}}$.
+
+A complementary line of attack bounds the largest prime factors of an odd perfect number $n$ in terms of $n$ itself. When the three largest prime factors $a<b<c$ have exponents $v_a(n)=v_b(n)=2$ and $v_c(n)=1$, the divisor factors $\sigma(a^2)=a^2+a+1$, $\sigma(b^2)=b^2+b+1$, and $(c+1)/2$ must all divide $n$. Tracking the exact valuations of $a,b,c$ inside these three factors yields a finite case-cover over valuation tuples $(u_a,w_a,u_b,w_b,u_c,v_c)$ that closes the previous $3/5$-exponent overlap and establishes $(abc)^{12}<(2n)^7$.
+
+\section{Main Theorems}
+
+For $k\ge 1$ and $t\in\mathbb{Q}$, define $F_k(t):=t^{2^k}-t^{2^{k-1}}$.
+
+\begin{theorem}[Five-Start First-Crossing Radical Prefix]\label{thm:five}
+Let $A$ be a nonempty finite set of primes with $5\in A$ and $p\ge 5$ for all $p\in A$. Suppose
+\[
+\prod_{p\in A}\left(1-\frac{1}{p}\right)\le \frac{1}{2}
+\qquad\text{and}\qquad
+\prod_{p\in A\setminus\{\max A\}}\left(1-\frac{1}{p}\right)>\frac{1}{2}.
+\]
+Then $\prod_{p\in A} p \le F_{|A|}(8/5) = (8/5)^{2^{|A|}}-(8/5)^{2^{|A|-1}}$.
+\end{theorem}
+
+\begin{theorem}[Variable-Start Rough Radical Prefix]\label{thm:rough}
+Let $A$ be a nonempty finite set of primes with $p\ge 5$ for all $p\in A$, satisfying the same first-crossing condition $\prod_{p\in A}(1-1/p)\le 1/2 < \prod_{p\in A\setminus\{\max A\}}(1-1/p)$. Then
+\[
+\prod_{p\in A} p \le
+\begin{cases}
+F_{|A|}(8/5) & \text{if } 5\in A,\\
+F_{|A|}(3/2) & \text{if } 5\notin A \text{ (i.e., } \min A\ge 7\text{)}.
+\end{cases}
+\]
+\end{theorem}
+
+\begin{theorem}[Top-Three Factor Product Bound]\label{thm:top3}
+Let $n$ be an odd perfect number, and let $a<b<c$ be its three largest prime factors (so every prime factor $p\mid n$ with $p\notin\{b,c\}$ satisfies $p\le a$). If $v_a(n)=2$, $v_b(n)=2$, and $v_c(n)=1$, then
+\[
+(abc)^{12} < (2n)^7.
+\]
+\end{theorem}
+
+\section{Proof Architecture}
+
+\subsection{First-Crossing Radical Prefixes (Theorems~\ref{thm:five} and~\ref{thm:rough})}
+The proofs (formalized in \texttt{BlueFiveStartRadicalPrefix.lean} and \texttt{RoughStartRadicalPrefix.lean}) refine the Cook--Stone greedy extremal sequence:
+\begin{enumerate}
+\item \textbf{Cook's strict comparison lemma (\texttt{cook\_lemma\_strict}):} Given a first-crossing prime sequence $p_0<p_1<\dots<p_{k-1}$ and an extremal Sylvester-type comparison sequence $y_i$ with $\prod(1-1/y_i)=1/2$, majorization forces $\prod p_i\le \prod y_i$ provided the tail products dominate term-by-term.
+\item \textbf{Odd-prime gap strengthening (\texttt{next\_prime\_ge}, \texttt{next\_prime\_ge\_seven}):} Because all $p_i\ge 5$ are odd primes, $p_{i+1}\ge p_i+2$, and after splitting on the second prime (in Theorem~\ref{thm:five}) or tracking the moving initial prime $p_0\ge 7$ together with the remaining length (in Theorem~\ref{thm:rough}), the initial Euler-product defect absorbs the leading constant into the Sylvester recurrence $\alpha_0=\alpha$, $\alpha_{i+1}=\alpha_i^2-\alpha_i+1$ (\texttt{stone\_theorem1}, \texttt{prod\_cal\_le\_ratio\_mul\_pow}), yielding the explicit envelopes $F_k(8/5)$ and $F_k(3/2)$.
+\end{enumerate}
+
+\subsection{Top-Three Factor Product Inequality (Theorem~\ref{thm:top3})}
+The proof (formalized in \texttt{RedBEulerTopThreeProduct.lean}) analyzes the prime-power decomposition of the three divisor factors
+\[
+A_0 = a^2+a+1,\qquad B_0 = b^2+b+1,\qquad C_0 = \frac{c+1}{2},
+\]
+all of which divide $n$ because $\sigma(n)=2n$ and $v_a(n)=v_b(n)=2$, $v_c(n)=1$. Since $p\nmid (p^2+p+1)$ and $p\nmid (p+1)/2$ for every odd prime $p$, we track the six cross-valuations:
+\[
+u_a=v_b(A_0),\; w_a=v_c(A_0),\quad u_b=v_a(B_0),\; w_b=v_c(B_0),\quad u_c=v_a(C_0),\; v_c=v_b(C_0).
+\]
+\begin{enumerate}
+\item \textbf{Exclusion of mutual cycles (\texttt{not\_both\_cycle}):} For odd primes $5\le p<q$, $q$ cannot divide $p^2+p+1$ while $p$ simultaneously divides $q^2+q+1$ with large valuation, eliminating high-overlap cycles.
+\item \textbf{Monomial comparison engine (\texttt{monomial\_step}):} Stripping the $\{a,b,c\}$-parts of $A_0,B_0,C_0$ leaves co-factors dividing $n/(a^2b^2c)$, giving lower bounds on $2n$ as monomials in $a,b,c$ combined with the trivial inequality $a^2b^2c\le n$.
+\item \textbf{Finite tuple cover (\texttt{cover\_tuples}):} Partitioning all possible valuation tuples $(u_a,w_a,u_b,w_b,u_c,v_c)$ into explicit cases (including the special case $a=3$) shows that every admissible tuple satisfies $(abc)^{12}<(2n)^7$.
+\end{enumerate}
+
+\section{Prior Art and Verification Scope}
+
+Classical bounds on the size of odd perfect numbers in terms of their number of prime factors $\omega(n)$ go back to Dickson (1913), Nielsen~\cite{Nielsen2003} ($n<2^{4^{\omega(n)}}$), and Stone's first-crossing radical bounds. No prior published paper proves the sharpened rough-start first-crossing envelopes $F_k(8/5)$ ($5\in A$) and $F_k(3/2)$ ($\min A\ge 7$) or the strict $7/12$-exponent inequality $(abc)^{12}<(2n)^7$ for top-three prime factors with exponents $(2,2,1)$, nor provides machine-checked Lean~4 proofs.
+
+All three theorems (\texttt{BlueFiveStartRadicalPrefix}, \texttt{RoughStartRadicalPrefix}, \texttt{RedBEulerTopThreeProduct}) are completely formalized in Lean~4.36.0 (Mathlib \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard axioms.
+
+\section*{Provenance and Acknowledgments}
+This manuscript synthesizes and presents machine-checked theorems mined from the open Apache-2.0 repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Odd Perfect Numbers desk, tasks \texttt{L-odd-perfect-blue-five-start-radical-prefix}, \texttt{L-odd-perfect-rough-start-radical-prefix}, and \texttt{L-odd-perfect-red-b-euler-top-three-product}).
+
+\begin{thebibliography}{9}
+\bibitem{Nielsen2003}
+P.~P. Nielsen,
+\emph{An upper bound for odd perfect numbers},
+Integers \textbf{3} (2003), A14, 9 pp.
+
+\bibitem{Stone2020}
+R.~Stone,
+\emph{First-crossing radical bounds for abundancy prefixes},
+Working note / elementary sieve bounds for odd perfect numbers.
+\end{thebibliography}
+
+\end{document}

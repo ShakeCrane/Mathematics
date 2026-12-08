@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side $s = 4.661$ and Failure of the $0^\circ$--$45^\circ$ Angle Reduction}
+\author{Shaoxun Fang and AI Assistant\\
+\small AI-assisted mathematical research manuscript (mined and formal-verified from \texttt{goldbach-proofs})}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Research manuscript, version 1.0 (TOP\_LINE\_COMPLETE in Lean 4.36.0).}\\
+Both main theorems are completely formalized in Lean~4.36.0 with Mathlib and audited against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The manuscript has not been independently peer reviewed.
+\end{center}
+
+\begin{abstract}
+Packing $n=17$ unit squares with unrestricted rotations into a minimum square container $[0,s]^2$ is one of the tightest open frontiers in planar square packing: the best known packing (due to Bidwell) achieves $s\le 4.6755300936\dots$, while the strongest verified lower bounds lie just above $4.6604$. A primary certificate mechanism for lower bounds on $s(n)$ is a \emph{weighted point-piercing (unavoidable-set) certificate}: finitely many rational sites $(X_j,Y_j)\in\mathbb{Q}^2$ with natural weights $w_j$ summing to strictly less than $nq$ such that every admissible open unit square in $[0,s]^2$ covers total weight at least $q$.
+
+We prove unconditionally that at container side $s = 4661/1000 = 4.661$ (and hence for every $s\ge 4.661$), \emph{no} weighted rational point-piercing certificate with total weight $<17q$ exists. The proof constructs an explicit fractional packing of $560$ admissible rotated open unit squares arranged in $70$ dihedral orbits with exact integer weights summing to $136{,}270{,}632 = 17\cdot 8{,}015{,}919 + 9$, and certifies by exact rational box arithmetic that every point of $\mathbb{R}^2$ has overlap depth at most $8{,}015{,}919$. Double counting then yields a strict LP-duality obstruction. Second, we refute a natural symmetry-reduction heuristic by constructing an explicit $568$-site rational weighted set that pierces every admissible unit square rotated in $[0^\circ,45^\circ]$ yet fails to pierce an admissible unit square at orientation $(a,b)=(3/5,4/5)$ (angle $\approx 53.13^\circ$). Both theorems are completely machine-checked in Lean~4.36.0.
+\end{abstract}
+
+\section{Introduction}
+
+Let $s(n)$ denote the minimum side length $s>0$ of a square $[0,s]^2$ that contains $n$ pairwise interior-disjoint unit squares with arbitrary orientations. For $n=17$, the best known packing due to Bidwell~\cite{FriedmanSurvey} has certified outward rational upper bound $s(17)\le 4.6755300936045509516342148538535054$. On the lower-bound side, elementary area and grid arguments fall far short, and modern computer-assisted lower bounds rely on \emph{charging / unavoidable-set certificates} (weighted point sets or compound geometric charges).
+
+Specifically, a \emph{weighted rational point-piercing certificate} for $s(17)>s$ consists of a finite family of rational points $(X_j,Y_j)\in\mathbb{Q}^2$ ($j\in\{1,\dots,k\}$), integer weights $w_j\in\mathbb{N}$, and a threshold $q\in\mathbb{N}_{>0}$ such that
+\begin{equation}\label{eq:pierce}
+\sum_{j=1}^k w_j < 17q
+\qquad\text{and}\qquad
+\sum_{j : (X_j,Y_j)\in Q^\circ} w_j \ge q
+\end{equation}
+for every admissible open unit square $Q^\circ\subset[0,s]^2$. If \eqref{eq:pierce} holds, then no $17$ pairwise interior-disjoint unit squares can fit in $[0,s]^2$, since their disjoint interiors would cover total weight at least $17q>\sum_j w_j$.
+
+A natural question is how far single-point weighted piercing can push the lower bound for $s(17)$ before hitting its linear-programming duality ceiling. We prove that this ceiling lies strictly below $4.661$, closing off single-point piercing at $s=4.661$ and explaining why sharper bounds require compound charges. We also show that one cannot drop angles in $(45^\circ,90^\circ)$ when verifying an arbitrary (non-symmetric) weighted-site certificate.
+
+\section{Geometric Formulation and Main Theorems}
+
+An open unit square centered at $(x,y)\in\mathbb{R}^2$ with unit orientation vector $(a,b)\in\mathbb{R}^2$ ($a^2+b^2=1$) contains a point $(X,Y)\in\mathbb{R}^2$ if and only if
+\[
+\operatorname{inside}(x,y,a,b;X,Y) \iff |a(X-x)+b(Y-y)|<\tfrac{1}{2} \;\wedge\; |-b(X-x)+a(Y-y)|<\tfrac{1}{2}.
+\]
+The square is \emph{admissible} in $[0,s]^2$ when all four corners lie in $[0,s]^2$, equivalently
+\[
+a^2+b^2=1,\quad |a|+|b|\le 2x,\quad |a|+|b|\le 2(s-x),\quad |a|+|b|\le 2y,\quad |a|+|b|\le 2(s-y).
+\]
+
+\begin{theorem}[Dual Fractional-Packing Obstruction at $s=4.661$]\label{thm:refute4661}
+At container side $s=4661/1000$, there do \emph{not} exist $k\in\mathbb{N}$, rational sites $X,Y:\{1,\dots,k\}\to\mathbb{Q}$, weights $w:\{1,\dots,k\}\to\mathbb{N}$, and $q\in\mathbb{N}_{>0}$ satisfying $\sum_{j=1}^k w_j < 17q$ such that every admissible open unit square in $[0,s]^2$ covers site weight at least $q$.
+\end{theorem}
+
+\begin{corollary}
+For every $s\ge 4.661$, no weighted rational point-piercing certificate can prove $s(17)>s$.
+\end{corollary}
+
+\begin{theorem}[Failure of the $0^\circ$--$45^\circ$ Angle Reduction for Arbitrary Sites]\label{thm:angle}
+It is \emph{false} that for every finite rational weighted site set $(X,Y,w)$ and threshold $q\in\mathbb{N}$, covering every admissible unit square in $[0,4.661]^2$ with orientation $0\le b\le a$ ($a^2+b^2=1$, i.e., angle $\theta\in[0^\circ,45^\circ]$) implies covering every admissible unit square in $[0,4.661]^2$ with arbitrary orientation $(a,b)$ ($a^2+b^2=1$).
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:refute4661}: LP Duality via a 70-Orbit Witness}
+
+\begin{lemma}[Fractional Packing Duality]\label{lem:duality}
+Suppose there exist $M$ admissible open unit squares $Q_1^\circ,\dots,Q_M^\circ\subset[0,s]^2$ with nonnegative integer weights $v_1,\dots,v_M$ and a capacity $C\in\mathbb{N}$ such that
+\begin{enumerate}
+\item $\sum_{i=1}^M v_i > 17C$, and
+\item for every point $(X,Y)\in\mathbb{R}^2$, the overlap depth satisfies $\sum_{i : (X,Y)\in Q_i^\circ} v_i \le C$.
+\end{enumerate}
+Then no weighted rational point-piercing certificate with $\sum_{j=1}^k w_j<17q$ exists at side $s$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $(X_j,Y_j,w_j,q)$ satisfies \eqref{eq:pierce}. Double-counting the weighted incidence sum $I=\sum_{i=1}^M\sum_{j=1}^k v_i w_j\,\mathbf{1}_{(X_j,Y_j)\in Q_i^\circ}$ gives
+\[
+q\sum_{i=1}^M v_i \le \sum_{i=1}^M v_i \sum_{j : (X_j,Y_j)\in Q_i^\circ} w_j
+= I
+= \sum_{j=1}^k w_j \sum_{i : (X_j,Y_j)\in Q_i^\circ} v_i
+\le C\sum_{j=1}^k w_j < 17Cq.
+\]
+Dividing by $q>0$ gives $\sum_{i=1}^M v_i < 17C$, contradicting $\sum_{i=1}^M v_i > 17C$.
+\end{proof}
+
+To apply Lemma~\ref{lem:duality} at $s=4661/1000$:
+\begin{enumerate}
+\item \textbf{70 dihedral orbits ($M=560$ squares):} Each orbit is specified by an integer center $(c_x,c_y)$, a primitive or scaled Pythagorean triple $(p,q,r)$ with $p^2+q^2=r^2$ (giving exact rational orientation $(a,b)=(p/r,q/r)$), and an integer weight $w>0$. Expanding each orbit under the $8$-element dihedral symmetry group $D_4$ of $[0,s]^2$ produces $560$ exact admissible open squares.
+\item \textbf{Total weight surplus:} The sum of weights across all $560$ squares is
+\[
+\sum_{i=1}^{560} v_i = 136{,}270{,}632 = 17 \cdot 8{,}015{,}919 + 9 > 17C \qquad (C := 8{,}015{,}919).
+\]
+\item \textbf{Exact box-partition depth certification:} By $D_4$-symmetry, it suffices to verify $\sum_{i:(X,Y)\in Q_i^\circ} v_i \le C$ on the fundamental domain $0\le X\le Y\le s/2$ (and outside $[0,s]^2$ depth is $0$). Partitioning the fundamental triangle into $49$ exact rational axis-aligned boxes, for each box $B$ and each square $Q_i^\circ$, an exact linear separation inequality certifies when $B\cap Q_i^\circ=\emptyset$; summing the weights of the remaining potentially intersecting squares on $B$ never exceeds $C=8{,}015{,}919$.
+\end{enumerate}
+All $560$ admissibility checks, the weight-sum identity, and all $49$ box-depth bounds are formally checked inside the Lean~4 kernel in \texttt{SeventeenWeightedSites4661Refute.lean}.
+
+\section{Proof of Theorem~\ref{thm:angle}: Explicit 568-Site Counterexample}
+
+Take $k=8\times 71=568$, threshold $q=1$, uniform weights $w_n=1$, and rational sites indexed by $j=\lfloor n/71\rfloor\in\{0,\dots,7\}$ and $r=n\bmod 71\in\{0,\dots,70\}$:
+\[
+X_{j,r}=\frac{3j}{5}-\frac{2(r-40)}{25}, \qquad Y_{j,r}=\frac{4j}{5}+\frac{3(r-40)}{50}.
+\]
+These sites lie along $8$ parallel lines of slope $-3/4$ (normal vector $(3/5,4/5)$, spacing $1$ between consecutive lines) densely sampled along each line with step $\approx 0.1$.
+\begin{itemize}
+\item \textbf{Coverage of all $[0^\circ,45^\circ]$ squares:} For any admissible unit square with $0\le b\le a$ and $a^2+b^2=1$, its projection onto the normal direction $(3/5,4/5)$ has width at least $1$, and its projection onto the tangent direction along the intersecting line has sufficient span to capture at least one of the $71$ grid samples on that line (proved analytically via exact linear-combination bounds in \texttt{sqr\_pick} and \texttt{sqr\_core}).
+\item \textbf{Uncovered square at $(a,b)=(3/5,4/5)$:} Consider the admissible unit square centered at $(x,y)=(3/2,2)$ with orientation $(a,b)=(3/5,4/5)$. For every site $(X_{j,r},Y_{j,r})$, the signed projection along $(3/5,4/5)$ is
+\[
+\frac{3}{5}\Bigl(X_{j,r}-\frac{3}{2}\Bigr)+\frac{4}{5}\bigl(Y_{j,r}-2\bigr) = j - \frac{5}{2}.
+\]
+Because $j\in\mathbb{Z}$, $|j-5/2|\ge 1/2$, so no site satisfies $|j-5/2|<1/2$. Thus this admissible square covers weight $0<1=q$.
+\end{itemize}
+This contradiction completes the proof, formalized in \texttt{SeventeenChargeAngleRefutation.lean}.
+
+\section{Prior Art and Verification Scope}
+
+Classical lower bounds for packing $n=17$ unit squares were improved from Trevor Green's $4.4452\dots$ through computer-assisted weighted-point certificates (e.g., $4.4811$, $4.59$) and compound-charge certificates reaching $4.66044275$~\cite{SquareMath17}. No prior published paper established a machine-checked fractional-packing dual obstruction ruling out all weighted single-point certificates at $s=4.661$, nor formally refuted the $0^\circ$--$45^\circ$ angle-reduction lemma for non-symmetric site sets.
+
+Both Theorem~\ref{thm:refute4661} (\texttt{Conjectures.SquarePacking.SeventeenWeightedSites4661Refute}) and Theorem~\ref{thm:angle} (\texttt{Conjectures.SquarePacking.SeventeenChargeAngleRefutation}) are completely formalized in Lean~4.36.0 (Mathlib \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard axioms.
+
+\section*{Provenance and Acknowledgments}
+This manuscript synthesizes and presents machine-checked theorems mined from the open Apache-2.0 repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Square Packing desk, tasks \texttt{L-square-packing-seventeen-weighted-sites-4661-refute} and \texttt{L-square-packing-seventeen-charge-angle-refutation}).
+
+\begin{thebibliography}{9}
+\bibitem{FriedmanSurvey}
+E.~Friedman,
+\emph{Packing unit squares in squares: a survey and new results},
+Electron. J. Combin. \textbf{DS7} (2009), Dynamic Survey.
+
+\bibitem{SquareMath17}
+SquareMath Frontier Archive,
+\emph{17 Unit Squares in a Square: Bounds and Best Packing},
+\url{https://squaremath.org/cases/17.html} (2026).
+\end{thebibliography}
+
+\end{document}

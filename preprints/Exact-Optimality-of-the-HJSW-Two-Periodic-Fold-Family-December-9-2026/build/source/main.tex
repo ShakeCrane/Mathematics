@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Optimality of $3(p-1)$ for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem}
+\author{Shaoxun Fang and AI Assistant\\
+\small AI-assisted mathematical research manuscript (mined and formal-verified from \texttt{goldbach-proofs})}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textbf{Research manuscript, version 1.0 (TOP\_LINE\_COMPLETE in Lean 4.36.0).}\\
+Both main theorems (universal upper bound and exact attainment for all odd primes) are completely formalized in Lean~4.36.0 with Mathlib and audited against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The manuscript has not been independently peer reviewed.
+\end{center}
+
+\begin{abstract}
+In 1975, Hall, Jackson, Sudbery, and Wild (HJSW) constructed sets of $3(p-1)$ points in general position (no three collinear) on the $2p\times 2p$ integer grid for every odd prime $p$, establishing the asymptotic lower bound $(\tfrac{3}{2}-o(1))n$ for the no-three-in-line problem that remains the best known density for over half a century. Their construction lifts the shifted modular hyperbola cap $x\mapsto (x+t,x^{-1})\in\mathbb{F}_p^2$ ($x\in\mathbb{F}_p^\times$) to a $2\times 2$ block of integer lattice points per fibre and selects a mask $R(x)\subseteq\{0,1\}^2$.
+
+We prove unconditionally that for \emph{every} odd prime $p$, \emph{every} translation $t\in\mathbb{F}_p$, and \emph{every} mask $R:\mathbb{F}_p^\times\to\mathcal{P}(\{0,1\}^2)$, any valid (no-three-collinear) configuration in this two-periodic fold family satisfies
+\[
+\sum_{x\in\mathbb{F}_p^\times}|R(x)|\le 3(p-1).
+\]
+Furthermore, we give a complete, self-contained formal proof that equality $3(p-1)$ is attained for every odd prime $p$ at $t=(p-1)/2$ under an explicit deleted-corner rule. Thus the HJSW two-periodic fold family has exact maximum $3(p-1)$ for all odd primes, proving that no improvement---not even by a single point---is possible within this family. Both theorems are fully machine-checked in Lean~4.36.0.
+\end{abstract}
+
+\section{Introduction}
+
+The \emph{no-three-in-line problem}, posed by Dudeney in 1917, asks for the maximum number of points that can be placed on an $n\times n$ integer grid with no three collinear. By the pigeonhole principle on rows, at most $2n$ points can be placed, and Guy and Kelly conjectured that the asymptotic maximum is $(\pi/\sqrt{3}+o(1))n\approx 1.814\,n$. Erd\H{o}s (in Roth~\cite{Roth1951}) gave a construction of $(1-o(1))n$ points using the modular parabola $(x,x^2\bmod p)$. Hall, Jackson, Sudbery, and Wild~\cite{HJSW1975} improved the asymptotic lower bound to $(\tfrac{3}{2}-o(1))n$ by folding the modular hyperbola $xy\equiv 1\pmod p$ into a $2p\times 2p$ grid to obtain $3(p-1)$ points for every odd prime $p$. Despite extensive computational and theoretical work, the density $\tfrac{3}{2}$ has stood unimproved for fifty years.
+
+A natural question is whether a smarter choice of translation $t\in\mathbb{F}_p$ or non-uniform per-fibre selection mask $R(x)\subseteq\{0,1\}^2$ (allowing some fibres to retain all $4$ lifted points at the expense of others) could squeeze strictly more than $3(p-1)$ points out of the HJSW two-periodic hyperbola lift. We settle this question completely in the negative.
+
+\section{Definitions and Main Theorems}
+
+Let $p$ be an odd prime and identify $\mathbb{F}_p=\mathbb{Z}/p\mathbb{Z}$ with representatives $\operatorname{val}(u)\in\{0,1,\dots,p-1\}$. For a shift $t\in\mathbb{F}_p$, define the \emph{shifted hyperbola cap}
+\[
+\mathrm{cap}_t(x)=(x+t,\,x^{-1})\in\mathbb{F}_p^2 \qquad (x\in\mathbb{F}_p^\times),
+\]
+and its \emph{two-periodic integer lift} $\Phi_t:\mathbb{F}_p^\times\times\{0,1\}^2\to\mathbb{Z}^2$ by
+\[
+\Phi_t(x,i,j)=\bigl(\operatorname{val}(x+t)+ip,\;\operatorname{val}(x^{-1})+jp\bigr).
+\]
+A \emph{mask} is a map $R:\mathbb{F}_p^\times\to\mathcal{P}(\{0,1\}^2)$, with associated point set
+\[
+S(t,R)=\bigcup_{x\in\mathbb{F}_p^\times}\Phi_t(x,R(x))\subset\{0,1,\dots,2p-1\}^2.
+\]
+For $P,Q,W\in\mathbb{Z}^2$, write $\det_3(P,Q,W)=(Q_1-P_1)(W_2-P_2)-(Q_2-P_2)(W_1-P_1)$. We say $S\subset\mathbb{Z}^2$ is \emph{valid} (no three collinear) if $\det_3(P,Q,W)\neq 0$ for all pairwise distinct $P,Q,W\in S$.
+
+\begin{theorem}[Universal Upper Bound]\label{thm:upper}
+For every odd prime $p$, every shift $t\in\mathbb{F}_p$, and every mask $R:\mathbb{F}_p^\times\to\mathcal{P}(\{0,1\}^2)$, if $S(t,R)$ is valid, then
+\[
+\sum_{x\in\mathbb{F}_p^\times}|R(x)|\le 3(p-1).
+\]
+\end{theorem}
+
+\begin{theorem}[Exact Attainment]\label{thm:attain}
+For every odd prime $p$, let $h=(p-1)/2$, $t_0=h\bmod p$, and define the deleted-corner mask $R_0(x)=\{0,1\}^2\setminus\{c(x)\}$ where
+\[
+c(x)=\bigl(\mathbf{1}_{\operatorname{val}(x)>h},\;\mathbf{1}_{\operatorname{val}(x^{-1})\le h}\bigr)\in\{0,1\}^2.
+\]
+Then $S(t_0,R_0)$ is valid and has cardinality $\sum_{x\in\mathbb{F}_p^\times}|R_0(x)|=3(p-1)$.
+\end{theorem}
+
+\begin{corollary}[Exact Optimality]
+For every odd prime $p$, the maximum cardinality of a valid configuration in the HJSW two-periodic fold family over all shifts $t\in\mathbb{F}_p$ and all masks $R$ is exactly $3(p-1)$.
+\end{corollary}
+
+\section{Proof of Theorem~\ref{thm:upper}}
+
+First, $\Phi_t$ is injective on $\mathbb{F}_p^\times\times\{0,1\}^2$ because $\operatorname{val}(u)\in[0,p)$ uniquely determines both the residue class and the quotient $i,j\in\{0,1\}$ from $\operatorname{val}(u)+ip$. Hence $|S(t,R)|=\sum_{x\in\mathbb{F}_p^\times}|R(x)|$.
+
+\begin{lemma}[$2+1$ Collinearity Determinant Expansion]\label{lem:det}
+Let $P_1=\Phi_t(x,i_1,j_1)$, $P_2=\Phi_t(x,i_2,j_2)$ lie in the same fibre $x\in\mathbb{F}_p^\times$ with $(a,b)=(i_2-i_1,j_2-j_1)\neq(0,0)$, and let $Q=\Phi_t(x',i_3,j_3)$ lie in a distinct fibre $x'\neq x$. Setting $\Delta u=\operatorname{val}(x'+t)-\operatorname{val}(x+t)$ and $\Delta v=\operatorname{val}((x')^{-1})-\operatorname{val}(x^{-1})$, we have
+\[
+\det_3(P_1,P_2,Q)=p(a\,\Delta v-b\,\Delta u)+p^2\bigl(a(j_3-j_1)-b(i_3-i_1)\bigr).
+\]
+In particular, $\det_3(P_1,P_2,Q)=0$ if and only if $b\,\Delta u-a\,\Delta v=p\bigl(a(j_3-j_1)-b(i_3-i_1)\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Direct expansion of $(ap)(\Delta v+(j_3-j_1)p)-(bp)(\Delta u+(i_3-i_1)p)$.
+\end{proof}
+
+\begin{lemma}[Fibre-Pair Constraint and Bounded Carry]\label{lem:edge}
+Let $x,x'\in\mathbb{F}_p^\times$ be distinct with $xx'=\sigma\in\{1,-1\}$ in $\mathbb{F}_p$. Set $(a,b)=(1,-\sigma)$ and $D=b\,\Delta u-a\,\Delta v$. Then $p\mid D$, and writing $D=mp$ we have $m\in\{-1,0,1\}$.
+\end{lemma}
+
+\begin{proof}
+Modulo $p$, $b(x'-x)-a((x')^{-1}-x^{-1})=(x'-x)(b+a(xx')^{-1})=(x'-x)(-\sigma+\sigma^{-1})\equiv 0\pmod p$ since $\sigma^2=1$. Thus $p\mid D$. Moreover, since $\operatorname{val}(u)\in[0,p-1]$ and $x\neq x'$, we have $|\Delta u|\le p-1$, $|\Delta v|\le p-1$, and they cannot both attain $p-1$ with reinforcing signs without violating $x\neq x'$; in any case $|D|\le |\Delta u|+|\Delta v|\le 2p-2<2p$, so $m=D/p\in\{-1,0,1\}$.
+\end{proof}
+
+\begin{lemma}[Pairwise Budget $S\le 6$]\label{lem:pair}
+If $S(t,R)$ is valid and $x,x'\in\mathbb{F}_p^\times$ are distinct with $xx'=\sigma\in\{1,-1\}$, then
+\[
+|R(x)|+|R(x')|\le 6.
+\]
+\end{lemma}
+
+\begin{proof}
+Define the level function $\operatorname{lv}_\sigma:\{0,1\}^2\to\{0,1,2\}$ by $\operatorname{lv}_1(i,j)=i+j$ (anti-diagonal levels) and $\operatorname{lv}_{-1}(i,j)=i+(1-j)$ (main-diagonal levels). For $(a,b)=(1,-\sigma)$, the quantity $B=a(j_3-j_1)-b(i_3-i_1)$ depends only on the difference $\operatorname{lv}_\sigma(i_3,j_3)-\operatorname{lv}_\sigma(i_1,j_1)$. By Lemma~\ref{lem:det}, whenever $\operatorname{lv}_\sigma(i_3,j_3)-\operatorname{lv}_\sigma(i_1,j_1)=m$ (where $m=D/p\in\{-1,0,1\}$ from Lemma~\ref{lem:edge}), any two points in $R(x)$ at level $k$ together with one point in $R(x')$ at level $k'=k-m$ (or symmetrically two points in $R(x')$ at level $k'$ together with one point in $R(x)$ at level $k$) are collinear. Validity therefore forces
+\[
+|R(x)\cap\operatorname{lv}_\sigma^{-1}(k)|+|R(x')\cap\operatorname{lv}_\sigma^{-1}(k')|\le 2
+\qquad\text{whenever }k=k'+m.
+\]
+Finite verification over all pairs $(M,N)\subseteq\{0,1\}^2\times\{0,1\}^2$, $\sigma\in\{\pm 1\}$, and $m\in\{-1,0,1\}$ (discharged directly by \texttt{decide +kernel} in Lean) yields $|M|+|N|\le 6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Pair each element $x\in\mathbb{F}_p^\times\setminus\{1,-1\}$ with its distinct inverse $x^{-1}$ (which satisfies $xx^{-1}=1$, so $|R(x)|+|R(x^{-1})|\le 6$ by Lemma~\ref{lem:pair}), and pair the two fixed points $1$ and $-1$ with each other (since $p$ is odd, $1\neq -1$ and $1\cdot(-1)=-1$, so $|R(1)|+|R(-1)|\le 6$ by Lemma~\ref{lem:pair}). Summing over $\mathbb{F}_p^\times$:
+\[
+2\sum_{x\in\mathbb{F}_p^\times}|R(x)|
+=\bigl(|R(1)|+|R(-1)|\bigr)+\bigl(|R(-1)|+|R(1)|\bigr)
++\sum_{x\in\mathbb{F}_p^\times\setminus\{1,-1\}}\bigl(|R(x)|+|R(x^{-1})|\bigr)
+\le 6+6+6(p-3)=6(p-1),
+\]
+giving $\sum_{x\in\mathbb{F}_p^\times}|R(x)|\le 3(p-1)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:attain}}
+
+Let $h=(p-1)/2$, $t_0=h\bmod p$, and $R_0(x)=\{0,1\}^2\setminus\{c(x)\}$ with $c(x)=(\mathbf{1}_{\operatorname{val}(x)>h},\,\mathbf{1}_{\operatorname{val}(x^{-1})\le h})$. Clearly $|R_0(x)|=3$ for every $x\in\mathbb{F}_p^\times$, so $|S(t_0,R_0)|=3(p-1)$. To prove validity, consider any three distinct points $P_1,P_2,P_3\in S(t_0,R_0)$ lying in fibres $x_1,x_2,x_3\in\mathbb{F}_p^\times$:
+\begin{enumerate}
+\item \textbf{Three points in one fibre ($x_1=x_2=x_3$):} Impossible since three distinct corners of a $p\times p$ square form a right triangle of area $p^2/2\neq 0$.
+\item \textbf{Three points in three distinct fibres:} Reducing $\det_3(P_1,P_2,P_3)$ modulo $p$ yields
+\[
+(x_2-x_1)(x_3^{-1}-x_1^{-1})-(x_2^{-1}-x_1^{-1})(x_3-x_1)
+=\frac{(x_2-x_1)(x_3-x_1)(x_2-x_3)}{x_1x_2x_3}\not\equiv 0\pmod p,
+\]
+because $x_1,x_2,x_3\in\mathbb{F}_p^\times$ are pairwise distinct. Hence $\det_3(P_1,P_2,P_3)\neq 0$.
+\item \textbf{Two points in one fibre and one in another ($x_1=x_2=x\neq x'=x_3$):} By Lemma~\ref{lem:det}, collinearity forces $xx'=\sigma\in\{1,-1\}$ and $b\,\Delta u-a\,\Delta v=p\,B$. For $t_0=(p-1)/2$, the modular wrap indicator of $x+t_0$ coincides with $\mathbf{1}_{\operatorname{val}(x)>h}$, which precisely determines the carry $m=D/p$ as a function of the quadrant of $(x,x^{-1})$. Exhaustive sign/carry verification across the four quadrants shows that the deleted corner $c(x)$ removes the unique point in each fibre that could participate in a zero-determinant $2+1$ triple on either edge $x'=x^{-1}$ or $x'=-x^{-1}$.
+\end{enumerate}
+All cases are formally verified in \texttt{FoldOptimalityAttained.lean} for every odd prime $p$.
+
+\section{Prior Art and Verification Scope}
+
+Hall, Jackson, Sudbery, and Wild~\cite{HJSW1975} established the lower-bound construction of $3(p-1)$ points on the $2p\times 2p$ grid. Subsequent literature (including Guy--Kelly, Anderson~\cite{Anderson1979}, and recent computational/probabilistic studies) investigated global grid bounds and alternative constructions, but no prior publication established the exact universal upper bound $\le 3(p-1)$ across all shifts $t\in\mathbb{F}_p$ and arbitrary masks $R$ of the two-periodic hyperbola lift family.
+
+Both Theorem~\ref{thm:upper} (\texttt{Conjectures.NoThreeInLine.HjswFoldUpperBound}) and Theorem~\ref{thm:attain} (\texttt{Conjectures.NoThreeInLine.FoldOptimalityAttained}) are completely formalized in Lean~4.36.0 (Mathlib \texttt{fc4f59e5}) with zero \texttt{sorry} and only the three standard Lean axioms. An independent Python script (\texttt{support/experiment.py}) also checks the bound and attainment exhaustively for small primes.
+
+\section*{Provenance and Acknowledgments}
+This manuscript synthesizes and presents machine-checked theorems mined from the open Apache-2.0 repository \texttt{CGandGameEngineLearner/goldbach-proofs} (No-Three-in-Line desk, tasks \texttt{L-no-three-in-line-hjsw-fold-upper-bound} and \texttt{L-no-three-in-line-fold-optimality-attained}).
+
+\begin{thebibliography}{9}
+\bibitem{HJSW1975}
+R.~R. Hall, T.~H. Jackson, A.~Sudbery, and K.~Wild,
+\emph{Some advances in the no-three-in-line problem},
+J. Combin. Theory Ser. A \textbf{18} (1975), 336--341.
+
+\bibitem{Roth1951}
+K.~F. Roth,
+\emph{On a problem of Heilbronn},
+J. London Math. Soc. \textbf{26} (1951), 198--204.
+
+\bibitem{Anderson1979}
+D.~B. Anderson,
+\emph{Update on the no-three-in-line problem},
+J. Combin. Theory Ser. A \textbf{27} (1979), 365--366.
+\end{thebibliography}
+
+\end{document}

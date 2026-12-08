@@ -1,0 +1,35 @@
+schema: 1
+top_line_formalized: 5
+manuscripts:
+  - manuscript: Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026
+    family: '001'
+    status: TOP_LINE_COMPLETE
+    files:
+      - auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean
+      - auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean
+  - manuscript: Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026
+    family: '002'
+    status: TOP_LINE_COMPLETE
+    files:
+      - auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean
+      - auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean
+  - manuscript: Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026
+    family: '003'
+    status: TOP_LINE_COMPLETE
+    files:
+      - auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean
+      - auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean
+  - manuscript: Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026
+    family: '004'
+    status: TOP_LINE_COMPLETE
+    files:
+      - auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameRootOrbitIndex.lean
+      - auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameThetaOrbitDeficit.lean
+      - auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/DeepThetaWitnessIndex.lean
+  - manuscript: Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026
+    family: '005'
+    status: TOP_LINE_COMPLETE
+    files:
+      - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/BlueFiveStartRadicalPrefix.lean
+      - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RoughStartRadicalPrefix.lean
+      - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RedBEulerTopThreeProduct.lean

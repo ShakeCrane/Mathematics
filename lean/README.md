@@ -1,0 +1,11 @@
+# Verified Lean 4 proof library
+
+**All five manuscripts have complete top-line formalizations (`top_line_formalized: 5`).** Every file compiles against the pinned toolchain and Mathlib revision in `lean-toolchain` and `lake-manifest.json` (Lean `v4.36.0`; Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) with zero `sorry`, zero `admit`, and `#print axioms` restricted to `{propext, Classical.choice, Quot.sound}`.
+
+| Manuscript | Lean Files | Top-Line Declarations Audited | Status |
+|---|---|---|---|
+| [Exact optimality of $3(p-1)$ for the HJSW two-periodic fold family](../preprints/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/README.md) | `HjswFoldUpperBound.lean`, `FoldOptimalityAttained.lean` | `HjswFoldUpperBound`, `FoldOptimalityAttained` | `TOP_LINE_COMPLETE` |
+| [Dual fractional-packing obstruction for 17 unit squares at $s = 4.661$](../preprints/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/README.md) | `SeventeenWeightedSites4661Refute.lean`, `SeventeenChargeAngleRefutation.lean` | `SeventeenWeightedSites4661Refute`, `SeventeenChargeAngleRefutation` | `TOP_LINE_COMPLETE` |
+| [Exact $n$-column minimal slice protocols and two-orbit cyclic detectors](../preprints/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/README.md) | `MinimalSliceProtocol.lean`, `TwoOrbitFullDetector.lean` | `MinimalSliceProtocol`, `TwoOrbitFullDetector` | `TOP_LINE_COMPLETE` |
+| [Exact $p$-adic lattice-index obstructions for tame theta orbits](../preprints/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/README.md) | `RedTeamTameRootOrbitIndex.lean`, `RedTeamTameThetaOrbitDeficit.lean`, `DeepThetaWitnessIndex.lean` | `RedTeamTameRootOrbitIndex`, `RedTeamTameThetaOrbitDeficit`, `DeepThetaWitnessIndex` | `TOP_LINE_COMPLETE` |
+| [Sharp radical prefix and top-three factor bounds for odd perfect numbers](../preprints/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/README.md) | `BlueFiveStartRadicalPrefix.lean`, `RoughStartRadicalPrefix.lean`, `RedBEulerTopThreeProduct.lean` | `BlueFiveStartRadicalPrefix`, `RoughStartRadicalPrefix`, `RedBEulerTopThreeProduct` | `TOP_LINE_COMPLETE` |

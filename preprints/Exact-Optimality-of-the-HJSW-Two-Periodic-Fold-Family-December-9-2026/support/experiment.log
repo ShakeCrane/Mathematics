@@ -1,0 +1,2 @@
+Attainment check PASS for all 10 odd primes p <= 31.
+Exhaustive p=5 check (all 5 shifts x 16^4 masks) PASS: max = 12 = 3(p-1).
