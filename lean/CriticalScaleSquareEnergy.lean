@@ -1,1 +1,2 @@
 import CriticalScaleSquareEnergy.MainTheorem
+import CriticalScaleSquareEnergy.Regularity

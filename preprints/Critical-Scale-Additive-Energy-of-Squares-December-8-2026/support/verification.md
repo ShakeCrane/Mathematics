@@ -2,15 +2,16 @@
 
 **Manuscript version:** 0.3
 
-**Status:** full Lean 4 top-line formalization of Theorem 5.1 verified
-(zero `sorry`, standard axioms only); Proposition 5.2 proved on paper;
+**Status:** 100% Lean 4 formalization of the manuscript verified
+(Theorem 5.1, Lemmas 2.1–4.1, and Proposition 5.2; 8 modules, 13
+axiom-audited declarations, zero `sorry`, standard axioms only);
 finite exact checks reproduced; no independent human peer review.
 
 ## Mathematical proof and Lean 4 formalization scope
 
 The revised source in `build/source/main.tex` supplies complete paper proofs,
 and `lean/CriticalScaleSquareEnergy/` (Lean 4.36.0, Mathlib `fc4f59e5`)
-formally verifies the full dependency chain of Theorem 5.1:
+formally verifies every theorem, lemma, and proposition in the paper:
 
 - `Defs.lean`: definitions and trivial-quadruple count (`card_trivial_quadruples`,
   `nontrivialEnergy_eq_card_nontrivial`);
@@ -23,14 +24,15 @@ formally verifies the full dependency chain of Theorem 5.1:
 - `WindowApprox.lean`: Lemma 3.2 Eq. (3.3) (`windowCount_middle_approx`,
   `endpoint_strip_card`, `window_count_asymptotic`);
 - `MainTheorem.lean`: Theorem 5.1 (`main_asymptotic`) and positivity
-  characterization (`mainConstant_pos_iff`).
+  characterization (`mainConstant_pos_iff`);
+- `Regularity.lean`: Proposition 5.2 (`mainConstant_hasDerivAt` for Eq. (5.2),
+  `mainConstantDeriv_continuousOn` for $C^1$ regularity on $(0,\infty)$, and
+  `mainConstant_onset` for Eq. (5.3)).
 
-All 10 `#print axioms` declarations in `MainTheorem.lean` (archived in
-`support/lean.log`) depend strictly on `{propext, Classical.choice, Quot.sound}`
-with zero `sorryAx` and zero custom axioms.
-
-Proposition 5.2 ($C^1$ regularity of $C(\lambda)$, derivative formula (5.2),
-and first-threshold onset (5.3)) remains a paper proof.
+All 13 `#print axioms` declarations across `MainTheorem.lean` (10) and
+`Regularity.lean` (3) (archived in `support/lean.log`) depend strictly on
+`{propext, Classical.choice, Quot.sound}` with zero `sorryAx` and zero custom
+axioms.
 
 ## Reproducible computations
 

@@ -44,12 +44,16 @@ if args.lean:
             raise SystemExit("Axiom audit failed: " + f.name)
         print(f"Lean PASS: {f.parent.name} ({n} printed declarations)", flush=True)
     subprocess.run(["lake", "build", "CriticalScaleSquareEnergy"], cwd=ROOT / "lean", check=True, timeout=600)
-    main_thm = ROOT / "lean" / "CriticalScaleSquareEnergy" / "MainTheorem.lean"
-    result = subprocess.run(["lake", "env", "lean", str(main_thm)], cwd=ROOT / "lean", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=240)
-    print(result.stdout, end="")
-    if result.returncode != 0 or "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
-        raise SystemExit("Lean failed: CriticalScaleSquareEnergy/MainTheorem.lean")
-    ax = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
-    if len(ax) != 10 or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
-        raise SystemExit("Axiom audit failed: CriticalScaleSquareEnergy/MainTheorem.lean")
-    print("Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 (10 printed declarations, full top-line theorem)", flush=True)
+    top_line_files = [("MainTheorem.lean", 10), ("Regularity.lean", 3)]
+    total_ax = 0
+    for fname, exp_n in top_line_files:
+        fpath = ROOT / "lean" / "CriticalScaleSquareEnergy" / fname
+        result = subprocess.run(["lake", "env", "lean", str(fpath)], cwd=ROOT / "lean", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=240)
+        print(result.stdout, end="")
+        if result.returncode != 0 or "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
+            raise SystemExit(f"Lean failed: CriticalScaleSquareEnergy/{fname}")
+        ax = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
+        if len(ax) != exp_n or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
+            raise SystemExit(f"Axiom audit failed: CriticalScaleSquareEnergy/{fname}")
+        total_ax += len(ax)
+    print(f"Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 ({total_ax} printed declarations, full paper formalized)", flush=True)
