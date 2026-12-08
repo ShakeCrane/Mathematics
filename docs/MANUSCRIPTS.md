@@ -1,6 +1,8 @@
 # Manuscript catalogue
 
-Six manuscript records in five result families (collection version 0.3.2). This catalogue describes the contents and current evidential status; it is not a ranking or a publication verdict.
+Six manuscript records in five result families (collection version 0.3.3).
+This catalogue describes the contents and current evidential status; it is
+not a ranking or a publication verdict.
 
 ## Family 002 — Public number-theory preprint
 
@@ -13,11 +15,11 @@ Six manuscript records in five result families (collection version 0.3.2). This 
 
 ## Family 003 — Diophantine localization research note
 
-- **[Sharp localization thresholds for four-term cubic collisions](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/README.md)** — Research note. Elementary unequal-linear-sum (`S_1 != 0`) variant with a sharp square-root threshold and an explicit separated family. It does not settle the equal-linear-sum case. [PDF](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/article.pdf), [source](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/build/source/main.tex), [verification](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/support/verification.md).
+- **[Sharp localization thresholds for four-term cubic collisions](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/README.md)** — Research note. Elementary unequal-linear-sum (S_1 != 0) variant with a sharp square-root threshold and an explicit separated family. It does not settle the equal-linear-sum case. [PDF](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/article.pdf), [source](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/build/source/main.tex), [verification](../preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/support/verification.md).
 
 ## Family 004 — Additive energy of polynomial sequences
 
-- **[Critical-scale additive energy of short intervals of squares](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md)** — Manuscript candidate. It claims an explicit divisor-sum asymptotic for the dyadic-block mean nontrivial additive energy above the square Sidon threshold, with an (O_\lambda(X)) error. The proof is paper-only; an exact finite-count experiment is archived, but the asymptotic and error term are not independently established by that computation. [LaTeX source](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex), [experiment](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.py), [verification boundary](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md). No PDF or Lean top-line proof is included.
+- **[Critical-scale additive energy of short intervals of squares](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md)** — Revised manuscript candidate, version 0.2. Proves an explicit divisor-sum asymptotic for the dyadic-block mean nontrivial additive energy above the known square Sidon threshold, with an O_lambda(X) error. The endpoint-strip count and uniform window-count approximation are now included in the paper proof. The finite exact experiment log has been regenerated and an independent small-range direct-count check is archived. [PDF](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf), [LaTeX source](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex), [experiment](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.py), [verification boundary](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md). The asymptotic is paper-only and is not Lean formalized.
 
 ## Family 005 — Algebraic moment rigidity
 

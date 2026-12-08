@@ -1,6 +1,6 @@
-11e22c8a88b485a62ea570f272212ceca7a0747afed3e039a0dfec528b8925f3  CITATION.cff
+8333223de4b59803333a2e2965ee9eb92f3df40fab2ae1bd205653f4a941912f  CITATION.cff
 e323c4d8903caba980c92248fb8e4cc2a047fa33f512327826ed976699ed78c9  README.md
-d03260a56448c279cd7ebd119436b6888c307603e88e9bffc7285e14374185ea  docs/MANUSCRIPTS.md
+48df9f8162a7f7512da18a2c5815c804ef8598d0f71f7fddaf1aafdfdcaa2577  docs/MANUSCRIPTS.md
 fa9cbffba88fe44540aa901fee9c8457d47f55bb2374bbb4e6834f242378e89d  docs/REPRODUCIBILITY.md
 bd2a082d14c0f7e0422cc00c639971e6fd0b19ecd503cb9da711407bc8cdd795  lean/README.md
 b611078f876553554f06a2c9626fdaabe675cafc6227c24117d026640e5272d3  lean/auxiliary/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/Core.lean
@@ -11,11 +11,13 @@ b611078f876553554f06a2c9626fdaabe675cafc6227c24117d026640e5272d3  lean/auxiliary
 078a4e278e27ca5260bb1a5275100a82a5a87b7fd5022bce58236ac1500c3f59  lean/lake-manifest.json
 61c1e568742dfef7137ac3c5902718c5142be3e75c75f510c010caeea5000168  lean/lakefile.lean
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/lean-toolchain
-efc5c05ecf0b05c9a73a8f210f260b4258ff19368142894452d7c36278a3b09f  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md
-0a82a1d98da1323bfc66e06130a767a43ceac13e964efa5a5926c44f2448ad84  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex
-4da524299c5bc8daf804bddc471a1a9d65053663273d7a29bf94390565610984  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.log
+9da353e370dc0b1475b66072f61b4b7bd3c723377d368b7a70015c55aa9404d9  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md
+7a88ff0f22ac860672da56c1ddb9f39d8503302de1e76f150f19855d79509319  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf
+26e350a3d950b29b6964414905dbef7cde417159481406cef42bac4fbddb186b  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex
+653c0045c7db159105316818ef01c6ada4c1599ca8251961eefd95063c61057f  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.log
 956ded4f57c97aaf5179d74dcf2e9652a0528e6efab580c61a4ba0a801350462  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.py
-d4ec50f77fa7f61c6a5ea831ae1f0b72fe975a685be4c516e759fc2c1fc03c61  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md
+5d2c9894c90cad5c7eb87fe55c9702590c537503e7a1ee87ca3269b230598374  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/parametrization_check.py
+4fc24cba17778e0bc25d8b79193294acff1be1614971c22fc87195283ed2cc26  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md
 f4cf0e8e035dfcf44af13cb9b305692dd69e5d3281b49f5971087264244da3a3  preprints/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/README.md
 a353f950687d8dd4c730b296092dd5db32b97ed153fb7e78397b72d93c0f2b48  preprints/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/article.pdf
 9f43ea2ca30c78347607c9335fdc299e4e6d7ec1b47d3f3df86f4d42e5d84843  preprints/Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026/build/source/main.tex

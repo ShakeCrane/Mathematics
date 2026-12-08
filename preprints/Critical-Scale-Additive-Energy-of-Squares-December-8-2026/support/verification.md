@@ -1,26 +1,57 @@
 # Verification boundary — Family 004
 
-**Status:** paper proof + archived finite experiment; no independent proof audit and no Lean top-line formalization.
+**Manuscript version:** 0.2
 
-## Archived artifacts
+**Status:** revised paper proof; finite exact checks reproduced; no Lean
+top-line formalization and no independent human peer review.
 
-- `../build/source/main.tex`: current manuscript source.
-- `experiment.py`: finite exact-count experiment. Divisibility, integer square roots, parameter ranges, and window membership are decided with integer arithmetic; floating point is used only for displaying the closed-form constant and ratios.
-- `experiment.log`: recorded output for \(\lambda=3,4,5,6\) and \(X=10^4,10^5\).
+## Mathematical proof scope
 
-## What the experiment establishes
+The revised source in build/source/main.tex supplies paper proofs of:
 
-It records finite counts and checks that the normalized values are numerically consistent with the proposed leading coefficient for the selected parameters. It does not establish the asymptotic, the error term, the endpoint-strip estimate, or originality.
+- the exact collision parametrization and the ordered-energy multiplicity;
+- the residue-class density for q dividing uv;
+- the compact-support / piecewise-Lipschitz lattice-sum estimate;
+- the two endpoint-strip estimates in the window-count approximation;
+- the uniform O_lambda(1) approximation to the number of admissible
+  window starts for a fixed parameter pair;
+- the integral evaluation and the main dyadic mean-value theorem;
+- the C^1 regularity and first-threshold onset of C(lambda).
 
-## Required independent checks
+The asymptotic lattice-point argument is a paper proof, not a Lean proof.
+The repository contains no Lean declaration for this manuscript.
 
-1. Verify the ordered collision parametrization and its uniqueness, including the \(u=v\) case.
-2. Verify the factor 4 in the ordered-energy identity and the conversion to multiplicity 8 when \(u\ne v\).
-3. Verify the CRT density formula.
-4. Verify compactness/regularity of the positive support of the lattice-sum weight and the stated Riemann-sum error.
-5. Prove the endpoint strips contain \(O_\lambda(\sqrt X)\) parameter pairs and each contributes at most \(O_\lambda(\sqrt X)\) windows.
-6. Verify the approximation to the number of admissible \(n\) uniformly, including the floor and both dyadic endpoints.
-7. Independently evaluate the main integral and every coefficient in \(C(\lambda)\).
-8. Search for prior mean-value asymptotics for additive energy of squares in moving short intervals.
+## Reproducible computations
 
-No verification result beyond the archived finite output is claimed in this file.
+- experiment.py enumerates the finite parameter pairs and windows.
+  Divisibility, integer square roots, and interval membership are decided
+  with integer arithmetic; floating point is used only to display
+  C(lambda) and normalized ratios.
+- experiment.log was regenerated directly from experiment.py.
+  The exact X=10^5 energy counts are:
+  - lambda=3: 17,688,472;
+  - lambda=4: 319,575,236;
+  - lambda=5: 1,086,014,060;
+  - lambda=6: 2,600,419,908.
+- parametrization_check.py independently computes the ordered additive
+  energy by direct pair-sum enumeration and compares it with the
+  (k,u,v) parametrization for lambda=1,...,8 and n=1,...,100.
+  All 800 comparisons pass.
+
+These finite checks support the exact counting identity in tested ranges.
+They do not prove the asymptotic or its O_lambda(X) error.
+
+## Prior-art boundary
+
+The public sources checked for this revision include:
+
+- Garaev–Garayev–Konyagin (2026), Theorems 2.1 and 2.3, for the sharp
+  square Sidon threshold;
+- Gabdullin (2024), for L^4 bounds for trigonometric polynomials with
+  square frequencies in short intervals;
+- Cilleruelo–Córdoba (1992), for the related lattice-point and
+  trigonometric-polynomial framework.
+
+The manuscript claims the dyadic mean-value formula and its explicit
+coefficient, not a new Sidon threshold. The priority search is not
+claimed to be exhaustive across all subscription databases.
