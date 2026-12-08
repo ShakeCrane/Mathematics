@@ -1,25 +1,30 @@
 # Mathematics
 
-This repository contains AI-assisted mathematical research manuscripts, reproducible verification artifacts, and pre-submission materials, credited to Shaoxun Fang And AI Assistant. It is organized after [OpenAI/math](https://github.com/openai/math), but is independent of OpenAI and Goldbach.tech.
+This repository contains AI-assisted mathematical manuscripts, reproducible verification artifacts, and pre-submission materials, credited to Shaoxun Fang and AI Assistant. Its catalogue is organized after [OpenAI/math](https://github.com/openai/math), but the repository is independent of OpenAI and Goldbach.tech.
 
-**Research archive; not peer reviewed.** Version 0.3.1 advances the Goldbach singular-series window variance manuscript (`Family 002`) to a self-contained pre-submission candidate (`READY_FOR_SUBMISSION` for alphaXiv AI Track, pending human author sign-off), while keeping the other three manuscripts as public research notes (`RESEARCH_NOTE_ONLY`). None of the four manuscripts has a fully formalized top-line theorem (`top_line_formalized: 0`). No claim to have solved binary Goldbach is made. No license has been selected yet; venue-specific authorship and licensing requirements must be confirmed by the human author prior to upload.
+**Research archive; not peer reviewed.** Version 0.3.2 records six manuscript candidates across five result families. The Goldbach singular-series window-variance manuscript is publicly posted on [alphaXiv](https://www.alphaxiv.org/pdf/2612.multiplicative-singular-series-window-variance), but that posting is not peer-reviewed acceptance. The other five manuscripts are research notes or unreviewed candidates. None of the six top-line theorems is fully formalized in Lean (`top_line_formalized: 0`). No claim to have solved binary Goldbach is made. No repository-wide license has been selected.
 
 ## Navigating the collection
 
-- [Overview](overview.pdf): brief description and disposition of each family.
-- [Manuscript map](CONTENTS.md): papers, statuses, and supporting materials.
-- [Submission package (Family 002)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md): ready-to-upload PDF, source archive, prior-art matrix, verification map, and alphaXiv AI Track guide.
-- [Preprints](preprints/): PDFs, LaTeX sources, citation and build instructions.
+- [Manuscript map](CONTENTS.md): the current authoritative list of manuscripts and their status.
+- [Research portfolio](review/PORTFOLIO.md): provisional ranking, review priorities, and deliberately vacant Top-9 slots.
+- [Gemini review prompt](review/GEMINI-REVIEW-PROMPT.md): instructions for independent proof and prior-art review.
+- [Preprints and manuscript drafts](preprints/): one directory per manuscript, with source and supporting evidence.
+- [Submission package (Family 002)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md): prepared materials for the already-posted alphaXiv manuscript.
 - [Lean auxiliary proofs](lean/README.md): verification scope and pinned environment.
-- [Reproduction](REPRODUCE.md): pinned environment, cross-platform hashes and scripts.
-- [Reproduction audit](AUDIT.md): actual checks and remaining limitations.
+- [Reproduction](REPRODUCE.md): pinned environment, hashes, and scripts.
+- [Reproduction audit](AUDIT.md): recorded checks and remaining limitations.
 - [History](history.md): version and update records.
-- [Errata](ERRATA.md): review queue and corrections.
+- [Errata](ERRATA.md): corrections and review queue.
+
+The root-level [overview.pdf](overview.pdf) is the historical v0.3.1 four-manuscript snapshot. Use `CONTENTS.md` and `review/PORTFOLIO.md` for the current six-manuscript catalogue.
 
 ## Verification and publication
 
-The repository preserves historical and freshly rerun verification evidence; PDF rendering is not proof verification. No official Goldbach.tech submission receipts or confidential frozen-task materials are included. No external preprint or journal submission has been executed automatically; the `submission/` directory contains prepared materials for human review and upload.
+PDF rendering is not proof verification. Auxiliary Lean compilation is not formal verification of a paper's top-line theorem. Each manuscript records the actual scope of its paper proof, computation, and formalization. The two Family 004/005 drafts do not yet have repository PDFs; their LaTeX sources are authoritative. Their finite computations, where present, are consistency checks and do not establish the asymptotic theorems.
+
+The repository does not contain confidential Goldbach.tech frozen-task materials or claim official platform acceptance. No external journal submission has been executed automatically.
 
 ## Versions and citations
 
-Use the BibTeX entry in the individual manuscript directory and cite the specific revision. Corrections are recorded in new commits and tags; previous versions remain accessible.
+Use the BibTeX entry in each manuscript directory and cite a specific version. Corrections are recorded in new commits; previous revisions remain accessible.

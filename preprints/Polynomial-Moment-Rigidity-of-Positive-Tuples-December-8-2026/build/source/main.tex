@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Eventual Polynomial Rigidity of Positive Tuples from Their Lower Moments}
+\author{Shaoxun Fang and AI Assistant\\\small AI-assisted mathematical research manuscript}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{Research manuscript, version 0.1.}\\
+The general theorem is proved on paper. Its novelty and standalone publication value are unconfirmed. The general $m$-tuple statement is not formalized in Lean.
+\end{center}
+
+\begin{abstract}
+Let $m\ge2$ and let $P\in\mathbb R[X]$ have degree $d\ge m$. We prove an eventual rigidity theorem: there is an explicit threshold, depending only on the coefficients of $P$ of degrees at least $m$, such that two $m$-tuples of real numbers above that threshold are identical as multisets whenever their first $m-1$ power sums and their sums of $P$-values agree. The proof uses a formal generating-function identity which factors every higher power-sum difference by the difference of the final elementary symmetric functions. Positivity of the complete homogeneous coefficients gives a geometric growth estimate, allowing the leading coefficient of $P$ to dominate all lower terms. The triple case is the specialization relevant to the existing Lean development.
+\end{abstract}
+
+\section{Main theorem}
+
+For an $m$-tuple $x=(x_1,\ldots,x_m)$, write
+\[
+ p_j(x)=\sum_{i=1}^m x_i^j,\qquad
+ e_j(x)=\sum_{1\le i_1<\cdots<i_j\le m}x_{i_1}\cdots x_{i_j},
+\]
+with $e_0(x)=1$.
+
+\begin{theorem}[Eventual polynomial moment rigidity]\label{thm:main}
+Let $m\ge2$ and
+\[
+ P(X)=\sum_{j=0}^d c_jX^j\in\mathbb R[X],\qquad
+ d\ge m,\quad c_d\ne0.
+\]
+Choose any real number
+\[
+ B>\max\left\{1,\frac{\sum_{j=m}^{d-1}|c_j|}{|c_d|}\right\}.
+ \tag{1.1}
+\]
+Suppose $x_1,\ldots,x_m,y_1,\ldots,y_m\ge B$ and
+\[
+ p_j(x)=p_j(y)\quad(1\le j\le m-1),
+ \qquad
+ \sum_{i=1}^mP(x_i)=\sum_{i=1}^mP(y_i).
+\]
+Then the multisets $\{x_1,\ldots,x_m\}$ and $\{y_1,\ldots,y_m\}$ are equal.
+\end{theorem}
+
+The threshold is explicit and independent of the common lower moments. The coefficients $c_0,\ldots,c_{m-1}$ do not enter (1.1), because their contributions cancel under the moment hypotheses.
+
+\section{Generating-function factorization}
+
+Define formal power series
+\[
+ F_x(t)=\prod_{i=1}^m(1-x_it),\qquad
+ G_x(t)=\prod_{i=1}^m(1-x_it)^{-1},\qquad
+ S_x(t)=\sum_{i=1}^m(1-x_it)^{-1}.
+\]
+
+\begin{lemma}[The final elementary symmetric function controls all higher moments]
+If $e_j(x)=e_j(y)$ for $1\le j\le m-1$, then
+\[
+ S_x(t)-S_y(t)
+ =(-1)^m(e_m(y)-e_m(x))t^mG_x(t)S_y(t).
+ \tag{2.1}
+\]
+\end{lemma}
+
+\begin{proof}
+Expanding the product gives
+\[
+ F_x(t)=\sum_{j=0}^m(-1)^je_j(x)t^j.
+\]
+Also,
+\[
+ S_x(t)F_x(t)
+ =\sum_{i=1}^m\prod_{\ell\ne i}(1-x_\ell t)
+ =\sum_{j=0}^{m-1}(-1)^j(m-j)e_j(x)t^j.
+\]
+The corresponding formula holds for $y$. Equality of $e_1,\ldots,e_{m-1}$ therefore gives
+$S_xF_x=S_yF_y$. Moreover,
+\[
+ F_y-F_x=(-1)^m(e_m(y)-e_m(x))t^m.
+\]
+Since $F_x$ has constant term $1$, it is invertible as a formal power series. Thus
+\[
+ S_x-S_y=S_y(F_y-F_x)F_x^{-1},
+\]
+which is (2.1).
+\end{proof}
+
+Write
+\[
+ G_x(t)S_y(t)=\sum_{r\ge0}w_rt^r.
+\]
+Every $w_r$ is a sum of nonnegative monomials in the $x_i,y_i$.
+
+\begin{lemma}[Coefficient growth]\label{lem:growth}
+If all $x_i,y_i\ge B\ge1$, then
+\[
+ w_0=m>0,\qquad w_{r+1}\ge B w_r\quad(r\ge0).
+ \tag{2.2}
+\]
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+ G_x(t)S_y(t)
+ =\sum_{\ell=1}^m
+ \left(\prod_{i=1}^m\sum_{a_i\ge0}x_i^{a_i}t^{a_i}\right)
+ \left(\sum_{b\ge0}y_\ell^bt^b\right).
+\]
+All coefficients are nonnegative. In each summand, multiplying every monomial contributing to degree $r$ by $x_1t$ injects it into a monomial contributing to degree $r+1$. Since $x_1\ge B$, the coefficient at degree $r+1$ is at least $B$ times the coefficient at degree $r$. Summing over $\ell$ proves (2.2). The constant coefficient is the sum of $m$ ones.
+\end{proof}
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Newton's identities imply from $p_j(x)=p_j(y)$ for $1\le j\le m-1$ that
+$e_j(x)=e_j(y)$ for $1\le j\le m-1$. Apply (2.1) and compare coefficients. For every $r\ge0$,
+\[
+ p_{m+r}(x)-p_{m+r}(y)
+ =(-1)^m(e_m(y)-e_m(x))w_r.
+ \tag{3.1}
+\]
+Let $D=d-m$. Since the power sums of orders below $m$ agree, (3.1) gives
+\[
+ \sum_iP(x_i)-\sum_iP(y_i)
+ =(-1)^m(e_m(y)-e_m(x))
+ \sum_{r=0}^{D}c_{m+r}w_r.
+ \tag{3.2}
+\]
+By Lemma~\ref{lem:growth}, $w_r\le B^{-(D-r)}w_D\le B^{-1}w_D$ for $r<D$. Hence
+\[
+ \left|\sum_{r=0}^{D-1}c_{m+r}w_r\right|
+ \le \frac{w_D}{B}\sum_{j=m}^{d-1}|c_j|
+ < |c_d|w_D.
+\]
+It follows that $\sum_{r=0}^{D}c_{m+r}w_r$ is nonzero and has the sign of $c_d$. The left side of (3.2) is zero by hypothesis, so $e_m(x)=e_m(y)$. All elementary symmetric functions of $x$ and $y$ now agree. Thus the monic polynomials
+\[
+ \prod_{i=1}^m(T-x_i)
+ \quad\text{and}\quad
+ \prod_{i=1}^m(T-y_i)
+\]
+are identical, and their root multisets agree.
+\end{proof}
+
+\section{Special cases and scope}
+
+\begin{corollary}[Triples]
+Let $P\in\mathbb R[X]$ have degree at least $3$ and leading coefficient $c_d\ne0$. If $a,b,c,d_1,d_2,d_3\ge B$ with
+\[
+ B>\max\left\{1,\frac{\sum_{j=3}^{d-1}|c_j|}{|c_d|}\right\},
+\]
+and the two triples have equal first and second power sums and equal sums of $P$-values, then their multisets coincide.
+\end{corollary}
+
+\begin{remark}
+For $P(X)=X^d$ the threshold condition is simply $B\ge1$: under equality of the first $m-1$ power sums, equality of the $d$th power sum already forces equality of the multisets. Lower-degree terms of $P$ are the only reason an eventual threshold is needed.
+\end{remark}
+
+\begin{remark}[Formalization boundary]
+A separate research-workspace Lean file proves the triple specialization for integer polynomials, including the generating-series identity, coefficient positivity, growth, and tail rigidity. The general $m$-tuple theorem in this manuscript is a paper proof and is not claimed to be Lean formalized. The Lean file has not yet been copied into this repository.
+\end{remark}
+
+\section{Prior-art question}
+
+Newton's identities, the generating functions for complete homogeneous symmetric polynomials, and positivity of their coefficients are classical. The present argument combines these facts with a geometric coefficient-growth estimate to obtain a uniform eventual injectivity statement for arbitrary fixed-degree polynomials under the first $m-1$ moment constraints. A targeted search for an equivalent theorem in symmetric-function theory, Diophantine rigidity, and moment problems remains necessary. The manuscript makes no priority claim. Its independent publication value may be that of a short algebraic note or a reusable lemma rather than a standalone research paper.
+
+\begin{thebibliography}{9}
+\bibitem{Macdonald}
+I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, 2nd ed., Oxford University Press, 1995.
+\bibitem{Newton}
+I. Newton, \emph{The Mathematical Papers of Isaac Newton}, Vol. 2, Cambridge University Press, for the classical Newton identities and symmetric-function relations.
+\end{thebibliography}
+\end{document}
