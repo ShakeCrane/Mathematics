@@ -1,5 +1,5 @@
 schema: 1
-top_line_formalized: 0
+top_line_formalized: 1
 manuscripts:
   - manuscript: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026
     family: '001'
@@ -17,3 +17,8 @@ manuscripts:
     family: '003'
     status: auxiliary_only
     file: auxiliary/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/Rigidity.lean
+  - manuscript: Critical-Scale-Additive-Energy-of-Squares-December-8-2026
+    family: '004'
+    status: full_top_line
+    library: CriticalScaleSquareEnergy
+    file: CriticalScaleSquareEnergy/MainTheorem.lean

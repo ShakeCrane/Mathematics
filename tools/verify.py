@@ -43,3 +43,13 @@ if args.lean:
         if len(ax) != n or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
             raise SystemExit("Axiom audit failed: " + f.name)
         print(f"Lean PASS: {f.parent.name} ({n} printed declarations)", flush=True)
+    subprocess.run(["lake", "build", "CriticalScaleSquareEnergy"], cwd=ROOT / "lean", check=True, timeout=600)
+    main_thm = ROOT / "lean" / "CriticalScaleSquareEnergy" / "MainTheorem.lean"
+    result = subprocess.run(["lake", "env", "lean", str(main_thm)], cwd=ROOT / "lean", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", timeout=240)
+    print(result.stdout, end="")
+    if result.returncode != 0 or "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
+        raise SystemExit("Lean failed: CriticalScaleSquareEnergy/MainTheorem.lean")
+    ax = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
+    if len(ax) != 10 or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
+        raise SystemExit("Axiom audit failed: CriticalScaleSquareEnergy/MainTheorem.lean")
+    print("Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 (10 printed declarations, full top-line theorem)", flush=True)

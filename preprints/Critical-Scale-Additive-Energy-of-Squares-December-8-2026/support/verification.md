@@ -1,25 +1,36 @@
 # Verification boundary — Family 004
 
-**Manuscript version:** 0.2
+**Manuscript version:** 0.3
 
-**Status:** revised paper proof; finite exact checks reproduced; no Lean
-top-line formalization and no independent human peer review.
+**Status:** full Lean 4 top-line formalization of Theorem 5.1 verified
+(zero `sorry`, standard axioms only); Proposition 5.2 proved on paper;
+finite exact checks reproduced; no independent human peer review.
 
-## Mathematical proof scope
+## Mathematical proof and Lean 4 formalization scope
 
-The revised source in build/source/main.tex supplies paper proofs of:
+The revised source in `build/source/main.tex` supplies complete paper proofs,
+and `lean/CriticalScaleSquareEnergy/` (Lean 4.36.0, Mathlib `fc4f59e5`)
+formally verifies the full dependency chain of Theorem 5.1:
 
-- the exact collision parametrization and the ordered-energy multiplicity;
-- the residue-class density for q dividing uv;
-- the compact-support / piecewise-Lipschitz lattice-sum estimate;
-- the two endpoint-strip estimates in the window-count approximation;
-- the uniform O_lambda(1) approximation to the number of admissible
-  window starts for a fixed parameter pair;
-- the integral evaluation and the main dyadic mean-value theorem;
-- the C^1 regularity and first-threshold onset of C(lambda).
+- `Defs.lean`: definitions and trivial-quadruple count (`card_trivial_quadruples`,
+  `nontrivialEnergy_eq_card_nontrivial`);
+- `Parametrization.lean`: Lemmas 2.1 and 2.2 (`param_forward`, `param_converse`,
+  `exact_energy_count`, `vanishing_below_threshold`);
+- `CRTDensity.lean`: Lemma 3.1 Eq. (3.1) (`card_zero_product_pairs`);
+- `Integral.lean`: Lemma 4.1 (`main_integral_eval`);
+- `LatticeSum.lean`: Lemma 3.1 Eq. (3.2) (`riemann_sum_lipschitz`,
+  `lattice_sum_bound`);
+- `WindowApprox.lean`: Lemma 3.2 Eq. (3.3) (`windowCount_middle_approx`,
+  `endpoint_strip_card`, `window_count_asymptotic`);
+- `MainTheorem.lean`: Theorem 5.1 (`main_asymptotic`) and positivity
+  characterization (`mainConstant_pos_iff`).
 
-The asymptotic lattice-point argument is a paper proof, not a Lean proof.
-The repository contains no Lean declaration for this manuscript.
+All 10 `#print axioms` declarations in `MainTheorem.lean` (archived in
+`support/lean.log`) depend strictly on `{propext, Classical.choice, Quot.sound}`
+with zero `sorryAx` and zero custom axioms.
+
+Proposition 5.2 ($C^1$ regularity of $C(\lambda)$, derivative formula (5.2),
+and first-threshold onset (5.3)) remains a paper proof.
 
 ## Reproducible computations
 

@@ -1,0 +1,1 @@
+import CriticalScaleSquareEnergy.MainTheorem

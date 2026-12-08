@@ -15,11 +15,16 @@
 \maketitle
 
 \begin{center}
-\textbf{Research manuscript, version 0.2.}\\
-The asymptotic and its error term are proved on paper below. The argument
-has not been independently peer reviewed or formalized in Lean. The
-accompanying computations are exact finite checks, not a proof of the
-asymptotic.
+\textbf{Research manuscript, version 0.3.}\\
+Theorem 5.1 (the dyadic mean-value asymptotic and its $O_\lambda(X)$
+error term) and its complete proof chain (Lemmas 2.1, 2.2, 3.1, 3.2,
+and 4.1, together with vanishing for $\lambda\le\sqrt8$ and positivity
+of $C(\lambda)$ for $\lambda>\sqrt8$) are formally verified in Lean~4
+(\texttt{lean/CriticalScaleSquareEnergy}, zero \texttt{sorry}, standard
+axioms only). Proposition 5.2 ($C^1$ regularity and first-threshold
+onset) is proved on paper below. The manuscript has not been
+independently peer reviewed. The accompanying Python scripts provide
+independent finite exact checks, not a proof of the asymptotic.
 \end{center}
 
 \begin{abstract}
@@ -360,12 +365,12 @@ It remains to consider the middle region
 \]
 Increasing $C$ if necessary, the bounds in (3.6) imply
 \[
- X+C\sqrt X-k\le a\le Y-C\sqrt X+k.
+ X+C\sqrt X-k\le a\le Y+1-C\sqrt X-k.
 \]
 Every admissible $n$ satisfies
 $n\ge a-\lambda\sqrt{2X}$, so, for this choice of $C$ and all
 sufficiently large $X$, the lower cutoff $n\ge X$ is inactive.
-Also $a\le Y$, so the upper cutoff $n<2X$ is inactive. Thus $N_X(u,v)$
+Also $a\le Y$ for sufficiently large $X$, so the upper cutoff $n<2X$ is inactive. Thus $N_X(u,v)$
 is the full number of integers $n\le a$ satisfying
 \[
  n+\lfloor\lambda\sqrt n\rfloor\ge a+L.
@@ -588,7 +593,9 @@ $O_\lambda(X)$ remainder, but is not a substitute for that proof.
 
 Cilleruelo and C\'ordoba studied lattice points on short arcs of circles
 and sharp $L^4$ estimates for uncompleted Gaussian sums
-\cite{CC}. Bloom, Chow, Gafni and Walker developed a global additive-energy
+\cite{CC}, and Cilleruelo and Granville surveyed the broader circle-arc
+lattice-point framework connecting squares in arithmetic progressions,
+sumsets of squares, and Rudin's conjecture \cite{CG}. Bloom, Chow, Gafni and Walker developed a global additive-energy
 framework for metric Poissonian problems and discussed the square sequence
 in that setting \cite{BCGW}. Their object is the energy of an initial segment
 of a fixed sequence, rather than the mean of the local energies of moving
@@ -614,6 +621,14 @@ J. Cilleruelo and A. C\'ordoba,
 \emph{Trigonometric polynomials and lattice points},
 Proceedings of the American Mathematical Society 115 (1992), no. 4,
 899--905.
+
+\bibitem{CG}
+J. Cilleruelo and A. Granville,
+\emph{Lattice points on circles, squares in arithmetic progressions and
+sumsets of squares},
+in \emph{Additive Combinatorics}, CRM Proceedings \& Lecture Notes 43,
+American Mathematical Society, Providence, RI, 2007, pp. 241--262.
+\href{https://arxiv.org/abs/math/0608109}{arXiv:math/0608109}.
 
 \bibitem{BCGW}
 T. F. Bloom, S. Chow, A. Gafni and A. Walker,

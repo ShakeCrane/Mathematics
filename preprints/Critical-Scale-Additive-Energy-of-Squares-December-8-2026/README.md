@@ -2,10 +2,13 @@
 
 Shaoxun Fang and AI Assistant — 8 December 2026
 
-**Status: revised manuscript candidate, version 0.2.** The main dyadic
-mean-value asymptotic and its O_lambda(X) error are given with a complete
-paper proof. The argument has not been formalized in Lean or independently
-peer reviewed.
+**Status: revised manuscript candidate, version 0.3.** The main dyadic
+mean-value asymptotic (Theorem 5.1) and its complete proof chain
+(Lemmas 2.1, 2.2, 3.1, 3.2, and 4.1, plus vanishing below sqrt(8) and
+positivity of C(lambda)) are formally verified in Lean 4
+(`lean/CriticalScaleSquareEnergy`, zero `sorry`, standard axioms only).
+Proposition 5.2 (C^1 regularity and first-threshold onset) remains a
+paper proof. The manuscript has not been independently peer reviewed.
 
 ## Main theorem
 
@@ -46,8 +49,10 @@ contribution is the explicit dyadic mean-energy law and its error term.
   for 800 small test cases.
 - support/verification.md records the mathematical and computational
   verification boundary.
-- No top-line Lean formalization is included. The asymptotic lattice
-  estimate remains a paper proof.
+- `lean/CriticalScaleSquareEnergy/` contains the full Lean 4
+  formalization of Theorem 5.1 and its complete dependency chain (Lean
+  4.36.0, Mathlib `fc4f59e5`), with axiom-audit output archived in
+  `support/lean.log`. Proposition 5.2 remains a paper proof.
 - The PDF article.pdf is a rendered copy of the current source; PDF
   compilation is not mathematical verification.
 
@@ -67,6 +72,6 @@ article.pdf in this manuscript directory.
       author = {Fang, Shaoxun and {AI Assistant}},
       title  = {Critical-Scale Additive Energy of Short Intervals of Squares},
       year   = {2026},
-      note   = {Revised manuscript candidate, version 0.2},
+      note   = {Revised manuscript candidate, version 0.3 (Lean 4 top-line formalized)},
       url    = {https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026}
     }
