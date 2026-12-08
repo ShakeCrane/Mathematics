@@ -1,6 +1,6 @@
 # Manuscript catalogue
 
-Six manuscript records in five result families (collection version 0.3.3).
+Six manuscript records in five result families (collection version 0.3.4).
 This catalogue describes the contents and current evidential status; it is
 not a ranking or a publication verdict.
 

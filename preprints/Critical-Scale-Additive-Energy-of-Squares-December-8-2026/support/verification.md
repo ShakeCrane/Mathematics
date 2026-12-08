@@ -50,7 +50,10 @@ The public sources checked for this revision include:
 - Gabdullin (2024), for L^4 bounds for trigonometric polynomials with
   square frequencies in short intervals;
 - Cilleruelo–Córdoba (1992), for the related lattice-point and
-  trigonometric-polynomial framework.
+  trigonometric-polynomial framework;
+- Bloom–Chow–Gafni–Walker (2018), for the global additive-energy and
+  metric-Poissonian framework, distinguished from the local moving-window
+  mean studied here.
 
 The manuscript claims the dyadic mean-value formula and its explicit
 coefficient, not a new Sidon threshold. The priority search is not
