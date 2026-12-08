@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = Path("tools/SHA256SUMS")
 p = argparse.ArgumentParser()
 p.add_argument("--git", action="store_true", help="check committed HEAD blobs")
 p.add_argument("--experiments", action="store_true")
@@ -16,7 +17,7 @@ args = p.parse_args()
 def blob(name):
     return subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + name], cwd=ROOT)
 
-manifest = blob("SHA256SUMS").decode() if args.git else (ROOT / "SHA256SUMS").read_text()
+manifest = blob(str(MANIFEST)).decode() if args.git else (ROOT / MANIFEST).read_text()
 count = 0
 for line in manifest.splitlines():
     digest, name = line.split("  ", 1)
