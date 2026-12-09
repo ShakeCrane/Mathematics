@@ -2,7 +2,14 @@
 
 An AI-assisted mathematical research collection by Shaoxun Fang and AI Assistant.
 
-This repository contains six manuscript records across five result families. One manuscript is publicly available as an alphaXiv preprint; the remaining records are research notes or unreviewed candidates. None of the six top-line theorems is fully formalized in Lean. No claim to have proved the binary Goldbach conjecture is made. The repository has no blanket license.
+This repository contains six manuscript records across five result families. One manuscript is publicly available as an alphaXiv preprint; one manuscript (*Critical-Scale Additive Energy of Short Intervals of Squares*, Family 004) has 100% of its theorems, lemmas, and propositions formally verified in Lean 4 (`lean/CriticalScaleSquareEnergy/`, zero `sorry`, standard axioms only); the remaining four Lean entries are auxiliary files. No claim to have proved the binary Goldbach conjecture is made.
+
+## License
+
+This repository uses a dual-license structure (see [LICENSE](LICENSE)):
+- **Code, Lean 4 proofs, and scripts** (`lean/`, `tools/`, `preprints/*/support/*.py`): [Apache License 2.0](LICENSE-APACHE) (`Apache-2.0`)
+- **Original manuscripts, LaTeX sources, PDFs, and documentation**: [CC BY 4.0](LICENSE-CC-BY-4.0) (`CC-BY-4.0`)
+- **Third-party and community-derived content** (including community-sourced branches such as `goldbach-proof-society`): remains governed by its original upstream licenses and copyright holders.
 
 All agents and contributors must read [AGENTS.md](AGENTS.md) before working in this repository.
 
@@ -10,8 +17,9 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 
 - [Manuscript catalogue](docs/MANUSCRIPTS.md)
 - [Manuscripts and supporting evidence](preprints/)
-- [Auxiliary Lean proofs](lean/README.md)
-- [Submission package](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md)
+- [Lean 4 proof library](lean/README.md)
+- [Submission package — Family 002 (Goldbach Singular Series)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md)
+- [Submission package — Family 004 (Critical-Scale Square Energy)](submission/Critical-Scale-Additive-Energy-of-Squares/submission-guide.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md)
 
 Cite a specific manuscript and version using the citation information in its directory. Repository-level citation metadata is provided in [CITATION.cff](CITATION.cff).
