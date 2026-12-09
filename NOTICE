@@ -1,0 +1,41 @@
+# Branch Notice — `goldbach-proof-society`
+
+Pursuant to Clause 3 ("Third-Party and Community-Derived Content") of the root
+`LICENSE` file, this `NOTICE` governs the provenance, attribution, and licensing
+of community-derived materials on the `goldbach-proof-society` branch of
+`https://github.com/ShakeCrane/Mathematics`.
+
+## 1. Upstream Lean 4 Proofs (Apache License 2.0)
+
+All 12 Lean 4 formalization files under `lean/auxiliary/` (and mirrored under
+`lean/Conjectures/` for Lake module resolution) are derived from the open
+community repository:
+
+- **Upstream repository:** `https://github.com/CGandGameEngineLearner/goldbach-proofs`
+- **Upstream license:** Apache License, Version 2.0 (see `LICENSE-APACHE`)
+- **Upstream copyright:** Retained by the respective upstream authors and
+  contributors of `CGandGameEngineLearner/goldbach-proofs`.
+
+### Explicit Individual Contributor Credit
+- **Hou Muyang** — `lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean`:
+  Rank-sized protocol sub-lemma and supporting lemmas derived from
+  `CGandGameEngineLearner/goldbach-proofs` PR #88 (commit
+  `94de74a4616ae7fb129c05b5a935bb51d6dbb7f6`, Apache-2.0).
+
+## 2. Five Preprint Manuscripts and Submission Packages
+
+The five manuscripts (`preprints/*/`) and release packages (`submission/*/`) on
+this branch are authored collectively under **`Goldbach-proof-society`** in
+accordance with upstream community attribution norms:
+
+1. They are **not** blanketed under single-author copyright.
+2. Original manuscript synthesis, LaTeX exposition, tables, prior-art matrices,
+   and verification documentation are provided under **CC BY 4.0** (see
+   `LICENSE-CC-BY-4.0`), strictly subject to the upstream Apache-2.0 copyright
+   and attribution obligations for the underlying Lean 4 proofs.
+3. Python verification scripts (`preprints/*/support/experiment.py`) and
+   repository tooling (`tools/`) are licensed under **Apache License 2.0**
+   (`LICENSE-APACHE`).
+4. For external preprint servers (e.g., arXiv, alphaXiv), the uploader must
+   explicitly confirm the per-submission license option (e.g., arXiv
+   non-exclusive license to distribute or CC BY 4.0) at upload time.

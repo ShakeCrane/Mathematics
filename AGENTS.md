@@ -36,7 +36,7 @@
 
 1. 所有源自 `CGandGameEngineLearner/goldbach-proofs`（Apache-2.0）的 Lean 证明与命题，必须在论文 `README.md`、`support/verification.md` 与 `main.tex` 的 Provenance / Acknowledgments 中写明上游任务 ID、模块名及开源归属（如源文件中注明具体社区贡献者与 PR，须如实保留）。
 2. 主仓库默认作者署名遵循主分支规范 `Shaoxun Fang and AI Assistant`；本分支（`goldbach-proof-society`）中源自上游 `CGandGameEngineLearner/goldbach-proofs` 的五篇社区共创论文采用社区集体署名 `Goldbach-proof-society`（清晰保留上游仓库来源、任务 ID、Apache-2.0 溯源及源码中注明的具体个人贡献者与 PR 致谢）；若向外部平台投稿，须由用户最终确认署名、社区致谢及许可方式。
-3. 未经用户明确批准，不得添加仓库级 `LICENSE` 或代表用户执行外部投稿、选择不可撤销的 CC 许可或发布声明。
+3. 仓库级许可遵循根目录 `LICENSE`（代码/Lean 证明采用 `LICENSE-APACHE`，原创论述与文档采用 `LICENSE-CC-BY-4.0`），本分支社区来源内容严格适用 `LICENSE` 第 3 条例外及本分支 `NOTICE`（保留上游 Apache-2.0 版权与贡献者署名）。未经用户明确批准，不得代表用户执行外部平台投稿或在外部平台选择不可撤销的发布许可。
 
 ## 3. Lean 4 形式化硬性标准
 
