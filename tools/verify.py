@@ -27,6 +27,11 @@ for line in manifest.splitlines():
     count += 1
 print(f"SHA256 PASS: {count} files", flush=True)
 
+publication_check = [sys.executable, str(ROOT / "tools" / "verify_publications.py")]
+if args.git:
+    publication_check.append("--git")
+subprocess.run(publication_check, cwd=ROOT, check=True)
+
 if args.experiments:
     for f in sorted((ROOT / "preprints").glob("*/support/*.py")):
         print("Experiment:", f.relative_to(ROOT), flush=True)
