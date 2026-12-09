@@ -2,7 +2,7 @@
 
 An AI-assisted mathematical research collection by Shaoxun Fang and AI Assistant.
 
-This repository contains six manuscript records across five result families. One manuscript is publicly available as an alphaXiv preprint; one manuscript (*Critical-Scale Additive Energy of Short Intervals of Squares*, Family 004) has 100% of its theorems, lemmas, and propositions formally verified in Lean 4 (`lean/CriticalScaleSquareEnergy/`, zero `sorry`, standard axioms only); the remaining four Lean entries are auxiliary files. No claim to have proved the binary Goldbach conjecture is made.
+The main branch contains six manuscript records across five result families. Two manuscripts are publicly available as alphaXiv preprints: *Sharp Window Variance* (Family 002) and *Critical-Scale Additive Energy of Short Intervals of Squares* (Family 004). Family 004 has 100% of its theorems, lemmas, and propositions formally verified in Lean 4 (lean/CriticalScaleSquareEnergy/, zero sorry, standard axioms only); the other four main-branch Lean entries are auxiliary files. The separate goldbach-proof-society release branch contains five additional community-authored alphaXiv preprints. The [consolidated publications index](docs/PUBLICATIONS.md) links all seven public preprints to their source and Lean records. No claim to have proved the binary Goldbach conjecture is made.
 
 ## License
 
@@ -16,6 +16,8 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 ## Browse
 
 - [Manuscript catalogue](docs/MANUSCRIPTS.md)
+- [Consolidated public-preprint index (7 alphaXiv records)](docs/PUBLICATIONS.md)
+- [BibTeX citations for all 7 public preprints](docs/PUBLICATIONS.bib)
 - [Manuscripts and supporting evidence](preprints/)
 - [Lean 4 proof library](lean/README.md)
 - [Submission package — Family 002 (Goldbach Singular Series)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md)

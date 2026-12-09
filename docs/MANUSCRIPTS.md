@@ -1,12 +1,14 @@
 # Manuscript catalogue
 
 Six manuscript records in five result families (collection version 0.3.4).
-This catalogue describes the contents and current evidential status; it is
-not a ranking or a publication verdict.
+This catalogue describes the main-branch contents and current evidential status; it is
+not a ranking or a publication verdict. For the consolidated list of all seven public alphaXiv
+preprints across main and the separate goldbach-proof-society release branch, see
+[PUBLICATIONS.md](PUBLICATIONS.md) and [PUBLICATIONS.bib](PUBLICATIONS.bib).
 
 ## Family 002 — Public number-theory preprint
 
-- **[Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/README.md)** — Public alphaXiv preprint, not peer-reviewed. General multiplicative Ramanujan random-modulus law, sharp unattained extrema, atomlessness and concentration bound for the limiting law, three-band range separation for the Goldbach singular series, and a uniform finite-sample bound. [PDF](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf), [source](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/build/source/main.tex), [verification scope](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/support/verification.md), [public preprint](https://www.alphaxiv.org/pdf/2612.multiplicative-singular-series-window-variance).
+- **[Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/README.md)** — Public alphaXiv preprint, not peer-reviewed. General multiplicative Ramanujan random-modulus law, sharp unattained extrema, atomlessness and concentration bound for the limiting law, three-band range separation for the Goldbach singular series, and a uniform finite-sample bound. [PDF](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf), [source](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/build/source/main.tex), [verification scope](../preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/support/verification.md), [public alphaXiv preprint](https://www.alphaxiv.org/abs/2612.multiplicative-singular-series-window-variance).
 
 ## Family 001 — Analysis and probability research notes
 
@@ -19,7 +21,7 @@ not a ranking or a publication verdict.
 
 ## Family 004 — Additive energy of polynomial sequences
 
-- **[Critical-scale additive energy of short intervals of squares](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md)** — Revised manuscript candidate, version 0.3. Proves an explicit divisor-sum asymptotic for the dyadic-block mean nontrivial additive energy above the known square Sidon threshold, with an O_lambda(X) error. Every theorem, lemma, and proposition in the manuscript (Theorem 5.1, Lemmas 2.1, 2.2, 3.1, 3.2, and 4.1, vanishing below sqrt(8), positivity of C(lambda), and Proposition 5.2) is formally verified in Lean 4 (`lean/CriticalScaleSquareEnergy/`, 8 modules, 13 axiom-audited declarations, zero `sorry`, standard axioms only). [PDF](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf), [LaTeX source](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex), [Lean 4 proof](../lean/CriticalScaleSquareEnergy.lean), [experiment](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.py), [verification boundary](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md).
+- **[Critical-scale additive energy of short intervals of squares](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md)** — Public alphaXiv preprint, version 0.3 (not peer-reviewed). Proves an explicit divisor-sum asymptotic for the dyadic-block mean nontrivial additive energy above the known square Sidon threshold, with an O_lambda(X) error. Every theorem, lemma, and proposition in the manuscript (Theorem 5.1, Lemmas 2.1, 2.2, 3.1, 3.2, and 4.1, vanishing below sqrt(8), positivity of C(lambda), and Proposition 5.2) is formally verified in Lean 4 (`lean/CriticalScaleSquareEnergy/`, 8 modules, 13 axiom-audited declarations, zero `sorry`, standard axioms only). [PDF](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf), [LaTeX source](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex), [Lean 4 proof](../lean/CriticalScaleSquareEnergy.lean), [experiment](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.py), [verification boundary](../preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md), [public alphaXiv preprint](https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy).
 
 ## Family 005 — Algebraic moment rigidity
 

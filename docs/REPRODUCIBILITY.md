@@ -35,7 +35,7 @@ cd ..
 python tools/verify.py --lean
 ```
 
-The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. No top-line theorem among the six manuscript records is fully formalized in this repository. A clean remote installation has not been tested.
+The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. On main, the CriticalScaleSquareEnergy library is the sole full top-line formalization; the other main-branch Lean entries are auxiliary only. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
 
 ## PDF sources
 
