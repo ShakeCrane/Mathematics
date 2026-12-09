@@ -8,8 +8,8 @@ asymptotic and $O_\lambda(X)$ error term), Lemmas 2.1, 2.2, 3.1, 3.2,
 and 4.1, vanishing below $\sqrt8$, positivity of $C(\lambda)$, and
 Proposition 5.2 ($C^1$ regularity, derivative formula (5.2), and
 first-threshold onset (5.3))—is formally verified in Lean 4
-(\`lean/CriticalScaleSquareEnergy\`, 8 modules, 13 axiom-audited
-declarations, zero \`sorry\`, standard axioms only). The manuscript has
+(`lean/CriticalScaleSquareEnergy`, 8 modules, 13 axiom-audited
+declarations, zero `sorry`, standard axioms only). The manuscript has
 not been independently peer reviewed.
 
 **alphaXiv:** [Public preprint](https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy).
@@ -53,11 +53,11 @@ contribution is the explicit dyadic mean-energy law and its error term.
   for 800 small test cases.
 - support/verification.md records the mathematical and computational
   verification boundary.
-- \`lean/CriticalScaleSquareEnergy/\` contains the full Lean 4
+- `lean/CriticalScaleSquareEnergy/` contains the full Lean 4
   formalization of every theorem, lemma, and proposition in the
   manuscript (Theorem 5.1, Lemmas 2.1–4.1, and Proposition 5.2; Lean
-  4.36.0, Mathlib \`fc4f59e5\`, 8 modules, 13 axiom-audited declarations),
-  with axiom-audit output archived in \`support/lean.log\`.
+  4.36.0, Mathlib `fc4f59e5`, 8 modules, 13 axiom-audited declarations),
+  with axiom-audit output archived in `support/lean.log`.
 - The PDF article.pdf is a rendered copy of the current source; PDF
   compilation is not mathematical verification.
 
@@ -73,7 +73,7 @@ article.pdf in this manuscript directory.
 
 ## Citation
 
-\`\`\`bibtex
+```bibtex
 @misc{fang2026criticalenergy,
   author       = {Shaoxun Fang and {AI Assistant}},
   title        = {Critical-Scale Additive Energy of Short Intervals of Squares},
@@ -84,4 +84,4 @@ article.pdf in this manuscript directory.
   note         = {Publicly available 2026-12-09; complete Lean 4 formalization recorded in the repository; not peer-reviewed},
   url          = {https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy}
 }
-\`\`\`
+```
