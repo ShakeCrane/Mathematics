@@ -85,7 +85,7 @@ for record in records:
 
     matching_rows = [
         line for line in publications_md.splitlines()
-        if alpha_id in line
+        if line.startswith("|") and alpha_id in line
     ]
     if len(matching_rows) != 1 or record["version"] not in matching_rows[0]:
         raise SystemExit(f"{key}: PUBLICATIONS.md is missing or has a mismatched version row")
@@ -93,7 +93,7 @@ for record in records:
         raise SystemExit(f"{key}: PUBLICATIONS.md is missing the alphaXiv URL")
 
     bib_pattern = re.compile(
-        r"@misc\\s*\\{\\s*" + re.escape(key) + r"\\s*,([\\s\\S]*?)\\n\\}",
+        r"@misc\s*\{\s*" + re.escape(key) + r"\s*,([\s\S]*?)\n\}",
         re.MULTILINE,
     )
     bib_match = bib_pattern.search(publications_bib)
@@ -101,7 +101,7 @@ for record in records:
         raise SystemExit(f"{key}: PUBLICATIONS.bib is missing its entry")
     bib_entry = bib_match.group(1)
     if alpha["url"] not in bib_entry or not re.search(
-        r"version\\s*=\\s*\\{" + re.escape(record["version"]) + r"\\}",
+        r"version\s*=\s*\{" + re.escape(record["version"]) + r"\}",
         bib_entry,
     ):
         raise SystemExit(f"{key}: BibTeX URL or version does not match the registry")
