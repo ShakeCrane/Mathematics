@@ -26,7 +26,7 @@ b611078f876553554f06a2c9626fdaabe675cafc6227c24117d026640e5272d3  lean/auxiliary
 078a4e278e27ca5260bb1a5275100a82a5a87b7fd5022bce58236ac1500c3f59  lean/lake-manifest.json
 d4f47c62526c4454ca362eef1ff98647fa94aef30adcd13fd952aa54eb3c1e4c  lean/lakefile.lean
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/lean-toolchain
-bfe24bcdcf08a1b2d34645285afe148373067160aa3f291f4f67666234f379d5  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md
+9693b9214efe6bf5f523d813667a7491b9e83839b75fd6160406d3a602f482fc  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/README.md
 2b4c61a4fbc7c0ca1683368ae2b629205e4210690eda45fa8a61d6eadcb18f69  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf
 1d957af1cd5facbecf06e30c565038958ffc415dc5ecfac7352f65f098263bd4  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex
 653c0045c7db159105316818ef01c6ada4c1599ca8251961eefd95063c61057f  preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/experiment.log
@@ -58,7 +58,7 @@ c70e6e7dcfcec46a5f7abc6e78193c1568221643bdfbe6071def07f3881d030c  preprints/Shar
 b525d2bd3805103988bc9f65dddb69c205ce715cf0e8677f8f29673dc5d2e584  preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/support/experiment.txt
 a6e21cbb6267680bf7ff5da5f1cc1c6ac6ad3bcd991af4793528069598682db3  preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/support/verification.md
 c27e4f92c8966a7c4fc58be9520de54b9ff6b2b09c3f1d902c665d9f202483c7  preprints/Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026/support/verification.txt
-eed7889279e04b415821075eeacbbb4edee8c74e1b3d50506e508b908f90232a  preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/README.md
+68f5692e0ca81009aba797121159934b8b1fb50044a3d31200ec71518efdeec4  preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/README.md
 a171a4a1e6cd34faca2e28b130d68b179bb15626fd8576d5d387eb61d042a5e7  preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf
 7ce7f253d91cc6279cbb0adcb0ce5861122261b4afd6346866c8a90d50da702b  preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/build/source/main.tex
 25b4efc498cc48fbbf257fdd6c20e4de19e31df799d25a81756510ec1d33ff69  preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/support/experiment.log
