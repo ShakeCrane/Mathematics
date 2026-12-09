@@ -1,6 +1,6 @@
 # Public alphaXiv preprints
 
-**Seven public alphaXiv records, checked 9 December 2026.** This index brings together two manuscripts stored on the main branch and five community-authored manuscripts stored on the separate goldbach-proof-society release branch.
+**Seven public alphaXiv records, checked 9 December 2026.** This index brings together two manuscripts stored on the main branch and five community-authored manuscripts stored on the separate goldbach-proof-society release branch. The machine-readable record, including immutable artifact and Lean-evidence pins, is maintained in [publications.json](publications.json); version semantics and update rules are documented in [PUBLICATION_VERSIONING.md](PUBLICATION_VERSIONING.md).
 
 All seven links point to public preprint records. **Public availability on alphaXiv is not journal publication, peer review, or an independent certification of mathematical correctness.** Lean status below is reported from the corresponding repository verification records; it should not be read as a claim that this index update independently reran every proof.
 
