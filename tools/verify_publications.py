@@ -102,6 +102,13 @@ for record in records:
     if not bib_match:
         raise SystemExit(f"{key}: PUBLICATIONS.bib is missing its entry")
     bib_entry = bib_match.group(1)
+    def bib_field(name):
+        match = re.search(r"^\\s*" + re.escape(name) + r"\\s*=\\s*\\{(.*?)\\},?\\s*$", bib_entry, re.MULTILINE)
+        return match.group(1).strip() if match else None
+    if bib_field("title") != record["bibtex_title"]:
+        raise SystemExit(f"{key}: BibTeX title does not match the registry")
+    if bib_field("author") != record["bibtex_author"]:
+        raise SystemExit(f"{key}: BibTeX author does not match the registry")
     if alpha["url"] not in bib_entry or not re.search(
         r"version\s*=\s*\{" + re.escape(record["version"]) + r"\}",
         bib_entry,

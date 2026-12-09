@@ -13,7 +13,7 @@ This policy keeps the seven public alphaXiv records traceable without conflating
 
 ## Canonical metadata and projections
 
-- `docs/publications.json` is the machine-readable ledger for the seven public preprint records.
+- `docs/publications.json` is the machine-readable ledger for the seven public preprint records. Its `title` is the manuscript title; `bibtex_title` and `bibtex_author` preserve the exact citation-field values.
 - `docs/PUBLICATIONS.md` is the reader-facing catalogue.
 - `docs/PUBLICATIONS.bib` is the copyable citation collection.
 - Each manuscript directory's `README.md` documents that manuscript's own source and verification boundary.

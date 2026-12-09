@@ -13,7 +13,7 @@
   "records": [
     {
       "citation_key": "fang2026windowvariance",
-      "title": "Sharp window variance, range topology, and continuity of the limiting law for multiplicative singular series",
+      "title": "Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series",
       "authors": [
         "Shaoxun Fang",
         "AI Assistant"
@@ -59,11 +59,13 @@
         ],
         "scope": "17 checked declarations and one supporting lemma; infinite analytic top-line results are not fully formalized."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series",
+      "bibtex_author": "Shaoxun Fang and {AI Assistant}"
     },
     {
       "citation_key": "fang2026criticalenergy",
-      "title": "Critical-scale additive energy of short intervals of squares",
+      "title": "Critical-Scale Additive Energy of Short Intervals of Squares",
       "authors": [
         "Shaoxun Fang",
         "AI Assistant"
@@ -138,11 +140,13 @@
         ],
         "scope": "Eight Lean modules; repository records all manuscript theorems, lemmas, and propositions as formalized, with 13 axiom-audited declarations and zero sorry."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Critical-Scale Additive Energy of Short Intervals of Squares",
+      "bibtex_author": "Shaoxun Fang and {AI Assistant}"
     },
     {
       "citation_key": "goldbach2026squares17",
-      "title": "A dual fractional-packing obstruction to weighted point-piercing certificates for packing 17 unit squares at side s = 4.661",
+      "title": "A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0°–45° Angle Reduction",
       "authors": [
         "Goldbach-proof-society"
       ],
@@ -192,11 +196,13 @@
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0-45 Degree Angle Reduction",
+      "bibtex_author": "{Goldbach-proof-society}"
     },
     {
       "citation_key": "goldbach2026hjsw",
-      "title": "Exact optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild two-periodic fold family in the no-three-in-line problem",
+      "title": "Exact Optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem",
       "authors": [
         "Goldbach-proof-society"
       ],
@@ -246,11 +252,13 @@
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Exact Optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem",
+      "bibtex_author": "{Goldbach-proof-society}"
     },
     {
       "citation_key": "goldbach2026logrank",
-      "title": "Exact n-column minimal slice protocols and two-orbit cyclic full detectors at one-third density",
+      "title": "Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density",
       "authors": [
         "Goldbach-proof-society"
       ],
@@ -300,11 +308,13 @@
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream rank-sized protocol sub-lemma attributed to Hou Muyang, PR #88, commit 94de74a4616ae7fb129c05b5a935bb51d6dbb7f6."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density",
+      "bibtex_author": "{Goldbach-proof-society}"
     },
     {
       "citation_key": "goldbach2026padictheta",
-      "title": "Exact p-adic lattice-index obstructions for tame root orbits and three-slot theta witnesses in arithmetic Teichmuller models",
+      "title": "Exact p-adic Lattice-Index Obstructions for Tame Root Orbits and Three-Slot Theta Witnesses in Arithmetic Teichmüller Models",
       "authors": [
         "Goldbach-proof-society"
       ],
@@ -358,11 +368,13 @@
         "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Exact p-adic Lattice-Index Obstructions for Tame Root Orbits and Three-Slot Theta Witnesses in Arithmetic Teichmuller Models",
+      "bibtex_author": "{Goldbach-proof-society}"
     },
     {
       "citation_key": "goldbach2026oddperfect",
-      "title": "Sharp first-crossing radical prefix bounds and a 7/12 top-three factor product inequality for odd perfect numbers",
+      "title": "Sharp First-Crossing Radical Prefix Bounds and a 7/12 Top-Three Factor Product Inequality for Odd Perfect Numbers",
       "authors": [
         "Goldbach-proof-society"
       ],
@@ -416,7 +428,9 @@
         "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
       },
-      "version_history": []
+      "version_history": [],
+      "bibtex_title": "Sharp First-Crossing Radical Prefix Bounds and a 7/12 Top-Three Factor Product Inequality for Odd Perfect Numbers",
+      "bibtex_author": "{Goldbach-proof-society}"
     }
   ]
 }
