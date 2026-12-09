@@ -19,7 +19,7 @@ python tools/verify.py --git
 python tools/verify.py --experiments
 ```
 
-The checksum manifest is stored at `tools/SHA256SUMS`. The default check compares working-tree file bytes with that manifest. The `--git` option checks committed blobs at `HEAD`, avoiding line-ending changes introduced by local Git configuration.
+The checksum manifest is stored at `tools/SHA256SUMS`. The default check compares working-tree file bytes with that manifest. The `--git` option checks committed blobs at `HEAD`, avoiding line-ending changes introduced by local Git configuration. Both modes also run `tools/verify_publications.py`, which cross-checks the seven alphaXiv IDs, version numbers, public-preprint status, and citation keys between `docs/publications.json`, `docs/PUBLICATIONS.md`, and `docs/PUBLICATIONS.bib`. The registry checker validates metadata consistency and pinned-hash structure; it does not download remote artifacts or rerun Lean proofs.
 
 The experiment option discovers Python scripts under `preprints/*/support/`. The scripts use the Python standard library. Finite exact-count checks can validate enumerated cases, but they do not establish an asymptotic formula or its error term.
 

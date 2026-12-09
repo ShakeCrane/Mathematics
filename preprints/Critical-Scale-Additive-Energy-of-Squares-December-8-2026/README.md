@@ -2,7 +2,7 @@
 
 Shaoxun Fang and AI Assistant — 8 December 2026
 
-**Status: revised manuscript candidate, version 0.3.** Every theorem,
+**Status: PREPRINT_PUBLIC, version 0.3** (alphaXiv public 2026-12-09; not peer-reviewed). Every theorem,
 lemma, and proposition in the manuscript—Theorem 5.1 (dyadic mean-value
 asymptotic and $O_\lambda(X)$ error term), Lemmas 2.1, 2.2, 3.1, 3.2,
 and 4.1, vanishing below $\sqrt8$, positivity of $C(\lambda)$, and
@@ -11,6 +11,8 @@ first-threshold onset (5.3))—is formally verified in Lean 4
 (`lean/CriticalScaleSquareEnergy`, 8 modules, 13 axiom-audited
 declarations, zero `sorry`, standard axioms only). The manuscript has
 not been independently peer reviewed.
+
+**alphaXiv:** [Public preprint](https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy).
 
 ## Main theorem
 
@@ -71,10 +73,15 @@ article.pdf in this manuscript directory.
 
 ## Citation
 
-    @misc{fang2026criticalenergy,
-      author = {Fang, Shaoxun and {AI Assistant}},
-      title  = {Critical-Scale Additive Energy of Short Intervals of Squares},
-      year   = {2026},
-      note   = {Revised manuscript candidate, version 0.3 (Lean 4 top-line formalized)},
-      url    = {https://github.com/ShakeCrane/Mathematics/tree/main/preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026}
-    }
+```bibtex
+@misc{fang2026criticalenergy,
+  author       = {Shaoxun Fang and {AI Assistant}},
+  title        = {Critical-Scale Additive Energy of Short Intervals of Squares},
+  year         = {2026},
+  month        = dec,
+  version      = {0.3},
+  howpublished = {alphaXiv preprint},
+  note         = {Publicly available 2026-12-09; complete Lean 4 formalization recorded in the repository; not peer-reviewed},
+  url          = {https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy}
+}
+```

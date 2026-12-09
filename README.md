@@ -17,6 +17,8 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 
 - [Manuscript catalogue](docs/MANUSCRIPTS.md)
 - [Consolidated public-preprint index (7 alphaXiv records)](docs/PUBLICATIONS.md)
+- [Machine-readable seven-preprint registry](docs/publications.json)
+- [Publication versioning and provenance policy](docs/PUBLICATION_VERSIONING.md)
 - [BibTeX citations for all 7 public preprints](docs/PUBLICATIONS.bib)
 - [Manuscripts and supporting evidence](preprints/)
 - [Lean 4 proof library](lean/README.md)

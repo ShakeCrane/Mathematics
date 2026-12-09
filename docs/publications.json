@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "registry_version": "1.0.0",
+  "registry_scope": "Seven public alphaXiv preprint records across two immutable repository snapshots",
+  "checked_at": "2026-12-09",
+  "repository": "https://github.com/ShakeCrane/Mathematics",
+  "notes": [
+    "PREPRINT_PUBLIC means publicly available on alphaXiv; it does not imply peer review, journal publication, or independent mathematical certification.",
+    "Git blob SHA-1 values identify the exact files inside the immutable repository snapshots listed per record.",
+    "Formalization statuses are transcribed from the corresponding branch's lean/formalization.yaml and verification records; this registry update did not rerun all seven Lean builds.",
+    "The collection-level CITATION.cff version is separate from each manuscript's preprint version and from this registry schema/version."
+  ],
+  "records": [
+    {
+      "citation_key": "fang2026windowvariance",
+      "title": "Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series",
+      "authors": [
+        "Shaoxun Fang",
+        "AI Assistant"
+      ],
+      "alphaXiv": {
+        "id": "2612.multiplicative-singular-series-window-variance",
+        "url": "https://www.alphaxiv.org/abs/2612.multiplicative-singular-series-window-variance",
+        "public_date": "2026-12-05"
+      },
+      "version": "0.3.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "main",
+        "snapshot_commit": "3292ed98c57d22b16eaf41c2622ac675557bd2a7",
+        "directory": "preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/article.pdf",
+          "git_blob_sha1": "b9a25db33f2df1cb5d01455c479d4621e0d8f141"
+        },
+        "latex": {
+          "path": "preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/build/source/main.tex",
+          "git_blob_sha1": "31bc018fa8357b37f536b273fe7f640eed178776"
+        },
+        "verification": {
+          "path": "preprints/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/support/verification.md",
+          "git_blob_sha1": "67b6eddce05d59dc4257c5266007af209cc000b7"
+        }
+      },
+      "formalization": {
+        "status": "AUXILIARY_ONLY",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "2f8c438f4f8a78fe9772b81c19941ee13e289600"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026/WindowVariance.lean",
+            "git_blob_sha1": "050fd7004c50bf0af22fc6a6c6536bc75b5ffe89"
+          }
+        ],
+        "scope": "17 checked declarations and one supporting lemma; infinite analytic top-line results are not fully formalized."
+      },
+      "version_history": [],
+      "bibtex_title": "Sharp Window Variance, Range Topology, and Continuity of the Limiting Law for Multiplicative Singular Series",
+      "bibtex_author": "Shaoxun Fang and {AI Assistant}"
+    },
+    {
+      "citation_key": "fang2026criticalenergy",
+      "title": "Critical-Scale Additive Energy of Short Intervals of Squares",
+      "authors": [
+        "Shaoxun Fang",
+        "AI Assistant"
+      ],
+      "alphaXiv": {
+        "id": "2612.critical-scale-square-additive-energy",
+        "url": "https://www.alphaxiv.org/abs/2612.critical-scale-square-additive-energy",
+        "public_date": "2026-12-09"
+      },
+      "version": "0.3",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "main",
+        "snapshot_commit": "3292ed98c57d22b16eaf41c2622ac675557bd2a7",
+        "directory": "preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/article.pdf",
+          "git_blob_sha1": "b850da0bfbaac9f509aca83e4303ad1755d3ffce"
+        },
+        "latex": {
+          "path": "preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/build/source/main.tex",
+          "git_blob_sha1": "660c6de5c00b3742a8a2f67f929750944e533453"
+        },
+        "verification": {
+          "path": "preprints/Critical-Scale-Additive-Energy-of-Squares-December-8-2026/support/verification.md",
+          "git_blob_sha1": "f9a45f0d1ed332e73f3ee91345b2b8062bfdcf81"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "2f8c438f4f8a78fe9772b81c19941ee13e289600"
+        },
+        "library": "CriticalScaleSquareEnergy",
+        "lean_files": [
+          {
+            "path": "lean/CriticalScaleSquareEnergy/CRTDensity.lean",
+            "git_blob_sha1": "319e27c119c5ce8a792488aaa24d7641fcac8221"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/Defs.lean",
+            "git_blob_sha1": "754755c073994ad99754f288f59079bf02ab0a46"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/Integral.lean",
+            "git_blob_sha1": "7eec5c26fe29634650a601ff1ece1bb1284783d0"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/LatticeSum.lean",
+            "git_blob_sha1": "d7de053e7194484bc81f33fc51f221b58cb1e2a1"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/MainTheorem.lean",
+            "git_blob_sha1": "1b32cce491f104fd585e30fe2f6be9de958c10f2"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/Parametrization.lean",
+            "git_blob_sha1": "600b4df4d70334fdf829ed2cf2102797f702bb47"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/Regularity.lean",
+            "git_blob_sha1": "aa020ec00b16f2e3555f238d422467222b72c448"
+          },
+          {
+            "path": "lean/CriticalScaleSquareEnergy/WindowApprox.lean",
+            "git_blob_sha1": "2c949bc4ad52ccebfde709df6d35e3ad3f2dcc86"
+          }
+        ],
+        "scope": "Eight Lean modules; repository records all manuscript theorems, lemmas, and propositions as formalized, with 13 axiom-audited declarations and zero sorry."
+      },
+      "version_history": [],
+      "bibtex_title": "Critical-Scale Additive Energy of Short Intervals of Squares",
+      "bibtex_author": "Shaoxun Fang and {AI Assistant}"
+    },
+    {
+      "citation_key": "goldbach2026squares17",
+      "title": "A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0°–45° Angle Reduction",
+      "authors": [
+        "Goldbach-proof-society"
+      ],
+      "alphaXiv": {
+        "id": "2612.fractional-packing-point-piercing-squares",
+        "url": "https://www.alphaxiv.org/abs/2612.fractional-packing-point-piercing-squares",
+        "public_date": "2026-12-09"
+      },
+      "version": "1.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "goldbach-proof-society",
+        "snapshot_commit": "2c41693203d5e50762bbe63c8b2fade38392de46",
+        "directory": "preprints/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/article.pdf",
+          "git_blob_sha1": "58fbdf201e9bd2ac247c96338c2f91527c642fc7"
+        },
+        "latex": {
+          "path": "preprints/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/build/source/main.tex",
+          "git_blob_sha1": "4922ccf54f9c007aef19a93cdfa04ada9aac325e"
+        },
+        "verification": {
+          "path": "preprints/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/support/verification.md",
+          "git_blob_sha1": "6513f9fbb4e81df43403076876bb12c350a0ccee"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "3cfbcb4c96c7e65378e39f2b06cf51ae0f499828"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean",
+            "git_blob_sha1": "e89611d7a6302bb0eb81c3d6584afd8f18e7a514"
+          },
+          {
+            "path": "lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean",
+            "git_blob_sha1": "bccb2c6603cc35a161fc456a26464964d9aa635d"
+          }
+        ],
+        "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
+        "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
+      },
+      "version_history": [],
+      "bibtex_title": "A Dual Fractional-Packing Obstruction to Weighted Point-Piercing Certificates for Packing 17 Unit Squares at Side s = 4.661 and Failure of the 0-45 Degree Angle Reduction",
+      "bibtex_author": "{Goldbach-proof-society}"
+    },
+    {
+      "citation_key": "goldbach2026hjsw",
+      "title": "Exact Optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem",
+      "authors": [
+        "Goldbach-proof-society"
+      ],
+      "alphaXiv": {
+        "id": "2612.hjsw-two-periodic-fold-optimality",
+        "url": "https://www.alphaxiv.org/abs/2612.hjsw-two-periodic-fold-optimality",
+        "public_date": "2026-12-09"
+      },
+      "version": "1.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "goldbach-proof-society",
+        "snapshot_commit": "2c41693203d5e50762bbe63c8b2fade38392de46",
+        "directory": "preprints/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/article.pdf",
+          "git_blob_sha1": "f117e73d107d50888c4b79e04882a8d8f93af14c"
+        },
+        "latex": {
+          "path": "preprints/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/build/source/main.tex",
+          "git_blob_sha1": "e2709ab132b3f60918c7983f5e264c157602fec5"
+        },
+        "verification": {
+          "path": "preprints/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/support/verification.md",
+          "git_blob_sha1": "9a0d7a564e0851f5b8a0952646e7b707769ac73e"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "3cfbcb4c96c7e65378e39f2b06cf51ae0f499828"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean",
+            "git_blob_sha1": "1ee22efa215c59eaeceec17b4a9c62ddd1ccef56"
+          },
+          {
+            "path": "lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean",
+            "git_blob_sha1": "6bcab2c04aab388a4d1d5b3ee4991cc06567ccf9"
+          }
+        ],
+        "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
+        "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
+      },
+      "version_history": [],
+      "bibtex_title": "Exact Optimality of 3(p-1) for the Hall--Jackson--Sudbery--Wild Two-Periodic Fold Family in the No-Three-in-Line Problem",
+      "bibtex_author": "{Goldbach-proof-society}"
+    },
+    {
+      "citation_key": "goldbach2026logrank",
+      "title": "Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density",
+      "authors": [
+        "Goldbach-proof-society"
+      ],
+      "alphaXiv": {
+        "id": "2612.minimal-slice-protocols-cyclic-detectors",
+        "url": "https://www.alphaxiv.org/abs/2612.minimal-slice-protocols-cyclic-detectors",
+        "public_date": "2026-12-09"
+      },
+      "version": "1.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "goldbach-proof-society",
+        "snapshot_commit": "2c41693203d5e50762bbe63c8b2fade38392de46",
+        "directory": "preprints/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/article.pdf",
+          "git_blob_sha1": "28f33172d5a8fe33f46c878284f44294c335a9bf"
+        },
+        "latex": {
+          "path": "preprints/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/build/source/main.tex",
+          "git_blob_sha1": "d473653de1547490a26699bf4b2be49ed480d4d8"
+        },
+        "verification": {
+          "path": "preprints/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/support/verification.md",
+          "git_blob_sha1": "de212106bc993d95966cd2f799369ea89ed11eda"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "3cfbcb4c96c7e65378e39f2b06cf51ae0f499828"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean",
+            "git_blob_sha1": "8f3e15d6f4f026055edbc0c8c5d2599db95f75d5"
+          },
+          {
+            "path": "lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean",
+            "git_blob_sha1": "64c85084111ba3004eaca90a0f9e0a6b07da7209"
+          }
+        ],
+        "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
+        "provenance": "Community collective release; upstream rank-sized protocol sub-lemma attributed to Hou Muyang, PR #88, commit 94de74a4616ae7fb129c05b5a935bb51d6dbb7f6."
+      },
+      "version_history": [],
+      "bibtex_title": "Exact n-Column Minimal Slice Protocols and Two-Orbit Cyclic Full Detectors at One-Third Density",
+      "bibtex_author": "{Goldbach-proof-society}"
+    },
+    {
+      "citation_key": "goldbach2026padictheta",
+      "title": "Exact p-adic Lattice-Index Obstructions for Tame Root Orbits and Three-Slot Theta Witnesses in Arithmetic Teichmüller Models",
+      "authors": [
+        "Goldbach-proof-society"
+      ],
+      "alphaXiv": {
+        "id": "2612.padic-lattice-index-theta-witnesses",
+        "url": "https://www.alphaxiv.org/abs/2612.padic-lattice-index-theta-witnesses",
+        "public_date": "2026-12-09"
+      },
+      "version": "1.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "goldbach-proof-society",
+        "snapshot_commit": "2c41693203d5e50762bbe63c8b2fade38392de46",
+        "directory": "preprints/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/article.pdf",
+          "git_blob_sha1": "9dde3535c9e428621134c320bb001c65bc3da6cb"
+        },
+        "latex": {
+          "path": "preprints/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/build/source/main.tex",
+          "git_blob_sha1": "b93f1137c21203f38a36b6991d437e0fdbb7383e"
+        },
+        "verification": {
+          "path": "preprints/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/support/verification.md",
+          "git_blob_sha1": "0ad4f7d73ed5882bfde83732f880826a2416a2a3"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "3cfbcb4c96c7e65378e39f2b06cf51ae0f499828"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameRootOrbitIndex.lean",
+            "git_blob_sha1": "7d783c32595e4d01952ac7b30917c30e9f68b498"
+          },
+          {
+            "path": "lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameThetaOrbitDeficit.lean",
+            "git_blob_sha1": "69b27be37f98bd9723a64f957b891d297b225ada"
+          },
+          {
+            "path": "lean/auxiliary/Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/DeepThetaWitnessIndex.lean",
+            "git_blob_sha1": "29de87be2d30946be8f0b6884e37094ee67e92db"
+          }
+        ],
+        "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
+        "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
+      },
+      "version_history": [],
+      "bibtex_title": "Exact p-adic Lattice-Index Obstructions for Tame Root Orbits and Three-Slot Theta Witnesses in Arithmetic Teichmuller Models",
+      "bibtex_author": "{Goldbach-proof-society}"
+    },
+    {
+      "citation_key": "goldbach2026oddperfect",
+      "title": "Sharp First-Crossing Radical Prefix Bounds and a 7/12 Top-Three Factor Product Inequality for Odd Perfect Numbers",
+      "authors": [
+        "Goldbach-proof-society"
+      ],
+      "alphaXiv": {
+        "id": "2612.odd-perfect-number-factor-bounds",
+        "url": "https://www.alphaxiv.org/abs/2612.odd-perfect-number-factor-bounds",
+        "public_date": "2026-12-09"
+      },
+      "version": "1.1",
+      "status": "PREPRINT_PUBLIC",
+      "peer_reviewed": false,
+      "repository": {
+        "branch": "goldbach-proof-society",
+        "snapshot_commit": "2c41693203d5e50762bbe63c8b2fade38392de46",
+        "directory": "preprints/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026"
+      },
+      "artifacts": {
+        "pdf": {
+          "path": "preprints/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/article.pdf",
+          "git_blob_sha1": "742bb29446a2d5fbec71130f2ec678012bae25ed"
+        },
+        "latex": {
+          "path": "preprints/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/build/source/main.tex",
+          "git_blob_sha1": "447d9fd54cd6428df49a212a8512ca6ecbd4665c"
+        },
+        "verification": {
+          "path": "preprints/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/support/verification.md",
+          "git_blob_sha1": "77b90a859316745cf64b2874fb184a9d52ace4fa"
+        }
+      },
+      "formalization": {
+        "status": "TOP_LINE_COMPLETE",
+        "manifest": {
+          "path": "lean/formalization.yaml",
+          "git_blob_sha1": "3cfbcb4c96c7e65378e39f2b06cf51ae0f499828"
+        },
+        "lean_files": [
+          {
+            "path": "lean/auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/BlueFiveStartRadicalPrefix.lean",
+            "git_blob_sha1": "1969c2c2a4ee4f5160d8eb005aab9e545928fc87"
+          },
+          {
+            "path": "lean/auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RoughStartRadicalPrefix.lean",
+            "git_blob_sha1": "288dfddabba9355b81340351f748abc7d0fbec46"
+          },
+          {
+            "path": "lean/auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RedBEulerTopThreeProduct.lean",
+            "git_blob_sha1": "4d1e0be292ccfe37b9bc35cda40801b8db7fdf02"
+          }
+        ],
+        "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
+        "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
+      },
+      "version_history": [],
+      "bibtex_title": "Sharp First-Crossing Radical Prefix Bounds and a 7/12 Top-Three Factor Product Inequality for Odd Perfect Numbers",
+      "bibtex_author": "{Goldbach-proof-society}"
+    }
+  ]
+}
