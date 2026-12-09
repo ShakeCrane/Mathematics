@@ -30,7 +30,7 @@ When a manuscript receives a new public version:
 4. Refresh each artifact's Git blob SHA-1 from that commit. Refresh the formalization-manifest and Lean-file pins if those files changed.
 5. Update the per-paper README, `docs/publications.json`, `docs/PUBLICATIONS.md`, and `docs/PUBLICATIONS.bib` together.
 6. Recompute `tools/SHA256SUMS` for every changed or added file.
-7. Run `python tools/verify.py`, `python tools/verify.py --git`, and `python tools/verify.py --lean` if Lean sources or dependencies changed. Run experiment checks when supporting computations changed.
+7. Run `python tools/verify.py` and `python tools/verify.py --git`. For main-branch Lean changes, also run `python tools/verify.py --lean`; for community-release Lean changes, run the release snapshot's pinned-toolchain audit rather than assuming the main-branch checker covers it. Run experiment checks when supporting computations changed.
 
 A changed manuscript version must not silently inherit a previous version's PDF, LaTeX, or Lean pins.
 

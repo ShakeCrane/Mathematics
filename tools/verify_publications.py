@@ -46,6 +46,8 @@ for record in records:
         raise SystemExit("Publication registry: duplicate citation key or alphaXiv ID")
     keys.add(key)
     ids.add(alpha_id)
+    if not isinstance(record.get("version_history"), list):
+        raise SystemExit(f"{key}: version_history must be a list")
 
     if record["status"] != "PREPRINT_PUBLIC" or record["peer_reviewed"] is not False:
         raise SystemExit(f"{key}: public-preprint status or peer-review boundary is inconsistent")

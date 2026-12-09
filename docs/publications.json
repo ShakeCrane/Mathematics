@@ -58,7 +58,8 @@
           }
         ],
         "scope": "17 checked declarations and one supporting lemma; infinite analytic top-line results are not fully formalized."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "fang2026criticalenergy",
@@ -136,7 +137,8 @@
           }
         ],
         "scope": "Eight Lean modules; repository records all manuscript theorems, lemmas, and propositions as formalized, with 13 axiom-audited declarations and zero sorry."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "goldbach2026squares17",
@@ -189,7 +191,8 @@
         ],
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "goldbach2026hjsw",
@@ -242,7 +245,8 @@
         ],
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "goldbach2026logrank",
@@ -295,7 +299,8 @@
         ],
         "scope": "Two top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream rank-sized protocol sub-lemma attributed to Hou Muyang, PR #88, commit 94de74a4616ae7fb129c05b5a935bb51d6dbb7f6."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "goldbach2026padictheta",
@@ -352,7 +357,8 @@
         ],
         "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
-      }
+      },
+      "version_history": []
     },
     {
       "citation_key": "goldbach2026oddperfect",
@@ -409,7 +415,8 @@
         ],
         "scope": "Three top-line declarations recorded as kernel-verified with zero sorry and standard axioms only.",
         "provenance": "Community collective release; upstream repository CGandGameEngineLearner/goldbach-proofs."
-      }
+      },
+      "version_history": []
     }
   ]
 }
