@@ -2,7 +2,7 @@
 
 - **Authors:** Shaoxun Fang and AI Assistant
 - **Status:** `MANUSCRIPT_CANDIDATE` (version 0.1.0; not peer-reviewed; not yet submitted externally)
-- **PDF:** Built from `build/source/main.tex` via `pdflatex` (9 pages, v0.1.0; not archived in this snapshot because `pdflatex` is not installed on the server)
+- **PDF:** [article.pdf](article.pdf) (9 pages, v0.1.0; compiled from `build/source/main.tex`)
 - **LaTeX source:** [build/source/main.tex](build/source/main.tex)
 - **Submission package:** [submission/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance/](../../submission/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance/)
 - **Auxiliary Lean 4 proofs:** [AutocorrelationAndShiftVariance.lean](../../lean/auxiliary/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026/AutocorrelationAndShiftVariance.lean) (22 checked declarations; `status: auxiliary_only`, `top_line_formalized: 0`)
