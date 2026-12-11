@@ -22,3 +22,7 @@ manuscripts:
     status: full_top_line
     library: CriticalScaleSquareEnergy
     file: CriticalScaleSquareEnergy/MainTheorem.lean
+  - manuscript: Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026
+    family: '002'
+    status: auxiliary_only
+    file: auxiliary/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026/AutocorrelationAndShiftVariance.lean

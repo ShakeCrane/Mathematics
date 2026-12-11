@@ -1,0 +1,36 @@
+'GoldbachSingularSeriesExtremals.nat_square_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.balanced_residue_sum_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.balanced_residue_sum_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.sum_residueCount_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.collisionCount_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.collisionCount_ge_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.collisionCount_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.collisionCount_strict_lt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.crt_pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.truncShiftVariance_ge_balanced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.truncShiftVariance_le_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.truncShiftVariance_lower_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.truncShiftVariance_upper_stability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.local_variance_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.local_autocorr_not_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.local_autocorr_delta_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.random_lag_local_first_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.random_lag_local_second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GoldbachSingularSeriesExtremals.mod3_two_band_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.sharp_sign_gap_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.prod_one_add_le_inv_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldbachSingularSeriesExtremals.one_sub_sum_le_prod_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

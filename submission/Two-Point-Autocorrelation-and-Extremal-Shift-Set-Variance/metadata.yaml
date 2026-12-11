@@ -1,0 +1,31 @@
+title: "Two-Point Autocorrelation and Extremal Shift-Set Variance of the Goldbach Singular Series"
+authors:
+  - "Shaoxun Fang"
+  - "AI Assistant"
+version: "0.1.0"
+date: "2026-12-10"
+status: "MANUSCRIPT_CANDIDATE"
+primary_category: "math.NT"
+secondary_categories:
+  - "math.PR"
+  - "math.CO"
+msc_2020:
+  - "11N37"
+  - "11P32"
+  - "11K65"
+  - "42A75"
+keywords:
+  - "Goldbach singular series"
+  - "Ramanujan sums"
+  - "two-point autocorrelation"
+  - "shift-set variance"
+  - "random Euler products"
+  - "Lean 4"
+formalization_status: "auxiliary_only"
+top_line_formalized: 0
+lean_declarations_audited: 22
+lean_toolchain: "leanprover/lean4:v4.36.0"
+mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+peer_reviewed: false
+external_submission_authorized: false
+license_note: "No external CC license selected; user must confirm venue hosting license and any open-license choice before external upload."

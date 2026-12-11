@@ -1,0 +1,9 @@
+[PASS] Sharp sign-gap certificate: J >= 715/768 (0.93098958), P5 <= 32/31 (1.03225806), forbidden C(h) gap = (-1/31, 15/128) of width 593/3968 (0.14944556)
+[PASS] Exact local identities (G3, J, delta_p, first moment, exponent-7 second moment) for all odd primes p <= 200
+[PASS] Exact Fejer bridge, non-interval minimizers (2*I_H), strict upper bound, and primorial saturation verified in Q
+[INFO] Numerical constants (p <= 5000): J ≈ 0.9329472788, G3 ≈ 1.1504807698, V({0}) = G3-1 ≈ 0.1504807698
+[INFO] Exponent-7 theoretical limit M7 - 1 ≈ 0.0078777472; empirical X=20000 mean C(h)^2 ≈ 0.0078772292
+[INFO] Mod-3 conditional means (X=20000): E[R|3|h] ≈ 1.12499893 (theory 1.125), E[R|3∤h] ≈ 0.93750032 (theory 0.9375)
+[INFO] Observed extrema (1 <= h <= 20000): max_{3∤h} C(h) ≈ -0.04196540 <= -1/31 (-0.03225806), min_{3|h} C(h) ≈ 0.11953673 >= 15/128 (0.11718750)
+[PASS] Empirical Cesaro check agrees with theoretical limits and certified sign gap
+ALL VERIFICATION CHECKS PASSED
