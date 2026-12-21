@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
+set_option maxHeartbeats 500000
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in
-theorem OG.Slem_placeholder : ∀ {V : Type} (A : Formula V), FregeSizeLE (or A (not A)) (1000 * (A.size + 1)) := by
-  intro V A
+theorem OG.excludedMiddleWitness {V : Type} (A : Formula V) : ∃ p, IsFregeProof p (or A (not A)) ∧ proofSize p = 183 * A.size + 315 := by
   let n : Formula V := not A
   let L : Formula V := or A n
   let H : Formula V := not L
@@ -68,5 +71,14 @@ theorem OG.Slem_placeholder : ∀ {V : Type} (A : Formula V), FregeSizeLE (or A 
   have h28 : IsProof [NN_L, notH, N1, NI_H, hA, M3, H_NHA, K_NH_A_H, S3, K_H_NH, NH_A, M2, H_NN_A, K_NN_A_NH, S2, NN_ax, C2, NI_n, NL, hNA, M1, S1, K_H_AH, H_C, K_C, C, NI_A, AL] := IsProof.ax h27 (fregeAxiom.notNot L)
   have h29 : IsProof [L, NN_L, notH, N1, NI_H, hA, M3, H_NHA, K_NH_A_H, S3, K_H_NH, NH_A, M2, H_NN_A, K_NN_A_NH, S2, NN_ax, C2, NI_n, NL, hNA, M1, S1, K_H_AH, H_C, K_C, C, NI_A, AL] := IsProof.mp (A := notH) (B := L) h28 (by simp) (by simp [NN_L])
   refine ⟨[L, NN_L, notH, N1, NI_H, hA, M3, H_NHA, K_NH_A_H, S3, K_H_NH, NH_A, M2, H_NN_A, K_NN_A_NH, S2, NN_ax, C2, NI_n, NL, hNA, M1, S1, K_H_AH, H_C, K_C, C, NI_A, AL], ⟨h29, by simp [L, n]⟩, ?_⟩
-  simp [proofSize, Formula.size, n, H, NN, AH, NH, AL, NI_A, C, K_C, H_C, K_H_AH, S1, M1, hNA, NL, NI_n, C2, NN_ax, S2, K_NN_A_NH, H_NN_A, M2, NH_A, K_H_NH, S3, K_NH_A_H, H_NHA, M3, hA, NI_H, N1, notH, NN_L, L]
+  simp only [List.map_cons, List.map_nil, List.foldr_cons, List.foldr_nil, proofSize, Formula.size, n, H, NN, AH, NH, AL, NI_A, C, K_C, H_C, K_H_AH, S1, M1, hNA, NL, NI_n, C2, NN_ax, S2, K_NN_A_NH, H_NN_A, M2, NH_A, K_H_NH, S3, K_NH_A_H, H_NHA, M3, hA, NI_H, N1, notH, NN_L, L]
   omega
+
+open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in
+theorem OG.excludedMiddle {V : Type} (A : Formula V) :
+    FregeSizeLE (or A (not A)) (1000 * (A.size + 1)) := by
+  obtain ⟨p, hp, hs⟩ := OG.excludedMiddleWitness A
+  exact ⟨p, hp, by omega⟩
+
+-- Compatibility with the original public name.
+alias OG.Slem_placeholder := OG.excludedMiddle

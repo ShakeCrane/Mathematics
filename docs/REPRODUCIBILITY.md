@@ -35,8 +35,8 @@ cd ..
 python tools/verify.py --lean
 ```
 
-The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. On main, the CriticalScaleSquareEnergy library is the sole full top-line formalization; the other main-branch Lean entries are auxiliary only. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
+The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy and PureKleeneFrege. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
 
 ## PDF sources
 
-For manuscripts with archived PDFs, the corresponding `article.pdf` is stored beside the manuscript's LaTeX source directory. The two newest candidates do not yet have PDFs; their `build/source/main.tex` files are authoritative. PDF rendering is not mathematical verification.
+For manuscripts with archived PDFs, the corresponding `article.pdf` is stored beside the manuscript's LaTeX source directory. For Family 006 run `tectonic -X compile build/source/main.tex --outdir .` in its manuscript directory and rename main.pdf to article.pdf. PDF rendering is not mathematical verification.

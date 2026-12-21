@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula
 
-theorem OG.S130079bea596fe2610f15fbb54119e08 : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (xs : List (Formula V)) (A : Formula V) (s : Nat), A ∈ xs → FregeSizeLE A s → FregeSizeLE (bigOr xs) (3 * xs.length * (bigOr xs).size + s) := by
+theorem OG.bigOrMemIntro : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (xs : List (Formula V)) (A : Formula V) (s : Nat), A ∈ xs → FregeSizeLE A s → FregeSizeLE (bigOr xs) (3 * xs.length * (bigOr xs).size + s) := by
   intro V xs
   induction xs with
   | nil =>
@@ -42,3 +45,6 @@ theorem OG.S130079bea596fe2610f15fbb54119e08 : open PEqualNP.ProofComplexity.Fre
           · exact List.mem_cons_self
         · simp [proofSize, Formula.size, bigOr] at hsz ⊢
           nlinarith [hsz]
+
+-- Compatibility with the original public name.
+alias OG.S130079bea596fe2610f15fbb54119e08 := OG.bigOrMemIntro

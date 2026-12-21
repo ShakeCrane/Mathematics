@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula
 
-theorem OG.S5bbf4535694ee0a13627b483c1036d19 : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A B : Formula V) (s t : Nat), FregeSizeLE (or A B) s → FregeSizeLE (not A) t → FregeSizeLE B (60 * A.size + 96 * B.size + 210 + s + t) := by
+theorem OG.disjunctiveSyllogismBound : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A B : Formula V) (s t : Nat), FregeSizeLE (or A B) s → FregeSizeLE (not A) t → FregeSizeLE B (55 * A.size + 91 * B.size + 202 + s + t) := by
   intro V A B s t hH hNA
   rcases hH with ⟨πH, ⟨hHis, hHmem⟩, hHsize⟩
   rcases hNA with ⟨πN, ⟨hNis, hNmem⟩, hNsize⟩
@@ -225,7 +228,15 @@ theorem OG.S5bbf4535694ee0a13627b483c1036d19 : open PEqualNP.ProofComplexity.Fre
     ring
   have hsize_exact : proofSize L29 = proofSize π + (55 * A.size + 91 * B.size + 202) := by
     rw [hsum, hsumSizes]
-  have hle : proofSize π + (55 * A.size + 91 * B.size + 202) ≤ 60 * A.size + 96 * B.size + 210 + s + t := by
+  have hle : proofSize π + (55 * A.size + 91 * B.size + 202) ≤ 55 * A.size + 91 * B.size + 202 + s + t := by
     rw [hπsize]
     omega
   exact le_trans (le_of_eq hsize_exact) hle
+
+theorem OG.disjunctiveSyllogism : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A B : Formula V) (s t : Nat), FregeSizeLE (or A B) s → FregeSizeLE (not A) t → FregeSizeLE B (60 * A.size + 96 * B.size + 210 + s + t) := by
+  intro V A B s t ha hb
+  obtain ⟨p, hp, hs⟩ := OG.disjunctiveSyllogismBound A B s t ha hb
+  exact ⟨p, hp, by omega⟩
+
+-- Compatibility with the original public name.
+alias OG.S5bbf4535694ee0a13627b483c1036d19 := OG.disjunctiveSyllogism

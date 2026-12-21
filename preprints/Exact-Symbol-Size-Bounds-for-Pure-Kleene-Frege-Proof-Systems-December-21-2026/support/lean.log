@@ -1,47 +1,63 @@
-Lean 4.36.0 independent verification log (LEAN_PATH prebuilt Mathlib fc4f59e577fe)
-[BUILD] PureKleeneFrege.Core: OK
-[BUILD] PureKleeneFrege.Weakening: OK
-[BUILD] PureKleeneFrege.DisjunctionIntro: OK
-[BUILD] PureKleeneFrege.OrIdempotence: OK
-[BUILD] PureKleeneFrege.BigOrTailIntro: OK
-/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/BigOrTailIntro.lean:27:37: warning: This simp argument is unused:
-  bigOr
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [proofSize, Formula.size] at hsz ⊢
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-[BUILD] PureKleeneFrege.BigOrMemIntro: OK
-[BUILD] PureKleeneFrege.BigAndConsIntro: OK
-[BUILD] PureKleeneFrege.OrComm: OK
-[BUILD] PureKleeneFrege.ExcludedMiddle: OK
-[BUILD] PureKleeneFrege.DeductionCore: OK
-[BUILD] PureKleeneFrege.ConjunctionStep: OK
-/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/ConjunctionStep.lean:67:4: warning: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp [Z, W, ax]
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-[BUILD] PureKleeneFrege.ListConjunction: OK
-/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/ListConjunction.lean:67:4: warning: `simp` already closes the goal
-
-Hint: Use `simp` instead of `simpa`:
-  [apply] simp [Z, W, ax]
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-[BUILD] PureKleeneFrege.DisjunctiveSyllogism: OK
-[BUILD] PureKleeneFrege: OK
-[AXIOM AUDIT] rc=0
-'OG.Sc4e3790a5e918053144767fc0ef84976' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OG.S74abfc031325be4f1a31948fbd998275' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OG.S71a355363dc031f5f46674e4b33795fc' depends on axioms: [propext, Quot.sound]
-'OG.Sce1d54401c3dee768dfe9900c8ee0379' depends on axioms: [propext, Quot.sound]
-'OG.S130079bea596fe2610f15fbb54119e08' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OG.S50838eaed1ea5231b419fa338401aeb4' depends on axioms: [propext, Quot.sound]
-'OG.Sb574e96485621dc7005e8d0dab4ed997' depends on axioms: [propext, Quot.sound]
-'OG.Slem_placeholder' depends on axioms: [propext, Quot.sound]
-'OG.Sfd688731e2a1e14f8034b9351fde4bed' depends on axioms: [propext, Quot.sound]
-'OG.Sd0f7762642723c5cae7208c805f54f6d' depends on axioms: [propext, Quot.sound]
-'OG.S940b6d245a0b968274e863c968e49d11' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OG.S5bbf4535694ee0a13627b483c1036d19' depends on axioms: [propext, Quot.sound]
+'OG.weakening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.disjunctionIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.orIdempotence' depends on axioms: [propext, Quot.sound]
+'OG.bigOrTailIntro' depends on axioms: [propext, Quot.sound]
+'OG.bigOrMemIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.bigAndConsIntro' depends on axioms: [propext, Quot.sound]
+'OG.orComm' depends on axioms: [propext, Quot.sound]
+'OG.excludedMiddle' depends on axioms: [propext, Quot.sound]
+'OG.liftProof' depends on axioms: [propext, Quot.sound]
+'OG.conjunctionStep' depends on axioms: [propext, Quot.sound]
+'OG.listConjunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.disjunctiveSyllogism' depends on axioms: [propext, Quot.sound]
+'OG.excludedMiddleWitness' depends on axioms: [propext, Quot.sound]
+'OG.soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.sizeLowerBound' depends on axioms: [propext, Quot.sound]
+'OG.disjunctiveSyllogismBound' depends on axioms: [propext, Quot.sound]
+'OG.conjunctionStepBound' depends on axioms: [propext, Quot.sound]
+OG.Sc4e3790a5e918053144767fc0ef84976 {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (A.imp (B.imp A)) (2 * A.size + B.size + 2)
+OG.S74abfc031325be4f1a31948fbd998275 {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (A.imp (A.or B)) (2 * A.size + B.size + 2) ∧
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE (B.imp (A.or B)) (A.size + 2 * B.size + 2)
+OG.S71a355363dc031f5f46674e4b33795fc {V : Type} (A : PEqualNP.ProofComplexity.Frege.Formula V) (s : ℕ) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (A.or A) s →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE A (40 * A.size + 31 + s)
+OG.Sce1d54401c3dee768dfe9900c8ee0379 {V : Type} (A : PEqualNP.ProofComplexity.Frege.Formula V)
+  (rest : List (PEqualNP.ProofComplexity.Frege.Formula V)) (s : ℕ) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigOr rest) s →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigOr (A :: rest))
+      (2 * A.size + 3 * (PEqualNP.ProofComplexity.Frege.bigOr rest).size + 3 + s)
+OG.S130079bea596fe2610f15fbb54119e08 {V : Type} (xs : List (PEqualNP.ProofComplexity.Frege.Formula V))
+  (A : PEqualNP.ProofComplexity.Frege.Formula V) (s : ℕ) :
+  A ∈ xs →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE A s →
+      PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigOr xs)
+        (3 * xs.length * (PEqualNP.ProofComplexity.Frege.bigOr xs).size + s)
+OG.S50838eaed1ea5231b419fa338401aeb4 {V : Type} (A : PEqualNP.ProofComplexity.Frege.Formula V)
+  (rest : List (PEqualNP.ProofComplexity.Frege.Formula V)) (s t : ℕ) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE A s →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigAnd rest) t →
+      PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigAnd (A :: rest))
+        (4 * A.size + 5 * (PEqualNP.ProofComplexity.Frege.bigAnd rest).size + 6 + s + t)
+OG.Sb574e96485621dc7005e8d0dab4ed997 {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE ((A.or B).imp (B.or A)) (50 * (A.size + B.size + 1))
+OG.Slem_placeholder {V : Type} (A : PEqualNP.ProofComplexity.Frege.Formula V) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (A.or A.not) (1000 * (A.size + 1))
+OG.Sfd688731e2a1e14f8034b9351fde4bed {V : Type} (A : PEqualNP.ProofComplexity.Frege.Formula V)
+  (π : List (PEqualNP.ProofComplexity.Frege.Formula V)) :
+  PEqualNP.ProofComplexity.Frege.IsProof π → ∃ L, PEqualNP.ProofComplexity.Frege.IsProof L ∧ ∀ Y ∈ π, A.imp Y ∈ L
+OG.Sd0f7762642723c5cae7208c805f54f6d {V : Type} (a b : PEqualNP.ProofComplexity.Frege.Formula V) (s1 s2 : ℕ) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE a s1 →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE b s2 →
+      PEqualNP.ProofComplexity.Frege.FregeSizeLE (a.and b) (s1 + s2 + 5 * (a.size + b.size) + 6)
+OG.S940b6d245a0b968274e863c968e49d11 {V : Type} (g : PEqualNP.ProofComplexity.Frege.Formula V → ℕ)
+  (l : List (PEqualNP.ProofComplexity.Frege.Formula V)) :
+  (∀ A ∈ l, PEqualNP.ProofComplexity.Frege.FregeSizeLE A (g A)) →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigAnd l)
+      ((List.map g l).sum +
+        6 * (PEqualNP.ProofComplexity.Frege.bigAnd l).size * (PEqualNP.ProofComplexity.Frege.bigAnd l).size)
+OG.S5bbf4535694ee0a13627b483c1036d19 {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V) (s t : ℕ) :
+  PEqualNP.ProofComplexity.Frege.FregeSizeLE (A.or B) s →
+    PEqualNP.ProofComplexity.Frege.FregeSizeLE A.not t →
+      PEqualNP.ProofComplexity.Frege.FregeSizeLE B (60 * A.size + 96 * B.size + 210 + s + t)

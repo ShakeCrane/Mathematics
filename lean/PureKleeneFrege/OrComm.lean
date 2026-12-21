@@ -1,8 +1,11 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in
-theorem OG.Sb574e96485621dc7005e8d0dab4ed997 : ∀ {V : Type} (A B : Formula V), FregeSizeLE (imp (or A B) (or B A)) (50 * (A.size + B.size + 1)) := by
+theorem OG.orComm : ∀ {V : Type} (A B : Formula V), FregeSizeLE (imp (or A B) (or B A)) (50 * (A.size + B.size + 1)) := by
   intro V A B
   let e : Formula V := or B A
   let P : Formula V := imp A e
@@ -18,3 +21,6 @@ theorem OG.Sb574e96485621dc7005e8d0dab4ed997 : ∀ {V : Type} (A B : Formula V),
   refine ⟨[G, H, O, Q, P], ⟨hG, by simp [G, e]⟩, ?_⟩
   simp [proofSize, Formula.size, G, H, O, P, Q, e]
   omega
+
+-- Compatibility with the original public name.
+alias OG.Sb574e96485621dc7005e8d0dab4ed997 := OG.orComm

@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula
 
-theorem OG.S50838eaed1ea5231b419fa338401aeb4 : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (rest : List (Formula V)) (s t : Nat), FregeSizeLE A s → FregeSizeLE (bigAnd rest) t → FregeSizeLE (bigAnd (A :: rest)) (4 * A.size + 5 * (bigAnd rest).size + 6 + s + t) := by
+theorem OG.bigAndConsIntro : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (rest : List (Formula V)) (s t : Nat), FregeSizeLE A s → FregeSizeLE (bigAnd rest) t → FregeSizeLE (bigAnd (A :: rest)) (4 * A.size + 5 * (bigAnd rest).size + 6 + s + t) := by
   intro V A rest s t hA hB
   have hsz_append : ∀ (l₁ l₂ : List (Formula V)), proofSize (l₁ ++ l₂) = proofSize l₁ + proofSize l₂ := by
     intro l₁ l₂
@@ -56,3 +59,6 @@ theorem OG.S50838eaed1ea5231b419fa338401aeb4 : open PEqualNP.ProofComplexity.Fre
       rw [heq, hsz_append]
       simp only [Formula.size]
       omega
+
+-- Compatibility with the original public name.
+alias OG.S50838eaed1ea5231b419fa338401aeb4 := OG.bigAndConsIntro

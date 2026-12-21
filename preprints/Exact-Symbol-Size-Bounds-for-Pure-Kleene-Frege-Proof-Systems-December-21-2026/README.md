@@ -1,16 +1,15 @@
-# Exact Symbol-Size Bounds for Pure Kleene Frege Proof Systems: A Mechanized Lean 4 Library of Deduction Combinators and Closed Derivations
+# Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4
 
-Shaoxun Fang and AI Assistant — December 21, 2026
+Shaoxun Fang and AI Assistant<br>
+Westlake University<br>
+fangshaoxun@westlake.edu.cn
 
-## Overview
-A self-contained, fully mechanized Lean 4.36.0 library (`lean/PureKleeneFrege/`, 14 modules, 12 axiom-audited theorems, zero `sorry`, standard axioms only) establishing exact symbol-size upper bounds for a plain twelve-scheme Kleene Frege proof system with modus ponens as its sole inference rule.
+21 December 2026 · Family 006 · Unreviewed manuscript
 
-**Honest scope:** This manuscript claims no new super-polynomial Frege lower bound and no separation of complexity classes. Its contribution is a machine-verified, exact-constant proof-complexity foundation in Lean 4.
+A list-based calculus charges for every formula occurrence. A 29-line excluded-middle derivation costs exactly 183|A| + 315. The other compositional budgets are upper bounds. The library also proves semantic soundness and a lower bound given by the target formula size.
 
-## Files
-- `article.pdf` — Compiled preprint PDF (`amsart`, `tectonic`)
-- `build/source/main.tex` — LaTeX source
-- `../../lean/PureKleeneFrege/` — Complete Lean 4.36.0 formalization & `AxiomAudit.lean`
-- `support/lean.log` — Verbatim Lean 4.36.0 compilation & `#print axioms` audit log
-- `support/experiment.py` & `support/experiment.log` — Independent Python finite bound & zero-sorry audit
-- `support/verification.md` — Verification boundary statement
+[PDF](article.pdf) · [LaTeX](build/source/main.tex) · [Citation](citation.bib) · [Verification](support/verification.md) · [Package](../../submission/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems/submission-guide.md)
+
+Run `python3 support/experiment.py --lean` here. The directory retains its original name for stable links.
+
+[Lean library](../../lean/PureKleeneFrege.lean) · [Formalization index](../../lean/formalization.yaml)

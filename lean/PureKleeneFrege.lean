@@ -1,13 +1,15 @@
-import PureKleeneFrege.Core
-import PureKleeneFrege.Weakening
-import PureKleeneFrege.DisjunctionIntro
-import PureKleeneFrege.OrIdempotence
-import PureKleeneFrege.BigOrTailIntro
-import PureKleeneFrege.BigOrMemIntro
-import PureKleeneFrege.BigAndConsIntro
-import PureKleeneFrege.OrComm
-import PureKleeneFrege.ExcludedMiddle
-import PureKleeneFrege.DeductionCore
-import PureKleeneFrege.ConjunctionStep
-import PureKleeneFrege.ListConjunction
-import PureKleeneFrege.DisjunctiveSyllogism
+module
+public import PureKleeneFrege.Core
+public import PureKleeneFrege.Weakening
+public import PureKleeneFrege.DisjunctionIntro
+public import PureKleeneFrege.OrIdempotence
+public import PureKleeneFrege.BigOrTailIntro
+public import PureKleeneFrege.BigOrMemIntro
+public import PureKleeneFrege.BigAndConsIntro
+public import PureKleeneFrege.OrComm
+public import PureKleeneFrege.ExcludedMiddle
+public import PureKleeneFrege.DeductionCore
+public import PureKleeneFrege.ConjunctionStep
+public import PureKleeneFrege.ListConjunction
+public import PureKleeneFrege.DisjunctiveSyllogism
+public import PureKleeneFrege.Soundness

@@ -1,5 +1,8 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege
 open Formula
@@ -64,7 +67,7 @@ private lemma conj_size_le : ∀ {V : Type} (a b : PEqualNP.ProofComplexity.Freg
   have h3p : IsProof (Z :: W :: ax :: P) := IsProof.mp h2p hBmem hWmem
   have hZmem : Z ∈ Z :: W :: ax :: P := by simp
   refine ⟨Z :: W :: ax :: P, ⟨h3p, ?_⟩, ?_⟩
-  · simpa [Z, W, ax] using hZmem
+  · exact hZmem
   · have hps : proofSize (Z :: W :: ax :: P) = proofSize πa + proofSize πb + (4 * a.size + 5 * b.size + 6) := by
       have hstep : proofSize (Z :: W :: ax :: P) = Formula.size Z + (Formula.size W + (Formula.size ax + proofSize P)) := by simp only [proofSize, List.map_cons, List.foldr_cons]
       rw [hstep, proofSize_append2]
@@ -116,6 +119,9 @@ private lemma bigAnd_aux {V : Type} (g : Formula V → Nat) (l : List (Formula V
             have hy : 0 ≤ bR.size := Nat.zero_le _
             nlinarith
 
-theorem OG.S940b6d245a0b968274e863c968e49d11 : ∀ {V : Type} (g : PEqualNP.ProofComplexity.Frege.Formula V → Nat) (l : List (PEqualNP.ProofComplexity.Frege.Formula V)), (∀ A ∈ l, PEqualNP.ProofComplexity.Frege.FregeSizeLE A (g A)) → PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigAnd l) ((l.map g).sum + 6 * (PEqualNP.ProofComplexity.Frege.bigAnd l).size * (PEqualNP.ProofComplexity.Frege.bigAnd l).size) := by
+theorem OG.listConjunction : ∀ {V : Type} (g : PEqualNP.ProofComplexity.Frege.Formula V → Nat) (l : List (PEqualNP.ProofComplexity.Frege.Formula V)), (∀ A ∈ l, PEqualNP.ProofComplexity.Frege.FregeSizeLE A (g A)) → PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.bigAnd l) ((l.map g).sum + 6 * (PEqualNP.ProofComplexity.Frege.bigAnd l).size * (PEqualNP.ProofComplexity.Frege.bigAnd l).size) := by
   intro V g l hg
   exact bigAnd_aux g l hg
+
+-- Compatibility with the original public name.
+alias OG.S940b6d245a0b968274e863c968e49d11 := OG.listConjunction

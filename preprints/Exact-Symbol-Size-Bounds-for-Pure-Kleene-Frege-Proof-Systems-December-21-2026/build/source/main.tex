@@ -1,180 +1,214 @@
 \documentclass[11pt,a4paper]{amsart}
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage[margin=1in]{geometry}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue,
-  citecolor=blue,
-  urlcolor=blue,
-  pdftitle={Exact Symbol-Size Bounds for Pure Kleene Frege Proof Systems in Lean 4},
-  pdfauthor={Shaoxun Fang and AI Assistant}
-}
-
+\usepackage[margin=28mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{184866}
+\definecolor{ochre}{HTML}{A54A20}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4},pdfauthor={Shaoxun Fang and AI Assistant}}
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\FSize}[2]{\operatorname{FregeSizeLE}(#1,#2)}
-\newcommand{\bigAnd}{\operatorname{bigAnd}}
-\newcommand{\bigOr}{\operatorname{bigOr}}
-\newcommand{\size}[1]{|#1|}
-
-\title[Exact Symbol-Size Bounds for Pure Kleene Frege in Lean 4]{%
-Exact Symbol-Size Bounds for Pure Kleene Frege Proof Systems:\\
-A Mechanized Lean 4 Library of Deduction Combinators\\
-and Closed Derivations}
-
-\author{Shaoxun Fang \and AI Assistant}
-\date{December 21, 2026}
-
+\newcommand{\code}[1]{\texttt{#1}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
 \begin{document}
+\begin{center}
+{\fontsize{20}{24}\selectfont Explicit Symbol-Size Bounds for\\Kleene-Style Frege Proofs in Lean 4\par}
+\vspace{12pt}
+{\fontsize{15}{18}\selectfont Shaoxun Fang and AI Assistant\par}
+\vspace{3pt}
+{\fontsize{13}{16}\selectfont Westlake University\par}
+\vspace{2pt}
+{\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
+\vspace{9pt}
+{\small 21 December 2026\par}
+\end{center}
 
-\begin{abstract}
-Proof-complexity analyses of Frege systems typically track derivation size only up to asymptotic $O(\cdot)$ or polynomial factors, leaving exact symbol-count constants implicit and unchecked. We present a self-contained, fully mechanized Lean~4.36.0 library (\texttt{lean/PureKleeneFrege/}) for a plain twelve-scheme Kleene propositional Frege system with modus ponens as its sole inference rule (no substitution rule and no extension variables), measuring proof size by exact total symbol count across all derivation lines. Across 12 formally verified theorems (zero \texttt{sorry}, standard Lean axioms only), we establish exact linear and quadratic symbol-size upper bounds for weakening ($2\size{A}+\size{B}+2$), both disjunction introductions ($2\size{A}+\size{B}+2$ and $\size{A}+2\size{B}+2$), disjunction idempotence ($40\size{A}+31+s$), disjunction commutativity ($50(\size{A}+\size{B}+1)$), the law of excluded middle ($1000(\size{A}+1)$), disjunctive syllogism ($60\size{A}+96\size{B}+210+s+t$), binary conjunction introduction ($s_1+s_2+5(\size{a}+\size{b})+6$), right-nested list conjunction and disjunction constructors ($\bigAnd$ and $\bigOr$), and a constructive deduction-core lifting combinator. This paper makes no claim of a new super-polynomial Frege lower bound; its contribution is a reusable, axiom-audited foundation for quantitative proof complexity in Lean~4.
-\end{abstract}
+\newcommand{\F}[2]{F(#1\,;\,#2)}
+\newcommand{\AndL}{\mathcal C}
+\newcommand{\OrL}{\mathcal D}
+\begin{quotation}\small
+\noindent\textsc{Abstract.}
+A formula may occur in several lines of a Frege proof. Charging once per occurrence makes it possible to audit the constants hidden by asymptotic estimates. We formalize a twelve-scheme propositional calculus and count formula-tree nodes across a list of proof lines. We prove semantic soundness, a lower bound given by the size of the target, and explicit upper bounds for composing proofs. A 29-line derivation of excluded middle has size exactly $183|A|+315$. This equality concerns one construction. We establish optimality for single-line scheme instances. For a right-associated list conjunction of size $N$, the overhead beyond the sum of the input budgets is at most $6N^2$.
+\end{quotation}
 
-\maketitle
+\section{Why count occurrences?}
+Polynomial simulations of Frege systems \cite{cook,kraj} allow a proof to change its representation. The question here is narrower. Given budgets for the premises of a derived rule, what budget suffices for its conclusion in a fixed calculus? Copying the input proofs and appending three lines for conjunction, for example, charges the two inputs asymmetrically. Accounting for that asymmetry explains where a simple symmetric upper bound loses precision.
 
-\section{Introduction and Scope}
+\subsection{Related work and scope}
+Our schemes follow the Hilbert-style tradition of Kleene \cite{kleene}. Formal developments in Isabelle \cite{doty} and Coq \cite{doorn} study semantic adequacy and relationships between calculi. Here the additional object of study is the symbol cost of proof-list constructions. Xiao \cite{xiao} studies refutations of Tseitin formulas in bounded-depth $\mathsf{AC}^0[p]$-Frege and reports a Lean verification for the unit-charge family. Our calculus has no modular gates or depth restriction. We construct upper bounds and make no general Frege lower-bound or complexity-class separation claim.
 
-\subsection{Motivation and honest novelty boundary}
-In propositional proof complexity, any two Frege systems over complete Boolean bases polynomially simulate one another \cite{CookReckhow1979,Krajicek2019}. Consequently, paper proofs of Frege upper bounds and simulations routinely suppress explicit constant factors when composing derived rules such as weakening, disjunction elimination, disjunctive syllogism, or right-nested list connectives. When formalizing quantitative proof complexity in an interactive theorem prover such as Lean~4, however, every intermediate derivation must be explicitly constructed and every symbol-count budget must close arithmetically.
-
-Recent formalization work has begun to bring proof complexity into Lean~4, including bounded-depth $\mathsf{AC}^0[p]$-Frege lower bounds on Tseitin formulas \cite{ArXiv261222450}. The present work addresses a complementary foundational need: a clean, self-contained, zero-\texttt{sorry} library of \emph{exact symbol-size combinators and closed derivations} for a plain Kleene Frege system. We emphasize explicitly that this work proves no new separation in computational complexity ($P \neq NP$ or $NP \neq coNP$) and no new super-polynomial Frege lower bound; rather, it supplies a machine-checked quantitative toolkit whose constants are exact and directly reusable.
-
-\section{Formal Definition of the Pure Kleene Frege System}
-
-All definitions live in \texttt{lean/PureKleeneFrege/Core.lean} (zero external dependencies).
-
-\begin{definition}[Formulas and symbol size]
-Over an arbitrary variable type $V$, the inductive type $\mathrm{Formula}(V)$ consists of variables $\mathrm{var}(v)$, constants $\top,\bot$, unary negation $\neg A$, and binary connectives $A\wedge B$, $A\vee B$, and $A\to B$. The \emph{symbol size} $\size{\cdot} : \mathrm{Formula}(V) \to \mathbb{N}$ assigns weight $1$ to each variable, constant, and connective occurrence:
+\subsection{Syntax}
+For any Lean type $V:\mathrm{Type}$, including an empty type, formulas are trees with leaves $v\in V,\top,\bot$, unary $\neg$, and binary $\wedge,\vee,\to$. A leaf costs one. For a binary connective $\circ$,
 \[
-  \size{\mathrm{var}(v)} = \size{\top} = \size{\bot} = 1, \quad
-  \size{\neg A} = \size{A} + 1, \quad
-  \size{A \circ B} = \size{A} + \size{B} + 1 \;\; (\circ \in \{\wedge,\vee,\to\}).
+ |\neg A|=|A|+1,\qquad |A\circ B|=|A|+|B|+1.
 \]
-\end{definition}
+Variable encodings, parentheses, rule names and pointers are free. Each occurrence of a subtree is charged. The count excludes bit encodings and Lean proof terms.
 
-\begin{definition}[Twelve-scheme Kleene Frege proofs and size]
-The axiom predicate $\mathrm{fregeAxiom}$ consists of Kleene's ten classical propositional schemes together with $\top$ and $\bot \to A$:
+\subsection{Reading the bounds}
+We distinguish the size of one exhibited list, a sufficient budget for some list, and a minimum over all lists. An equality for a construction implies an upper bound on the minimum. Equality with the minimum additionally needs a lower bound. The single-line examples below meet that requirement directly.
+
+\newpage
+\section{The calculus and its invariants}
+\subsection{Proof lists}
+The following display fixes the schemes, including the order of the two antecedents in the second scheme. Each projection or injection row contains two schemes.
 \begin{align*}
-  &\text{(K)}\; A \to (B \to A), && \text{(S)}\; (A\to B) \to ((A\to(B\to C)) \to (A\to C)), \\
-  &\text{($\wedge$I)}\; A \to (B \to A\wedge B), && \text{($\wedge$E)}\; A\wedge B \to A,\;\; A\wedge B \to B, \\
-  &\text{($\vee$I)}\; A \to A\vee B,\;\; B \to A\vee B, && \text{($\vee$E)}\; (A\to C) \to ((B\to C) \to (A\vee B \to C)), \\
-  &\text{($\neg$I)}\; (A\to B) \to ((A\to\neg B)\to \neg A), && \text{($\neg\neg$)}\; \neg\neg A \to A,\;\; \top,\;\; \bot \to A.
+ & A\to(B\to A)\\
+ & (A\to B)\to((A\to(B\to C))\to(A\to C))\\
+ & A\to(B\to(A\wedge B))\\
+ & (A\wedge B)\to A,\qquad (A\wedge B)\to B\\
+ & A\to(A\vee B),\qquad B\to(A\vee B)\\
+ & (A\to C)\to((B\to C)\to((A\vee B)\to C))\\
+ & (A\to B)\to((A\to\neg B)\to\neg A)\\
+ & \neg\neg A\to A,\qquad \top,\qquad \bot\to A .
 \end{align*}
-A list of formulas $\pi$ (written newest line first) satisfies $\mathrm{IsProof}(\pi)$ if every line is either an instance of $\mathrm{fregeAxiom}$ or obtained by modus ponens from two later lines in $\pi$. There is no substitution rule and no extension variable. The \emph{proof size} is $\mathrm{proofSize}(\pi) \coloneqq \sum_{\psi \in \pi} \size{\psi}$, and $\FSize{\varphi}{B}$ asserts the existence of $\pi$ with $\mathrm{IsProof}(\pi)$, $\varphi \in \pi$, and $\mathrm{proofSize}(\pi) \le B$. Right-nested list connectives $\bigAnd$ and $\bigOr$ evaluate on $[]$ to $\top$ and $\bot$, on $[A]$ to $A$, and on $A::\mathrm{rest}$ to $A \wedge \bigAnd(\mathrm{rest})$ and $A \vee \bigOr(\mathrm{rest})$.
-\end{definition}
+A proof list is empty or obtained by prepending a scheme instance or the result $B$ of modus ponens to a proof containing both $A$ and $A\to B$. Dependencies therefore lie in the tail. Schemes accept arbitrary formulas, but there is no inference rule for substituting into a derived line and no extension rule.
 
-\section{Main Mechanized Theorems}
+Write $P(\pi)$ for \code{IsProof} and $w(\pi)=\sum_{i=1}^{\mathrm{len}(\pi)}|\pi_i|$ for \code{proofSize}. The predicate \code{FregeSizeLE} is
+\[
+ \F{A}{s}\ \Longleftrightarrow\
+ \exists\pi\ \bigl(P(\pi)\land A\in\pi\land w(\pi)\le s\bigr).
+\]
+The target may occur anywhere. Repetitions count separately. The empty proof has cost zero but contains no target. Membership is propositional and requires no decidable equality on $V$.
 
-All twelve theorems below are compiled and axiom-audited in \texttt{lean/PureKleeneFrege/} under Lean~4.36.0 and Mathlib commit \texttt{fc4f59e577fe}.
-
-\subsection{Atomic schemes and closed propositional tautologies}
-
-\begin{theorem}[Exact weakening and disjunction introductions]\label{thm:atomic}
-For all $A, B \in \mathrm{Formula}(V)$:
-\begin{enumerate}
-  \item $\FSize{A \to (B \to A)}{2\size{A} + \size{B} + 2}$ (\texttt{Weakening.lean});
-  \item $\FSize{A \to (A \vee B)}{2\size{A} + \size{B} + 2}$ and $\FSize{B \to (A \vee B)}{\size{A} + 2\size{B} + 2}$ (\texttt{DisjunctionIntro.lean}).
-\end{enumerate}
+\begin{theorem}[Soundness and size floor]
+If $P(\pi)$, every $Y\in\pi$ evaluates to true under every Boolean assignment. If $\F{A}{s}$ then $|A|\le s$.
 \end{theorem}
+\begin{proof}
+Evaluate each scheme by its Boolean truth table. Induction on proof formation preserves validity when an axiom is added. In the modus ponens case use validity of the two premises in the tail. For the second assertion, one occurrence of $A$ contributes $|A|$ to a sum of nonnegative integers.
+\end{proof}
 
-\begin{theorem}[Closed derivations: commutativity and excluded middle]\label{thm:closed}
-For all $A, B \in \mathrm{Formula}(V)$:
-\begin{enumerate}
-  \item $\FSize{(A \vee B) \to (B \vee A)}{50(\size{A} + \size{B} + 1)}$ (\texttt{OrComm.lean});
-  \item $\FSize{A \vee \neg A}{1000(\size{A} + 1)}$ (\texttt{ExcludedMiddle.lean}).
-\end{enumerate}
+\begin{theorem}[Single-line optima]
+The least budgets for $A\to(B\to A)$, $A\to(A\vee B)$ and $B\to(A\vee B)$ are respectively $2|A|+|B|+2$, $2|A|+|B|+2$ and $|A|+2|B|+2$.
 \end{theorem}
+\begin{proof}
+Each is a scheme instance. The singleton proof attains the size floor.
+\end{proof}
 
-\subsection{Derived inference rules with explicit symbol overhead}
+\subsection{An example with repeated lines}
+The lists $[\top]$ and $[\top,\top]$ both prove $\top$, at costs one and two. A set of lines would erase this difference. Conversely, using the same earlier occurrence as a premise twice does not require adding a second copy. Concatenating proofs is convenient for obtaining upper bounds, but it can duplicate lines that a shorter proof would share.
 
-\begin{theorem}[Disjunction idempotence and disjunctive syllogism]\label{thm:rules}
-For all $A, B \in \mathrm{Formula}(V)$ and $s, t \in \mathbb{N}$:
-\begin{enumerate}
-  \item If $\FSize{A \vee A}{s}$, then $\FSize{A}{40\size{A} + 31 + s}$ (\texttt{OrIdempotence.lean});
-  \item If $\FSize{A \vee B}{s}$ and $\FSize{\neg A}{t}$, then $\FSize{B}{60\size{A} + 96\size{B} + 210 + s + t}$ (\texttt{DisjunctiveSyllogism.lean}).
-\end{enumerate}
+\newpage
+\section{Building and costing derivations}
+\begin{theorem}[Closed derivations]
+For any $A,B$ there is a proof of $(A\vee B)\to(B\vee A)$ of size at most $50(|A|+|B|+1)$. There exists a proof $\pi$ of $A\vee\neg A$ with $w(\pi)=183|A|+315$. Consequently $\F{A\vee\neg A}{1000(|A|+1)}$.
 \end{theorem}
+\begin{proof}
+Set $E=B\vee A$. Apply disjunction elimination to the injections $A\to E$ and $B\to E$. The two injections, the elimination instance and two applications of modus ponens give the five lines counted in \code{OrComm}.
 
-\subsection{List-connective constructors and deduction-core lifting}
+For excluded middle put $L=A\vee\neg A$ and $H=\neg L$. From $A\to L$ and negation introduction obtain $(A\to H)\to\neg A$. Weakening and the second scheme yield $H\to\neg A$. Starting with $\neg A\to L$ similarly gives $(\neg A\to H)\to\neg\neg A$. Compose with double-negation elimination to get $(\neg A\to H)\to A$, hence $H\to A$. Negation introduction now yields $\neg H$ and double-negation elimination gives $L$.
 
-\begin{theorem}[Conjunction and list-conjunction combinators]\label{thm:conj}
-For all formulas $a, b, A$, formula lists $R, \ell$, and size bounds $s_1, s_2, s, t, g$:
-\begin{enumerate}
-  \item If $\FSize{a}{s_1}$ and $\FSize{b}{s_2}$, then $\FSize{a \wedge b}{s_1 + s_2 + 5(\size{a}+\size{b}) + 6}$ (\texttt{ConjunctionStep.lean});
-  \item If $\FSize{A}{s}$ and $\FSize{\bigAnd(R)}{t}$, then $\FSize{\bigAnd(A::R)}{4\size{A} + 5\size{\bigAnd(R)} + 6 + s + t}$ (\texttt{BigAndConsIntro.lean});
-  \item If $\forall A \in \ell,\; \FSize{A}{g(A)}$, then $\FSize{\bigAnd(\ell)}{\sum_{A\in\ell} g(A) + 6\size{\bigAnd(\ell)}^2 + 6\size{\bigAnd(\ell)} + 1}$ (\texttt{ListConjunction.lean}).
-\end{enumerate}
+To count the 29 lines, assign $(1,0)$ to $A$. Negation increments the second coordinate. A binary connective adds the pairs and then increments the second coordinate. Summing over the explicit list in \code{ExcludedMiddle} gives $(183,315)$. The equality is checked by unfolding $w$ in Lean. The last bound is a weaker compatibility result.
+\end{proof}
+
+\begin{theorem}[Derived rules]
+For formulas $A,B$ and natural budgets $s,t$, put $a=|A|$, $b=|B|$. Each row states a sufficient budget given proofs of the listed premises in order, of size at most $s$ and, when present, $t$.
+\[
+\begin{array}{lll}
+ \text{Premises}&\text{Target}&\text{Budget}\\ \hline
+ A\vee A & A &s+40a+31\\
+ A\vee B,\ \neg A & B &s+t+55a+91b+202\\
+ A,\ B & A\wedge B &s+t+4a+5b+6
+\end{array}
+\]
 \end{theorem}
+\begin{proof}
+For the first row, use $A\to A$ twice in disjunction elimination. For the second, derive $A\to B$ using $\neg A$ and classical negation, then eliminate the disjunction with $B\to B$. In the second construction the first 20 new lines yield $A\to B$, five yield $B\to B$, and four complete the elimination. Expanding these 29 lines gives $55a+91b+202$. For conjunction concatenate the proof lists, preserving every dependency, then add $A\to(B\to A\wedge B)$, $B\to A\wedge B$ and $A\wedge B$. Their sizes sum to
+\[
+ (2a+2b+3)+(a+2b+2)+(a+b+1)=4a+5b+6.
+\]
+The library also retains the weaker bounds $s+t+60a+96b+210$ for syllogism and $s+t+5(a+b)+6$ for conjunction as immediate corollaries.
+\end{proof}
 
-\begin{theorem}[List-disjunction combinators and deduction-core lifting]\label{thm:disj-ded}
-For all formulas $A$, lists $R, xs$, and proofs $\pi$:
-\begin{enumerate}
-  \item If $\FSize{\bigOr(R)}{s}$, then $\FSize{\bigOr(A::R)}{2\size{A} + 3\size{\bigOr(R)} + 3 + s}$ (\texttt{BigOrTailIntro.lean});
-  \item If $A \in xs$ and $\FSize{A}{s}$, then $\FSize{\bigOr(xs)}{3\,\mathrm{len}(xs)\cdot\size{\bigOr(xs)} + s}$ (\texttt{BigOrMemIntro.lean});
-  \item If $\mathrm{IsProof}(\pi)$, then there exists a proof $L$ with $\mathrm{IsProof}(L)$ such that $(A \to Y) \in L$ for every $Y \in \pi$ (\texttt{DeductionCore.lean}).
-\end{enumerate}
+\newpage
+\section{Lists and proof lifting}
+For a list $R$ write $\AndL(R)$ and $\OrL(R)$ for \code{bigAnd} and \code{bigOr}. Their empty values are $\top$ and $\bot$, respectively. Both return $A$ on $[A]$. Only for $R\ne[]$ do we expand
+\[
+ \AndL(A::R)=A\wedge\AndL(R),\qquad \OrL(A::R)=A\vee\OrL(R).
+\]
+All budgets are natural numbers. For a list $\ell=[A_1,\dots,A_n]$, write $G(\ell)=\sum_{i=1}^n g(A_i)$ for $g:\mathrm{Formula}(V)\to\mathbb N$. This sum counts repeated entries.
+
+\begin{theorem}[Conjunction]
+If $\F{A}{s}$ and $\F{\AndL(R)}{t}$, then
+\[
+ \F{\AndL(A::R)}{4|A|+5|\AndL(R)|+6+s+t}.
+\]
+If $\F{A}{g(A)}$ for every $A\in\ell$, then
+\[
+ \F{\AndL(\ell)}{G(\ell)+6|\AndL(\ell)|^2}.
+\]
 \end{theorem}
+\begin{proof}
+For a nonempty tail the three added lines cost $4|A|+5|\AndL(R)|+6$. For the empty tail reuse the proof of $A$. For the second assertion use the one-line proof of $\top$ in the empty case and the given proof for a singleton. In the induction step put $a=|A|$, $b=|\AndL(R)|$. The new budget covers the construction since
+\[
+ 6(a+b+1)^2-6b^2-(4a+5b+6)=6a^2+12ab+8a+7b\ge0.
+\]
+\end{proof}
 
-\section{Summary of Verified Modules and Axiom Audit}
+\begin{theorem}[Disjunction]
+If $\F{\OrL(R)}{s}$ then
+$\F{\OrL(A::R)}{2|A|+3|\OrL(R)|+3+s}$.
+If $A\in\ell$ and $\F{A}{s}$, then
+$\F{\OrL(\ell)}{3n|\OrL(\ell)|+s}$.
+\end{theorem}
+\begin{proof}
+For a nonempty tail, append right injection and its consequence. When $R=[]$, apply $\bot\to A$ to the assumed proof of $\bot$ (impossible by soundness). For membership, proceed by induction. A singleton requires no extra line. Otherwise use left injection at the head or lift the tail proof by right injection. At each step the injection and result together cost at most three times the size of the resulting disjunction. There are at most $n$ steps and each intermediate disjunction has size at most $|\OrL(\ell)|$.
+\end{proof}
 
-Table~\ref{tab:modules} maps every theorem in Sections~3.1--3.3 to its Lean~4 module in \texttt{lean/PureKleeneFrege/} and its explicit symbol-size bound. Every module compiles cleanly under \texttt{lake build PureKleeneFrege PureKleeneFrege.AxiomAudit} with zero \texttt{sorry}, zero \texttt{admit}, and no custom axioms (only standard Lean kernel axioms verified in \texttt{support/lean.log}).
+\begin{theorem}[Lifting a closed proof]
+If $P(\pi)$, then for any $A$ there exists a single list $L$ with $P(L)$ and $A\to Y\in L$ for every $Y\in\pi$.
+\end{theorem}
+\begin{proof}
+Induct on proof formation. Start with the empty list. Lift an axiom by weakening. Lift a modus ponens step by applying the second scheme to the two previously lifted lines. This construction discharges no hypotheses and the theorem specifies no size bound.
+\end{proof}
 
-\begin{table}[ht]
-\centering
-\caption{Complete inventory of the 12 mechanized Pure Kleene Frege theorems in \texttt{lean/PureKleeneFrege/}.}
-\label{tab:modules}
-\small
-\begin{tabular}{lll}
+\subsection{Using the budgets}
+Consider $\ell=[\top,\top]$ with $g(\top)=1$ and $g$ arbitrary elsewhere. The conjunction has size three. The uniform list bound is $2+6\cdot 3^2=56$. Applying the binary rule directly gives $2+4+5+6=17$. Both estimates concern the same target. The list expression trades precision on this instance for a formula that applies at every length.
+
+\newpage
+\section{Verification and reuse}
+The public namespace is \code{OG}. The audit file repeats the intended signatures as typed examples and prints the dependencies of the following 17 declarations. The original twelve names remain available as aliases. The two injections share one declaration.
+
+\begin{table}[h]
+\caption{Public declarations by result. Equalities for a particular proof and upper bounds on the existence of proofs have different meanings.}
+\centering\small
+\begin{tabular}{@{}ll@{}}
 \toprule
-Module & Result & Exact Symbol-Size Bound \\
+Result & Names after \code{OG.}\\
 \midrule
-\texttt{Weakening.lean}            & $A \to (B \to A)$ & $2\size{A}+\size{B}+2$ \\
-\texttt{DisjunctionIntro.lean}     & $A \to A\vee B$,\; $B \to A\vee B$ & $2\size{A}+\size{B}+2$,\; $\size{A}+2\size{B}+2$ \\
-\texttt{OrIdempotence.lean}        & $A\vee A \Rightarrow A$ & $40\size{A}+31+s$ \\
-\texttt{OrComm.lean}               & $(A\vee B) \to (B\vee A)$ & $50(\size{A}+\size{B}+1)$ \\
-\texttt{ExcludedMiddle.lean}       & $A \vee \neg A$ & $1000(\size{A}+1)$ \\
-\texttt{DisjunctiveSyllogism.lean} & $A\vee B,\; \neg A \Rightarrow B$ & $60\size{A}+96\size{B}+210+s+t$ \\
-\texttt{ConjunctionStep.lean}      & $a,\; b \Rightarrow a\wedge b$ & $s_1+s_2+5(\size{a}+\size{b})+6$ \\
-\texttt{BigAndConsIntro.lean}      & $A,\; \bigAnd(R) \Rightarrow \bigAnd(A::R)$ & $4\size{A}+5\size{\bigAnd(R)}+6+s+t$ \\
-\texttt{ListConjunction.lean}      & $\forall A\in\ell \Rightarrow \bigAnd(\ell)$ & $\sum g(A) + 6\size{\bigAnd(\ell)}^2 + 6\size{\bigAnd(\ell)} + 1$ \\
-\texttt{BigOrTailIntro.lean}       & $\bigOr(R) \Rightarrow \bigOr(A::R)$ & $2\size{A}+3\size{\bigOr(R)}+3+s$ \\
-\texttt{BigOrMemIntro.lean}        & $A\in xs \Rightarrow \bigOr(xs)$ & $3\,\mathrm{len}(xs)\cdot\size{\bigOr(xs)}+s$ \\
-\texttt{DeductionCore.lean}        & $\mathrm{IsProof}(\pi) \Rightarrow \forall Y\in\pi,\; A\to Y$ & Constructive proof-list lift \\
+Soundness and floor & \code{soundness}, \code{sizeLowerBound}\\
+Single-line proofs & \code{weakening}, \code{disjunctionIntro}\\
+Commutation & \code{orComm}\\
+Excluded middle & \code{excludedMiddleWitness}, \code{excludedMiddle}\\
+Idempotence & \code{orIdempotence}\\
+Syllogism & \code{disjunctiveSyllogismBound}\\
+Binary conjunction & \code{conjunctionStepBound}\\
+Weaker corollaries & \code{disjunctiveSyllogism}, \code{conjunctionStep}\\
+List conjunction & \code{bigAndConsIntro}, \code{listConjunction}\\
+List disjunction & \code{bigOrTailIntro}, \code{bigOrMemIntro}\\
+Proof lifting & \code{liftProof}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Reproducibility}
-To independently reproduce the full Lean~4 verification and PDF build:
+\subsection{Reproduction}
+Use Lean 4.36.0 and Mathlib \code{fc4f59e577fe}. From the repository or extracted artifact root, run
 \begin{verbatim}
-cd lean && lake build PureKleeneFrege PureKleeneFrege.AxiomAudit
-cd ../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026
-python3 support/experiment.py
-tectonic -X compile build/source/main.tex --outdir .
+cd lean
+lake exe cache get
+lake build PureKleeneFrege PureKleeneFrege.AxiomAudit
 \end{verbatim}
+The proof audit permits only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The object-language schemes are constructors of a predicate. They introduce no Lean axioms. The companion Python check recomputes costs and checks the source inventory. It cannot replace kernel verification.
 
-\begin{thebibliography}{9}
-\bibitem{CookReckhow1979}
-S.~A.~Cook and R.~A.~Reckhow, \emph{The relative efficiency of propositional proof systems}, J.~Symbolic Logic \textbf{44} (1979), no.~1, 36--50.
-\bibitem{Krajicek2019}
-J.~Kraj\'{\i}\v{c}ek, \emph{Proof Complexity}, Encyclopedia of Mathematics and its Applications, vol.~170, Cambridge University Press, 2019.
-\bibitem{ArXiv261222450}
-Exponential Lower Bounds for $\mathsf{AC}^0[p]$-Frege on Tseitin Formulas, \emph{arXiv:2612.22450v1}, December 2026.
+\subsection{Limits}
+The type checks guard the stated interfaces in the source. Matching those interfaces to the typeset statements still requires review. Completeness, optimality beyond the single-line cases and a quantitative deduction theorem for open proofs remain outside the formalization.
+
+\begin{thebibliography}{9}\small
+\bibitem{cook} S.~A. Cook and R.~A. Reckhow, \emph{The relative efficiency of propositional proof systems}, Journal of Symbolic Logic \textbf{44} (1979), no.~1, 36--50.
+\bibitem{doty} M. Doty, \emph{Class-based Classical Propositional Logic}, \href{https://isa-afp.org/entries/Propositional_Logic_Class.html}{Archive of Formal Proofs}, 15 December 2022.
+\bibitem{doorn} F. van Doorn, \emph{Propositional Calculus in Coq}, \href{https://arxiv.org/abs/1503.08744}{arXiv:1503.08744} (2015).
+\bibitem{kleene} S.~C. Kleene, \emph{Mathematical Logic}, John Wiley \& Sons, New York, 1967.
+\bibitem{kraj} J. Kraj\'{\i}\v{c}ek, \emph{Proof Complexity}, Encyclopedia of Mathematics and its Applications, vol.~170, \href{https://doi.org/10.1017/9781108242066}{Cambridge University Press}, 2019.
+\bibitem{xiao} M. Xiao, \emph{Exponential Lower Bounds for $\mathsf{AC}^0[p]$-Frege on Tseitin Formulas}, \href{https://arxiv.org/abs/2612.22450}{arXiv:2612.22450} (2026).
 \end{thebibliography}
-
 \end{document}

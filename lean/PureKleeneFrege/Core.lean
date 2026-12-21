@@ -1,11 +1,10 @@
+module
+@[expose] public section
+
 /-!
 # A Frege proof system with proof size in symbols
 
-Drafted in-house by the definitions builder (cslib1) on pnprule1-opus RULED 15:30:50Z, 17 Dec 2026,
-for the pigeonhole proposal of lead-not-equal. Written in our own words from the standard textbook
-definition of a Frege system (a fixed finite set of sound axiom schemes and rules, implicationally
-complete, proofs measured by their number of symbols). Zero bytes of any outside text are copied.
-This module only ADDS: it imports nothing and changes no existing module of the root.
+Kleene-style propositional syntax for counting proof symbols.
 
 WHAT THE SYSTEM IS, EXACTLY.
 * Formulas: variables of an arbitrary type `V`, the constants `top` and `bot`, negation, and the
@@ -20,7 +19,7 @@ WHAT THE SYSTEM IS, EXACTLY.
     9. `(A → B) → ((A → ¬B) → ¬A)`
    10. `¬¬A → A`
    11. `⊤`                   12. `⊥ → A`
-  Schemes 1 to 10 are the classical propositional calculus of Kleene's textbook system; 11 and 12
+  Schemes 1 to 10 are a Kleene-style classical propositional calculus; 11 and 12
   give the two constants their meaning.
 * The one rule: modus ponens, from `A` and `A → B` infer `B`.
 * THERE IS NO SUBSTITUTION RULE and THERE ARE NO EXTENSION VARIABLES. This is a plain Frege system.
@@ -30,8 +29,7 @@ WHAT THE SYSTEM IS, EXACTLY.
   substitute into a line it has already derived.)
 
 PROOFS AND THEIR SIZE.
-* A proof is a list of formulas written NEWEST LINE FIRST, as `IsDerivation` in
-  `PEqualNP.Defs.ProofComplexity` writes resolution derivations: each line is an instance of an
+* A proof is a list of formulas written NEWEST LINE FIRST, with dependencies in the tail: each line is an instance of an
   axiom scheme, or follows by modus ponens from two lines that stand after it in the list.
 * `IsFregeProof π φ`: `π` is a proof and `φ` is one of its lines.
 * Size: `Formula.size` counts one symbol for each variable, constant and connective occurrence.
@@ -41,7 +39,7 @@ PROOFS AND THEIR SIZE.
 
 HONEST NOTES.
 * Soundness and completeness of this rule set are theorems, not part of the definition. Soundness
-  (every line of a proof is a tautology) is checked separately against this file; completeness is
+  (every line of a proof is a tautology) is checked in Soundness.lean; completeness is
   the classical theorem for this calculus and is not proved here.
 * Any two Frege systems over complete bases polynomially simulate each other (a theorem, again not
   part of the definition), so a polynomial size bound for this one system is a bound for Frege

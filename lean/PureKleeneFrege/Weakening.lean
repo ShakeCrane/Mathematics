@@ -1,7 +1,10 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
 
-theorem OG.Sc4e3790a5e918053144767fc0ef84976 : ∀ {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V),
+public section
+
+theorem OG.weakening : ∀ {V : Type} (A B : PEqualNP.ProofComplexity.Frege.Formula V),
   PEqualNP.ProofComplexity.Frege.FregeSizeLE
     (PEqualNP.ProofComplexity.Frege.Formula.imp A
       (PEqualNP.ProofComplexity.Frege.Formula.imp B A))
@@ -14,3 +17,6 @@ theorem OG.Sc4e3790a5e918053144767fc0ef84976 : ∀ {V : Type} (A B : PEqualNP.Pr
     · simp
   · simp [PEqualNP.ProofComplexity.Frege.proofSize, PEqualNP.ProofComplexity.Frege.Formula.size]
     omega
+
+-- Compatibility with the original public name.
+alias OG.Sc4e3790a5e918053144767fc0ef84976 := OG.weakening

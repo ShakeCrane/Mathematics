@@ -1,5 +1,8 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege
 open Formula
@@ -73,6 +76,9 @@ private lemma weaken_aux {V : Type} (A : Formula V) {π : List (Formula V)} (h :
       · rw [hZY]; simp
       · simp [hcov Z hZπ]
 
-theorem OG.Sfd688731e2a1e14f8034b9351fde4bed : open PEqualNP.ProofComplexity.Frege in ∀ {V : Type} (A : Formula V) (π : List (Formula V)), IsProof π → ∃ L : List (Formula V), IsProof L ∧ ∀ Y ∈ π, Formula.imp A Y ∈ L := by
+theorem OG.liftProof : open PEqualNP.ProofComplexity.Frege in ∀ {V : Type} (A : Formula V) (π : List (Formula V)), IsProof π → ∃ L : List (Formula V), IsProof L ∧ ∀ Y ∈ π, Formula.imp A Y ∈ L := by
   intro V A π h
   exact weaken_aux A h
+
+-- Compatibility with the original public name.
+alias OG.Sfd688731e2a1e14f8034b9351fde4bed := OG.liftProof

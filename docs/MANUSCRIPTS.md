@@ -1,6 +1,6 @@
 # Manuscript catalogue
 
-Six manuscript records in five result families (collection version 0.3.4).
+Eight manuscript records in six result families on main.
 This catalogue describes the main-branch contents and current evidential status; it is
 not a ranking or a publication verdict. For the consolidated list of all seven public alphaXiv
 preprints across main and the separate goldbach-proof-society release branch, see
@@ -30,10 +30,10 @@ preprints across main and the separate goldbach-proof-society release branch, se
 - **[Eventual polynomial rigidity of positive tuples from their lower moments](../preprints/Polynomial-Moment-Rigidity-of-Positive-Tuples-December-8-2026/README.md)** — General-(m) theorem candidate. The manuscript gives a generating-function proof with an explicit coefficient threshold. The general theorem is paper-only; a separately mentioned triple-case Lean development is not archived here and is not part of the repository's verified Lean results. [LaTeX source](../preprints/Polynomial-Moment-Rigidity-of-Positive-Tuples-December-8-2026/build/source/main.tex), [verification boundary](../preprints/Polynomial-Moment-Rigidity-of-Positive-Tuples-December-8-2026/support/verification.md). No PDF is included.
 
 
-## Family 006 — Proof complexity formalization (Lean 4)
+## Family 006 — Proof complexity formalization
 
-- **[Exact symbol-size bounds for Pure Kleene Frege proof systems](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/README.md)** — Mechanized Lean 4 library & manuscript candidate (not peer-reviewed). Exact symbol-count upper bounds for weakening, disjunction introductions, idempotence, commutativity, excluded middle, disjunctive syllogism, binary/list conjunction, list disjunction, and deduction-core lifting in a plain twelve-scheme Kleene Frege system. Every theorem (12 axiom-audited declarations across 14 modules, zero `sorry`, standard axioms only) is formally verified in Lean 4 (`lean/PureKleeneFrege/`). [PDF](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/article.pdf), [LaTeX source](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/build/source/main.tex), [Lean 4 library](../lean/PureKleeneFrege.lean), [Lean audit log](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/support/lean.log), [verification boundary](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/support/verification.md).
+- **[Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/README.md)** — Unreviewed manuscript. A list-based calculus charges for every formula occurrence. A 29-line excluded-middle derivation costs exactly 183|A| + 315. The other compositional budgets are upper bounds. The library also proves semantic soundness and a lower bound given by the target formula size. [PDF](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/article.pdf), [source](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/build/source/main.tex), [audit](../lean/PureKleeneFrege/AxiomAudit.lean), [verification boundary](../preprints/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026/support/verification.md).
 
 ## Formalization scope
 
-The Lean directory contains one full top-line formalization (`CriticalScaleSquareEnergy`, Family 004, Theorem 5.1) and auxiliary declarations associated with four other manuscripts. See [the Lean documentation](../lean/README.md) for the exact scope.
+Families 004 and 006 have top-line formalizations. Five other manuscripts have auxiliary files. See the [Lean index](../lean/README.md).

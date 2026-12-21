@@ -1,5 +1,5 @@
 schema: 1
-top_line_formalized: 1
+top_line_formalized: 2
 manuscripts:
   - manuscript: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026
     family: '001'
@@ -26,3 +26,8 @@ manuscripts:
     family: '002'
     status: auxiliary_only
     file: auxiliary/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026/AutocorrelationAndShiftVariance.lean
+  - manuscript: Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026
+    family: '006'
+    status: full_top_line
+    library: PureKleeneFrege
+    file: PureKleeneFrege/AxiomAudit.lean

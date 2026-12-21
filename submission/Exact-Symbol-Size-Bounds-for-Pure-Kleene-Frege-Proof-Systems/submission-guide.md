@@ -1,7 +1,20 @@
-# Submission Guide — Exact Symbol-Size Bounds for Pure Kleene Frege Proof Systems
+# Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4
 
-- **Target venues:** arXiv `cs.LO` / `cs.CC`, ITP, CPP, Journal of Automated Reasoning.
-- **Included files:**
-  - `article.pdf` — Ready-to-upload compiled PDF (`amsart` layout).
-  - `source.tar.gz` — Self-contained `main.tex`, `support/experiment.py`, and `support/lean.log`.
-- **Lean 4 artifact:** `lean/PureKleeneFrege/` in `ShakeCrane/Mathematics` (12 axiom-audited theorems, zero `sorry`, standard axioms only).
+Shaoxun Fang and AI Assistant<br>
+Westlake University<br>
+fangshaoxun@westlake.edu.cn
+
+21 December 2026 · Family 006 · Review copy
+
+A list-based calculus charges for every formula occurrence. A 29-line excluded-middle derivation costs exactly 183|A| + 315. The other compositional budgets are upper bounds. The library also proves semantic soundness and a lower bound given by the target formula size.
+
+The natural audience is proof engineering (ITP or CPP). A stronger evaluation would test reuse on an independent family of derivations and compare costs in an alternative encoding. The archive includes the Family 006 sources and shared Lake configuration. Build only the specified targets. Dependencies are pinned and must be obtained separately.
+
+Check `sha256sum -c SHA256SUMS` in the package directory, then unpack `source.tar.gz` into an empty directory. From that directory run
+
+```sh
+python3 support/experiment.py --lean
+tectonic -X compile main.tex --outdir .
+```
+
+The PDF is `main.pdf` after compilation. The archived review copy is `article.pdf`. See `support/verification.md` for requirements and limitations. The historical directory name is retained for links. Before external submission check the destination's authorship, AI disclosure, anonymity and formatting rules. No venue acceptance or submission is implied.

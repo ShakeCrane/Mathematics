@@ -1,29 +1,5 @@
-LEAN_MODULES=14
-  AxiomAudit.lean              lines= 14 sorry=False
-  BigAndConsIntro.lean         lines= 58 sorry=False
-  BigOrMemIntro.lean           lines= 44 sorry=False
-  BigOrTailIntro.lean          lines= 28 sorry=False
-  ConjunctionStep.lean         lines= 74 sorry=False
-  Core.lean                    lines=163 sorry=False
-  DeductionCore.lean           lines= 78 sorry=False
-  DisjunctionIntro.lean        lines= 25 sorry=False
-  DisjunctiveSyllogism.lean    lines=231 sorry=False
-  ExcludedMiddle.lean          lines= 72 sorry=False
-  ListConjunction.lean         lines=121 sorry=False
-  OrComm.lean                  lines= 20 sorry=False
-  OrIdempotence.lean           lines= 29 sorry=False
-  Weakening.lean               lines= 16 sorry=False
-
-EXACT BOUND EVALUATIONS (|A|=|B|=10, s=t=50):
-  Weakening A -> (B -> A)                              <= 32
-  Disjunction Intro (left) A -> A v B                  <= 32
-  Disjunction Intro (right) B -> A v B                 <= 32
-  Or Idempotence (A v A -> A)                          <= 481
-  Or Commutativity (A v B -> B v A)                    <= 1050
-  Excluded Middle (A v ~A)                             <= 11000
-  Disjunctive Syllogism (A v B, ~A => B)               <= 1870
-  Binary Conjunction Step (a, b => a & b)              <= 206
-  BigAnd Cons Intro (A, bigAnd R => bigAnd (A::R))     <= 196
-  BigOr Tail Intro (bigOr R => bigOr (A::R))           <= 103
-  BigOr Mem Intro (len=5, |bigOr|=60)                  <= 950
-ALL_CHECKS_PASSED=True
+Source inventory: 15 modules plus entry point, 17 audit targets
+Excluded middle: 29 lines, affine coefficients (183, 315)
+Syllogism overhead: 29 lines, affine coefficients (55, 91, 202)
+Finite budget checks: 4096 size pairs in [1,64]^2
+Lean not run in this mode. Use --lean for compilation and the axiom audit.

@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula
 
-theorem OG.S71a355363dc031f5f46674e4b33795fc : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (s : Nat), FregeSizeLE (or A A) s → FregeSizeLE A (40 * A.size + 31 + s) := by
+theorem OG.orIdempotence : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (s : Nat), FregeSizeLE (or A A) s → FregeSizeLE A (40 * A.size + 31 + s) := by
   intro V A s h
   rcases h with ⟨π, ⟨hp, hmem⟩, hsz⟩
   let ax_s : Formula V := imp (imp A (imp A A)) (imp (imp A (imp (imp A A) A)) (imp A A))
@@ -27,3 +30,6 @@ theorem OG.S71a355363dc031f5f46674e4b33795fc : open PEqualNP.ProofComplexity.Fre
   change proofSize (A :: imp (or A A) A :: imp (imp A A) (imp (or A A) A) :: imp (imp A A) (imp (imp A A) (imp (or A A) A)) :: imp A A :: imp (imp A (imp (imp A A) A)) (imp A A) :: imp A (imp (imp A A) A) :: imp A (imp A A) :: imp (imp A (imp A A)) (imp (imp A (imp (imp A A) A)) (imp A A)) :: π) ≤ 40 * A.size + 31 + s
   simp [proofSize, Formula.size] at hsz ⊢
   omega
+
+-- Compatibility with the original public name.
+alias OG.S71a355363dc031f5f46674e4b33795fc := OG.orIdempotence

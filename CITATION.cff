@@ -4,6 +4,8 @@ title: Mathematics — AI-assisted research manuscript collection
 authors:
   - family-names: Fang
     given-names: Shaoxun
+    affiliation: Westlake University
+    email: fangshaoxun@westlake.edu.cn
   - name: AI Assistant
 version: 0.3.4
 date-released: 2026-12-08

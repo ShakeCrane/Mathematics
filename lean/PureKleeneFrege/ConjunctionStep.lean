@@ -1,5 +1,8 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege
 open Formula
@@ -43,7 +46,7 @@ private lemma proofSize_append2 {V : Type} (l1 l2 : List (Formula V)) :
       rw [List.cons_append, h1, h2, ih]
       omega
 
-theorem OG.Sd0f7762642723c5cae7208c805f54f6d : ∀ {V : Type} (a b : PEqualNP.ProofComplexity.Frege.Formula V) (s1 s2 : Nat), PEqualNP.ProofComplexity.Frege.FregeSizeLE a s1 → PEqualNP.ProofComplexity.Frege.FregeSizeLE b s2 → PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.Formula.and a b) (s1 + s2 + 5 * (a.size + b.size) + 6) := by
+theorem OG.conjunctionStepBound : ∀ {V : Type} (a b : PEqualNP.ProofComplexity.Frege.Formula V) (s1 s2 : Nat), PEqualNP.ProofComplexity.Frege.FregeSizeLE a s1 → PEqualNP.ProofComplexity.Frege.FregeSizeLE b s2 → PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.Formula.and a b) (s1 + s2 + 4 * a.size + 5 * b.size + 6) := by
   intro V a b s1 s2 h1 h2
   obtain ⟨πa, hIa, hsa⟩ := h1
   obtain ⟨πb, hIb, hsb⟩ := h2
@@ -64,7 +67,7 @@ theorem OG.Sd0f7762642723c5cae7208c805f54f6d : ∀ {V : Type} (a b : PEqualNP.Pr
   have h3p : IsProof (Z :: W :: ax :: P) := IsProof.mp h2p hBmem hWmem
   have hZmem : Z ∈ Z :: W :: ax :: P := by simp
   refine ⟨Z :: W :: ax :: P, ⟨h3p, ?_⟩, ?_⟩
-  · simpa [Z, W, ax] using hZmem
+  · exact hZmem
   · have hps : proofSize (Z :: W :: ax :: P) = proofSize πa + proofSize πb + (4 * a.size + 5 * b.size + 6) := by
       have hstep : proofSize (Z :: W :: ax :: P) = Formula.size Z + (Formula.size W + (Formula.size ax + proofSize P)) := by simp only [proofSize, List.map_cons, List.foldr_cons]
       rw [hstep, proofSize_append2]
@@ -72,3 +75,11 @@ theorem OG.Sd0f7762642723c5cae7208c805f54f6d : ∀ {V : Type} (a b : PEqualNP.Pr
       omega
     rw [hps]
     omega
+
+theorem OG.conjunctionStep : ∀ {V : Type} (a b : PEqualNP.ProofComplexity.Frege.Formula V) (s1 s2 : Nat), PEqualNP.ProofComplexity.Frege.FregeSizeLE a s1 → PEqualNP.ProofComplexity.Frege.FregeSizeLE b s2 → PEqualNP.ProofComplexity.Frege.FregeSizeLE (PEqualNP.ProofComplexity.Frege.Formula.and a b) (s1 + s2 + 5 * (a.size + b.size) + 6) := by
+  intro V A B s t ha hb
+  obtain ⟨p, hp, hs⟩ := OG.conjunctionStepBound A B s t ha hb
+  exact ⟨p, hp, by omega⟩
+
+-- Compatibility with the original public name.
+alias OG.Sd0f7762642723c5cae7208c805f54f6d := OG.conjunctionStep

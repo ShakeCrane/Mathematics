@@ -44,8 +44,8 @@ if args.lean:
         print(result.stdout, end="")
         if result.returncode != 0 or "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
             raise SystemExit("Lean failed: " + f.name)
-        ax = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
-        if len(ax) != n or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
+        ax = re.findall(r"depends on axioms: \[([^\]]*)\]", result.stdout)
+        if len(ax) != n or any({name.strip() for name in x.split(",")} - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
             raise SystemExit("Axiom audit failed: " + f.name)
         print(f"Lean PASS: {f.parent.name} ({n} printed declarations)", flush=True)
     subprocess.run(["lake", "build", "CriticalScaleSquareEnergy"], cwd=ROOT / "lean", check=True, timeout=600)
@@ -57,8 +57,12 @@ if args.lean:
         print(result.stdout, end="")
         if result.returncode != 0 or "sorryAx" in result.stdout or "declaration uses 'sorry'" in result.stdout:
             raise SystemExit(f"Lean failed: CriticalScaleSquareEnergy/{fname}")
-        ax = re.findall(r"depends on axioms: \[(.*?)\]", result.stdout)
-        if len(ax) != exp_n or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
+        ax = re.findall(r"depends on axioms: \[([^\]]*)\]", result.stdout)
+        if len(ax) != exp_n or any({name.strip() for name in x.split(",")} - {"propext", "Classical.choice", "Quot.sound"} for x in ax):
             raise SystemExit(f"Axiom audit failed: CriticalScaleSquareEnergy/{fname}")
         total_ax += len(ax)
     print(f"Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 ({total_ax} printed declarations, full paper formalized)", flush=True)
+    frege = list((ROOT / "preprints").glob("Exact-Symbol-Size-*/support/experiment.py"))
+    if len(frege) != 1:
+        raise SystemExit("Expected one Family 006 verifier")
+    subprocess.run([sys.executable, str(frege[0]), "--lean"], cwd=ROOT, check=True, timeout=900)

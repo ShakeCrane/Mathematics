@@ -1,40 +1,93 @@
-#!/usr/bin/env python3
-"""Independent finite sanity checker for Exact Symbol-Size Bounds in Pure Kleene Frege.
-Evaluates the explicit closed-form symbol-size upper bounds proved in Lean 4
-(lean/PureKleeneFrege/) across representative formula sizes |A|, |B| and list lengths,
-and verifies zero-sorry / module inventory on the Lean sources.
-"""
-import glob, os, re
+"""Family 006 structural and cost checks. Add --lean to require kernel checking."""
+import argparse
+import re
+import subprocess
+from pathlib import Path
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-LEAN_DIR = os.path.join(ROOT, "lean", "PureKleeneFrege")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--lean", action="store_true")
+args = parser.parse_args()
+paper = Path(__file__).resolve().parents[1]
+root = paper if (paper / "lean").exists() else paper.parents[1]
+lib = root / "lean" / "PureKleeneFrege"
 
-files = sorted(glob.glob(os.path.join(LEAN_DIR, "*.lean")))
-print(f"LEAN_MODULES={len(files)}")
-sorry_hits = 0
-for f in files:
-    txt = open(f, encoding="utf-8").read()
-    has_sorry = bool(re.search(r"\bsorry\b|\badmit\b", txt))
-    if has_sorry:
-        sorry_hits += 1
-    print(f"  {os.path.basename(f):28s} lines={len(txt.splitlines()):3d} sorry={has_sorry}")
-assert sorry_hits == 0, f"Found {sorry_hits} sorry/admit occurrences!"
 
-print("\nEXACT BOUND EVALUATIONS (|A|=|B|=10, s=t=50):")
-A, B, s, t = 10, 10, 50, 50
-bounds = [
-    ("Weakening A -> (B -> A)", 2*A + B + 2),
-    ("Disjunction Intro (left) A -> A v B", 2*A + B + 2),
-    ("Disjunction Intro (right) B -> A v B", A + 2*B + 2),
-    ("Or Idempotence (A v A -> A)", 40*A + 31 + s),
-    ("Or Commutativity (A v B -> B v A)", 50*(A + B + 1)),
-    ("Excluded Middle (A v ~A)", 1000*(A + 1)),
-    ("Disjunctive Syllogism (A v B, ~A => B)", 60*A + 96*B + 210 + s + t),
-    ("Binary Conjunction Step (a, b => a & b)", s + t + 5*(A + B) + 6),
-    ("BigAnd Cons Intro (A, bigAnd R => bigAnd (A::R))", 4*A + 5*B + 6 + s + t),
-    ("BigOr Tail Intro (bigOr R => bigOr (A::R))", 2*A + 3*B + 3 + s),
-    ("BigOr Mem Intro (len=5, |bigOr|=60)", 3*5*60 + s),
-]
-for name, val in bounds:
-    print(f"  {name:52s} <= {val}")
-print("ALL_CHECKS_PASSED=True")
+def require(ok, msg):
+    if not ok:
+        raise SystemExit(msg)
+
+
+modules = set("""AxiomAudit BigAndConsIntro BigOrMemIntro BigOrTailIntro
+ConjunctionStep Core DeductionCore DisjunctionIntro DisjunctiveSyllogism
+ExcludedMiddle ListConjunction OrComm OrIdempotence Soundness Weakening""".split())
+targets = set("""weakening disjunctionIntro orIdempotence bigOrTailIntro bigOrMemIntro
+bigAndConsIntro orComm excludedMiddle liftProof conjunctionStep listConjunction
+disjunctiveSyllogism excludedMiddleWitness soundness sizeLowerBound
+disjunctiveSyllogismBound conjunctionStepBound""".split())
+files = {f.stem:f for f in lib.glob("*.lean")}
+require(set(files)==modules, "Missing or unexpected Lean modules: "+str(sorted(modules ^ set(files))))
+entry = lib.with_suffix(".lean")
+require(entry.is_file(), "Missing Lean library entry point")
+for f in [*files.values(), entry]:
+    require(not re.search(r"\b(sorry|admit|sorryAx|native_decide)\b|^\s*(?:public\s+)?axiom\b",
+                          re.sub(r"/-.*?-/", "", f.read_text(encoding="utf8"), flags=re.S), re.M), "Review source: "+f.name)
+audit = files["AxiomAudit"].read_text(encoding="utf8")
+require(set(re.findall(r"^#print axioms OG\.(\w+)", audit, re.M))==targets, "Audit target mismatch")
+require(audit.count("#check OG.")==12, "Missing legacy checks")
+print("Source inventory:",len(files),"modules plus entry point,",len(targets),"audit targets")
+
+# Compute affine costs directly from the explicit list of excluded-middle lines.
+src = files["ExcludedMiddle"].read_text(encoding="utf8")
+cost = {"A":(1,0)}
+for name, op, operands in re.findall(r"let (\w+) : Formula V := (not|or|imp) (.+)",src):
+    xs = operands.split()
+    require(len(xs)==(1 if op=="not" else 2), "Unknown term shape")
+    cost[name] = (sum(cost[x][0] for x in xs), 1+sum(cost[x][1] for x in xs))
+lines = re.search(r"have h29 : IsProof \[([^]]+)\]",src)[1].split(", ")
+total = tuple(map(sum,zip(*(cost[x] for x in lines))))
+require(len(lines)==29 and total==(183,315), "Witness cost mismatch")
+print("Excluded middle:",len(lines),"lines, affine coefficients",total)
+
+# Reconstruct the 29 added lines of the syllogism proof independently of hsize_exact.
+ds = files["DisjunctiveSyllogism"].read_text(encoding="utf8")
+cost = {"A":(1,0,0),"B":(0,1,0)}
+for name, term in re.findall(r"let (\w+) : Formula V := (.+)",ds):
+    tokens = term.replace("(","").replace(")","").split()
+    def parse():
+        x = tokens.pop(0)
+        if x in cost:
+            return cost[x]
+        require(x in ("Formula.imp","Formula.or","Formula.not"),"Unknown node "+x)
+        a = parse()
+        b = (0,0,0) if x=="Formula.not" else parse()
+        return (a[0]+b[0],a[1]+b[1],a[2]+b[2]+1)
+    cost[name] = parse()
+    require(not tokens, "Unparsed tokens")
+terms = re.findall(r"let L(\d+) : List \(Formula V\) := (\w+) :: L(\d+)",ds)
+require(len(terms)==29 and all(int(i)==j==int(h)+1 for j,(i,_,h) in enumerate(terms,1)),
+        "Unexpected syllogism derivation")
+total = tuple(map(sum,zip(*(cost[x] for _,x,_ in terms))))
+require(total==(55,91,202), "Syllogism cost mismatch")
+print("Syllogism overhead:",len(terms),"lines, affine coefficients",total)
+for a in range(1,65):
+    for b in range(1,65):
+        charge = (2*a+2*b+3)+(a+2*b+2)+(a+b+1)
+        require(charge==4*a+5*b+6<=5*(a+b)+6, "Conjunction mismatch")
+        require(6*b*b+charge<=6*(a+b+1)**2, "List bound mismatch")
+        require(2*a+3*b+3<=3*(a+b+1), "Disjunction budget mismatch")
+print("Finite budget checks: 4096 size pairs in [1,64]^2")
+if args.lean:
+    wd = root / "lean"
+    subprocess.run(["lake","build","PureKleeneFrege","PureKleeneFrege.AxiomAudit"],
+                   cwd=wd, check=True)
+    result = subprocess.run(["lake","env","lean","PureKleeneFrege/AxiomAudit.lean"],
+                            cwd=wd, text=True, capture_output=True, check=True)
+    report = result.stdout+result.stderr
+    print(report,end="")
+    seen = re.findall(r"'OG\.(\w+)' depends on axioms: \[([^]]*)\]",report)
+    require(len(seen)==len(targets) and {x for x,_ in seen}==targets, "Incomplete kernel audit")
+    for n,deps in seen:
+        require({dep.strip() for dep in deps.split(",")} <= {"propext","Classical.choice","Quot.sound"}, n)
+    print("Lean audit passed for",len(seen),"declarations.")
+else:
+    print("Lean not run in this mode. Use --lean for compilation and the axiom audit.")

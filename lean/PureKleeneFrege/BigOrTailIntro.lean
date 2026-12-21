@@ -1,9 +1,12 @@
-import Mathlib
-import PureKleeneFrege.Core
+module
+public import Mathlib
+public import PureKleeneFrege.Core
+
+public section
 
 open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula
 
-theorem OG.Sce1d54401c3dee768dfe9900c8ee0379 : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (rest : List (Formula V)) (s : Nat), FregeSizeLE (bigOr rest) s → FregeSizeLE (bigOr (A :: rest)) (2 * A.size + 3 * (bigOr rest).size + 3 + s) := by
+theorem OG.bigOrTailIntro : open PEqualNP.ProofComplexity.Frege PEqualNP.ProofComplexity.Frege.Formula in ∀ {V : Type} (A : Formula V) (rest : List (Formula V)) (s : Nat), FregeSizeLE (bigOr rest) s → FregeSizeLE (bigOr (A :: rest)) (2 * A.size + 3 * (bigOr rest).size + 3 + s) := by
   intro V A rest s h
   cases rest with
   | nil =>
@@ -24,5 +27,8 @@ theorem OG.Sce1d54401c3dee768dfe9900c8ee0379 : open PEqualNP.ProofComplexity.Fre
       have hImp : imp (bigOr (B :: rest')) (or A (bigOr (B :: rest'))) ∈ imp (bigOr (B :: rest')) (or A (bigOr (B :: rest'))) :: π := List.mem_cons_self
       have h2 : IsProof (or A (bigOr (B :: rest')) :: imp (bigOr (B :: rest')) (or A (bigOr (B :: rest'))) :: π) := IsProof.mp h1 hmem' hImp
       refine ⟨or A (bigOr (B :: rest')) :: imp (bigOr (B :: rest')) (or A (bigOr (B :: rest'))) :: π, ⟨h2, List.mem_cons_self⟩, ?_⟩
-      simp [proofSize, Formula.size, bigOr] at hsz ⊢
+      simp [proofSize, Formula.size] at hsz ⊢
       omega
+
+-- Compatibility with the original public name.
+alias OG.Sce1d54401c3dee768dfe9900c8ee0379 := OG.bigOrTailIntro
