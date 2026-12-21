@@ -1,0 +1,13 @@
+import PureKleeneFrege.Core
+import PureKleeneFrege.Weakening
+import PureKleeneFrege.DisjunctionIntro
+import PureKleeneFrege.OrIdempotence
+import PureKleeneFrege.BigOrTailIntro
+import PureKleeneFrege.BigOrMemIntro
+import PureKleeneFrege.BigAndConsIntro
+import PureKleeneFrege.OrComm
+import PureKleeneFrege.ExcludedMiddle
+import PureKleeneFrege.DeductionCore
+import PureKleeneFrege.ConjunctionStep
+import PureKleeneFrege.ListConjunction
+import PureKleeneFrege.DisjunctiveSyllogism

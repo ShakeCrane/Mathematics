@@ -1,0 +1,47 @@
+Lean 4.36.0 independent verification log (LEAN_PATH prebuilt Mathlib fc4f59e577fe)
+[BUILD] PureKleeneFrege.Core: OK
+[BUILD] PureKleeneFrege.Weakening: OK
+[BUILD] PureKleeneFrege.DisjunctionIntro: OK
+[BUILD] PureKleeneFrege.OrIdempotence: OK
+[BUILD] PureKleeneFrege.BigOrTailIntro: OK
+/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/BigOrTailIntro.lean:27:37: warning: This simp argument is unused:
+  bigOr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [proofSize, Formula.size] at hsz ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+[BUILD] PureKleeneFrege.BigOrMemIntro: OK
+[BUILD] PureKleeneFrege.BigAndConsIntro: OK
+[BUILD] PureKleeneFrege.OrComm: OK
+[BUILD] PureKleeneFrege.ExcludedMiddle: OK
+[BUILD] PureKleeneFrege.DeductionCore: OK
+[BUILD] PureKleeneFrege.ConjunctionStep: OK
+/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/ConjunctionStep.lean:67:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Z, W, ax]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[BUILD] PureKleeneFrege.ListConjunction: OK
+/mnt/data1t/Research/Docs/Mathematics/lean/PureKleeneFrege/ListConjunction.lean:67:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [Z, W, ax]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+[BUILD] PureKleeneFrege.DisjunctiveSyllogism: OK
+[BUILD] PureKleeneFrege: OK
+[AXIOM AUDIT] rc=0
+'OG.Sc4e3790a5e918053144767fc0ef84976' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.S74abfc031325be4f1a31948fbd998275' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.S71a355363dc031f5f46674e4b33795fc' depends on axioms: [propext, Quot.sound]
+'OG.Sce1d54401c3dee768dfe9900c8ee0379' depends on axioms: [propext, Quot.sound]
+'OG.S130079bea596fe2610f15fbb54119e08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.S50838eaed1ea5231b419fa338401aeb4' depends on axioms: [propext, Quot.sound]
+'OG.Sb574e96485621dc7005e8d0dab4ed997' depends on axioms: [propext, Quot.sound]
+'OG.Slem_placeholder' depends on axioms: [propext, Quot.sound]
+'OG.Sfd688731e2a1e14f8034b9351fde4bed' depends on axioms: [propext, Quot.sound]
+'OG.Sd0f7762642723c5cae7208c805f54f6d' depends on axioms: [propext, Quot.sound]
+'OG.S940b6d245a0b968274e863c968e49d11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OG.S5bbf4535694ee0a13627b483c1036d19' depends on axioms: [propext, Quot.sound]
