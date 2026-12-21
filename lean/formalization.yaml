@@ -26,7 +26,7 @@ manuscripts:
     family: '002'
     status: auxiliary_only
     file: auxiliary/Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026/AutocorrelationAndShiftVariance.lean
-  - manuscript: Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems-December-21-2026
+  - manuscript: Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4-December-21-2026
     family: '006'
     status: full_top_line
     library: PureKleeneFrege

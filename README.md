@@ -24,7 +24,7 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 - [Lean 4 proof library](lean/README.md)
 - [Submission package — Family 002 (Goldbach Singular Series)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md)
 - [Submission package — Family 004 (Critical-Scale Square Energy)](submission/Critical-Scale-Additive-Energy-of-Squares/submission-guide.md)
-- [Submission package — Family 006 (Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4)](submission/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems/submission-guide.md)
+- [Submission package — Family 006 (Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4)](submission/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4/submission-guide.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md)
 
 Cite a specific manuscript and version using the citation information in its directory. Repository-level citation metadata is provided in [CITATION.cff](CITATION.cff).

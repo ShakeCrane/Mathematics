@@ -8,7 +8,7 @@ fangshaoxun@westlake.edu.cn
 
 A list-based calculus charges for every formula occurrence. A 29-line excluded-middle derivation costs exactly 183|A| + 315. The other compositional budgets are upper bounds. The library also proves semantic soundness and a lower bound given by the target formula size.
 
-[PDF](article.pdf) · [LaTeX](build/source/main.tex) · [Citation](citation.bib) · [Verification](support/verification.md) · [Package](../../submission/Exact-Symbol-Size-Bounds-for-Pure-Kleene-Frege-Proof-Systems/submission-guide.md)
+[PDF](article.pdf) · [LaTeX](build/source/main.tex) · [Citation](citation.bib) · [Verification](support/verification.md) · [Package](../../submission/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4/submission-guide.md)
 
 Run `python3 support/experiment.py --lean` here. The directory retains its original name for stable links.
 
