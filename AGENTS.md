@@ -1,7 +1,7 @@
 # AGENTS.md — Mathematics-Goldbach 仓库治理规范
 
 **适用范围：** 本文件适用于 `Mathematics-Goldbach` 仓库的所有 Agent、协作者和自动化流程。
-**生效日期：** 2026-12-09
+**生效日期：** 2026-12-09（最近修订：2026-12-23）
 **规范目标：** 从 `CGandGameEngineLearner/goldbach-proofs` 开源数学猜想协作平台中严格“淘金”，筛选、去重、核验并整理具备独立学术价值、未与 `ShakeCrane/Mathematics` 或外部已公开论文/预印本重合的原创数学成果，形成 **Paper + Lean 4 (`TOP_LINE_COMPLETE`) + Reproducible Experiments + Prior-Art Evidence + Verification Record** 的可审计预印本仓库。
 
 ---
@@ -35,7 +35,25 @@
 ## 2. 溯源、许可与归属规范
 
 1. 所有源自 `CGandGameEngineLearner/goldbach-proofs`（Apache-2.0）的 Lean 证明与命题，必须在论文 `README.md`、`support/verification.md` 与 `main.tex` 的 Provenance / Acknowledgments 中写明上游任务 ID、模块名及开源归属（如源文件中注明具体社区贡献者与 PR，须如实保留）。
-2. 主仓库默认作者署名遵循主分支规范 `Shaoxun Fang and AI Assistant`；本分支（`goldbach-proof-society`）中源自上游 `CGandGameEngineLearner/goldbach-proofs` 的社区共创论文采用社区集体署名 `Goldbach-proof-society`（清晰保留上游仓库来源、任务 ID、Apache-2.0 溯源及源码中注明的具体个人贡献者与 PR 致谢）；若向外部平台投稿，须由用户最终确认署名、社区致谢及许可方式。
+2. **作者署名规范（社区合作两级署名，参照 `alphaXiv:2611.38910` 体例）：**
+   - **后续新增稿件（自 Family 007 起）默认署名格式：** 采用“个人通讯作者 + 社区集体署名 + 平台链接”结构：
+     - 个人作者行：`Shaoxun Fang`（上标 `1,*`）
+     - 社区集体署名行：`Contributors from the Goldbach Open Conjecture Platform`
+     - 平台链接行：`https://www.goldbach.tech/`
+     - 单位与通讯作者注脚：`^1 Westlake University, fangshaoxun@westlake.edu.cn`；`^* Corresponding author`
+     - 推荐 LaTeX 作者块模板：
+       ```latex
+       \author{%
+         Shaoxun Fang$^{1,*}$\\[0.5em]
+         Contributors from the Goldbach Open Conjecture Platform\\[0.25em]
+         \texttt{\url{https://www.goldbach.tech/}}\\[0.75em]
+         \small $^{1}$Westlake University, \texttt{fangshaoxun@westlake.edu.cn}\\
+         \small $^{*}$Corresponding author
+       }
+       ```
+     - 对应元数据（`pdfauthor`、`README.md`、`submission/metadata.md`）统一写作 `Shaoxun Fang, Contributors from the Goldbach Open Conjecture Platform`；BibTeX `author` 字段写作 `Shaoxun Fang and {Contributors from the Goldbach Open Conjecture Platform}`。
+   - **上游原作者归属边界：** 上游论文或 Lean 源码的原作者及社区个人贡献者，未经本人明确同意不得直接列为论文合著者；必须在论文 `Provenance / Acknowledgments`、`support/verification.md`、目录/分支 `NOTICE` 中显式标注原作者姓名、仓库及提交哈希、任务 ID、PR 与许可边界。
+   - **存量稿件兼容性：** 截至 2026-12-23 已归档的既有六篇稿件（Families 001–006，v1.1）保留其历史社区集体署名 `Goldbach-proof-society`（其中 Families 001–005 已在 alphaXiv 公开），不作追溯改写。主仓库 `main` 分支的原创研究继续遵循主分支独立署名规范。任何对外平台投稿前，均须由用户最终确认署名、社区致谢及许可方式。
 3. 仓库级许可遵循根目录 `LICENSE`（代码/Lean 证明采用 `LICENSE-APACHE`，原创论述与文档采用 `LICENSE-CC-BY-4.0`），本分支社区来源内容严格适用 `LICENSE` 第 3 条例外及本分支 `NOTICE`（保留上游 Apache-2.0 版权与贡献者署名）。未经用户明确批准，不得代表用户执行外部平台投稿或在外部平台选择不可撤销的发布许可。
 
 ## 3. Lean 4 形式化硬性标准
