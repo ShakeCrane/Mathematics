@@ -1,0 +1,14 @@
+python3 experiment.py | CPython 3.12.3
+1 <= n <= 99, n <= m <= 10000, neither ends in 0: {2: 8, 32: 1, 72: 1}
+Counts are per denominator; absence in this box is inconclusive.
+Sub-unit check (m < n with leading 0., 2 <= n <= 99): 0 solutions.
+Long division: all 10n edges, zero total defect, n=2..99.
+Smallest solution for n=24: 25011/24 = 1042.125
+z=44039625, nz=1056951000, defect=(2, -1, -1, -2, 1, 0, 0, 0, 0)
+L=10: 2410569510003/24 = 100440396250.125
+All ten digit counts, length and integer identity checked for L=10..40 (L=9 fails by carry overflow).
+Book: gaps 1,9/8,...,2; neighbours on [-2,4] in steps of 1/8;
+      7 edges at t=2+10^(-j), j=0..8, and t=7.
+Residual bound attained in 156 cases: sizes 0..3, differences -2..2, tests -2,0,2 (plus empty-set M=-2).
+Mixture identities: j=1..100, counts j+1,j and means 1/j,-1/j.
+PASS: finite checks only.

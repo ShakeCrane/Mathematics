@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite the specific manuscript version using the BibTeX in its directory (the five preprints on this branch are authored collectively by Goldbach-proof-society)."
+message: "Please cite the specific manuscript version using the BibTeX in its directory (the six preprints on this branch are authored collectively by Goldbach-proof-society)."
 title: Mathematics — AI-assisted research manuscript collection (goldbach-proof-society branch)
 authors:
   - family-names: Fang
     given-names: Shaoxun
   - name: AI Assistant
-version: 1.1.0
-date-released: 2026-12-09
+version: 1.2.0
+date-released: 2026-12-23
 repository-code: https://github.com/ShakeCrane/Mathematics

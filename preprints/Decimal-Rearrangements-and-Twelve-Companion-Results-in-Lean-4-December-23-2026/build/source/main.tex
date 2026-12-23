@@ -1,0 +1,718 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,microtype,xurl}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Decimal Rearrangements and Twelve Companion Results in Lean 4},pdfauthor={Goldbach-proof-society}}
+
+\emergencystretch=2em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Dg}{\mathcal D}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\dd}{\ell}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\nr}[2]{\href{https://github.com/GFRIEND-Eunha-Yuju/Some-conjectures/tree/846b13f23c0eaf4ed5303e6f6726056718a91dfd/#1}{\emph{#2}}}
+
+\title{Decimal Rearrangements and Twelve Companion Results in Lean 4}
+\author{Goldbach-proof-society\thanks{Community-authored expository and formalization manuscript compiled from verified results of the open Apache-2.0 repository \nolinkurl{https://github.com/CGandGameEngineLearner/goldbach-proofs} (Center Manuscripts desk), with upstream mathematical and formal sources credited to Ziyu Neroli, Our Proof Project (Nero Ziyu Li and Zihao Shen), and Taoyu Zhu.}}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\textbf{Preprint, version 1.1 (\texttt{TOP\_LINE\_COMPLETE}, Lean~4.36.0 kernel-verified).}\\
+All thirteen statements are completely formalized in Lean~4.36.0 with Mathlib (\texttt{fc4f59e5}) and verified against standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry}.
+\end{center}
+
+\begin{abstract}
+For which denominators $n$ can one rearrange the digits of $m$ and $n$
+to write the terminating decimal for $m/n\ge 1$ for infinitely many $m$?
+We explain Neroli's criterion for numbers with nonzero last digit. Long
+division turns the differences of digit counts into a group, and two
+decimal carries determine the quotient group. We give explicit blocks
+for $n=24$. Twelve companion results concern parity, distance graphs,
+finite tests and limits, polynomial differentiation and partial recursive
+search. We match the thirteen statements to Lean 4 proofs from the
+Goldbach Proofs collection and specify which hypotheses the surrounding
+problems must supply.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} 11A63, 05C15, 05C05, 68V20.\\
+\textbf{Keywords:} decimal expansion, digit rearrangement, distance graph, unlabelled trees, formal verification, Lean~4.
+
+\section{Introduction}
+
+The identity $5/2=2.5$ hides a choice. If a common factor divides the
+numerator and denominator, do we cancel it before counting digits? Here we
+count the digits of the \emph{given} pair. For example, a quotient with
+denominator $24$ can terminate only if the numerator cancels the factor
+$3$. That cancellation must still leave room in the answer for the digits
+$2$ and $4$ of the original denominator.
+
+Janous asked for infinitely many pairs exhibiting the rearrangement
+\cite{Janous}. Israel constructed families for $2$ and $5$, gave a
+congruence obstruction, and proposed the case of odd powers of two
+\cite{Israel}. Building on multigraph methods for digit permutations
+\cite{Holt}, Neroli's Theorem~3.1 \cite{Digits} gives a criterion for
+\emph{each fixed denominator}. Our first aim is to explain how its proof
+works at the level of the existing formalization. The nucleus is a short
+calculation: a function additive on decimal blocks and on base-$n$
+blocks has very little freedom at the transitions $9\to10$ and $19\to20$.
+
+The other results illustrate a second issue with reading formal statements:
+what exactly is supplied by a hypothesis? In the book graph one must keep
+nonadjacent vertices distinct even though their distances are unrestricted.
+In a mixture the convergence of the mean does not give the convergence of
+either component without a comparison. In an unbounded search a promise
+of success need not come with a test for the promise itself.
+
+\subsection*{Scope and sources}
+This is an expository collection of thirteen proofs selected from the
+\emph{Center Manuscripts} tasks of Goldbach Proofs \cite{Platform}.
+All thirteen formal statements originate from those platform tasks,
+extracted from seven source preprints by Neroli
+\cite{Pyramid,Book,Polytope,Digits,Trees}, Our Proof Project, Li and Shen
+\cite{Mass}, and Zhu \cite{Zhu}. In particular, the number-theoretic
+classification (Theorem~\ref{thm:frac}) and the three-page book
+counterexample (Theorem~\ref{thm:book}) are prior results of Neroli \cite{Book,Digits}, while the eleven companion propositions isolate
+elementary or auxiliary steps from the parent manuscripts. The long proof
+in the accompanying code incorporates Neroli's eleven-file Lean
+development \cite{Digits}; its separate upstream repository carries no
+explicit open-source license file, and the provenance boundary is recorded
+in the repository \code{NOTICE} and verification notes. We give an
+independent presentation, an explicit numerical certificate and minimal
+solution check for $n=24$, and a crosswalk from the arguments to the exact
+checked statements. We make no priority claim for the theorems.
+Section~\ref{sec:map} gives the correspondence, including the version of
+the search proof. Throughout, $\N$ contains zero.
+
+\section{Rearranging the digits of a fraction}\label{sec:frac}
+
+For $x\in\N$ let $\Dg(x)$ denote its multiset of decimal digits, with
+$\Dg(0)$ empty, and write $\dd(x)=|\Dg(x)|$. Fix $n>0$ with $10\nmid n$.
+A solution is an $m>0$ with $10\nmid m$ for which there exist $X,k\in\N$
+satisfying
+\begin{equation}\label{eq:sol}
+  X\ge 10^k,\qquad 10\nmid X,\qquad nX=m10^k,\qquad
+  \Dg(X)=\Dg(m)\uplus\Dg(n).
+\end{equation}
+Here $\uplus$ adds multiplicities. Deleting the decimal point from the
+terminating expansion of $m/n$ gives $X$. The first two conditions
+exclude a quotient below one (since $nX=m10^k$ and $X\ge 10^k$ force
+$m\ge n$) and artificial terminal zeros. Neroli's paper \cite{Digits}
+also allows quotients below one, retaining the leading zero before the
+decimal point; for fixed $n$ there are at most $n-1$ positive integers
+$m<n$, so allowing $m<n$ changes the solution set by only finitely many
+elements and yields the same infinitude criterion. We state precisely the
+predicate \eqref{eq:sol} used in the Lean file.
+
+\begin{theorem}[Decimal criterion, after Neroli]\label{thm:frac}
+Let $d=\dd(n)$. The set of solutions $m$ is infinite if and only if
+\begin{equation}\label{eq:good}
+  n\not\equiv1\pmod 3 \qquad\text{and}\qquad
+  \bigl(2^{2d-1}\mid n\ \text{ or }\ 5^{2d-1}\mid n\bigr).
+\end{equation}
+\end{theorem}
+
+\subsection{What a single solution forces}
+Assume that at least one solution $m$ satisfies \eqref{eq:sol}.
+A decimal integer is congruent to its digit sum modulo $3$ (since
+$10\equiv1\pmod 3$). Thus $X\equiv m+n\pmod 3$ from the multiset equality
+and $nX=m10^k\equiv m\pmod 3$. If $n\equiv1\pmod 3$, these congruences
+would give $m\equiv m+1\pmod 3$, a contradiction. Write $h=\dd(m)$. Since
+$n>0$, $X\ge 10^k\ge 1$, and $\dd(X)=h+d$, we have $n\ge 10^{d-1}$,
+$X\ge 10^{h+d-1}$, and $m<10^h$, so
+\[
+  10^{h+2d-2}\le nX=m10^k<10^{h+k},
+\]
+which forces $k\ge2d-1$. Since $10\nmid X$, at least one prime
+$p\in\{2,5\}$ does not divide $X$. As $p^k\mid 10^k\mid m10^k=nX$,
+coprimality yields $p^k\mid n$ and therefore $p^{2d-1}\mid n$. This proves
+necessity. Note that under \eqref{eq:sol} even a single solution already
+forces \eqref{eq:good}, so existence of one solution is equivalent to
+existence of infinitely many.
+
+Suppose henceforth that \eqref{eq:good} holds. Then $n>1$ (as $n=1$
+violates $n\not\equiv1\pmod 3$). Either $n$ is even and $5\nmid n$, or
+$n=5$. Indeed, $5^{2d-1}\ge10^d$ for $d\ge2$: the first comparison is
+$125\ge100$, and each step multiplies the two sides by $25$ and $10$,
+respectively, contradicting $n<10^d$ whenever $5^{2d-1}\mid n$. For $d=1$
+the only positive one-digit multiple of $5$ is $5$, and $10\nmid n$ rules
+out $2\mid n$ and $5\mid n$ simultaneously.
+
+\subsection{The long-division graph}
+As in Holt's multigraph treatment of digit-permuted multiples
+\cite[Theorem~7]{Holt}, long division organizes digit discrepancies as
+walks on a balanced directed multigraph. Let $F(x)\in\Z^9$ count
+occurrences of digits $1,\ldots,9$ in $x$. Omitting the zero coordinate
+makes padding harmless:
+\begin{equation}\label{eq:block}
+ F(x10^s+y)=F(x)+F(y)\quad (0\le y<10^s).
+\end{equation}
+For $x>0$ the length on the left is $\dd(x)+s$. We shall control these
+lengths separately. Write
+\[
+  \Delta(z)=F(nz)-F(z),\qquad H=\{\Delta(z):z\in\N\}.
+\]
+One cannot assume that an integer linear combination of defects is a
+single defect. This is precisely where the graph enters.
+
+\begin{lemma}[Realizing negatives]\label{lem:inv}
+The set $H$ is a subgroup of $\Z^9$.
+\end{lemma}
+\begin{proof}
+We have $\Delta(0)=0$. If both $y$ and $ny$ are below $10^s$, then
+\eqref{eq:block} gives $\Delta(x10^s+y)=\Delta(x)+\Delta(y)$, so $H$ is
+closed under addition. For inverses, take vertices $0,\ldots,n-1$. Index
+the edges by $e=0,\ldots,10n-1$ and write
+\begin{equation}\label{eq:edge}
+  e=10r+a=nb+s,\qquad 0\le a,b<10,\quad 0\le r,s<n.
+\end{equation}
+The edge runs from $r$ to $s$, reads $a$, writes $b$, and has weight
+$F(a)-F(b)$. Each pair $(r,a)$ occurs once, as does each pair $(b,s)$.
+Thus every vertex has ten incoming and ten outgoing edges, and the sum
+of all weights vanishes. Every vertex $s$ can be reached from $0$ by
+reading the decimal digits of $s$ itself: its successive decimal prefixes
+remain below $n$, so each step outputs $0$ and advances from one prefix to
+the next.
+
+We construct a closed Euler tour starting at $0$. Beginning at $0$, follow
+unused outgoing edges until stranded; because every vertex has equal
+in-degree and out-degree, the walk must close at $0$. Suppose unused edges
+remain, and let $R$ be the set of vertices already visited ($0\in R$).
+Pick any unused edge with tail $u$. If $u\in R$, then $u$ already has an
+unused outgoing edge. Otherwise follow a directed path from $0$ to $u$;
+the first edge of this path leaving $R$ cannot have been used (every used
+edge from a vertex in $R$ stays in $R$), so its tail lies in $R$ and has
+an unused outgoing edge. Since the unused subgraph is itself balanced at
+every vertex, tracing unused edges from that vertex closes a walk that we
+splice into our tour. Repeating until no unused edges remain yields a
+closed Euler tour of total weight $0$. Cyclically rotating this tour so
+that any specified edge $r\to s$ comes first and deleting that edge gives
+a walk $s\to r$ of the opposite weight.
+
+A walk starting at $0$, with input word $A$ and output word $B$
+(interpreted as integers), ends at the remainder $A-nB$. Indeed, one
+step replaces $A=nB+r$ by $10A+a=n(10B+b)+s$. By \eqref{eq:block} the
+accumulated weight is $F(A)-F(B)$, even with leading zeros. Thus every
+closed walk at $0$ satisfies $A=nB$ and has weight $\Delta(B)\in H$.
+Conversely, $\Delta(0)=0$ is realized by the empty walk, and for $z>0$
+reading the decimal digits of $A=nz$ from $0$ yields an output $B$ and a
+final remainder $r=nz-nB\in[0,n-1]$ divisible by $n$, forcing $r=0$ and
+$B=z$, so the walk closes at $0$ with weight $\Delta(z)$. Replacing the
+edges of such a walk in reverse order by their return walks produces a
+closed walk at $0$ of weight $-\Delta(z)$, as required.
+\end{proof}
+
+\subsection{Two compatible block rules}
+Let $f(x)$ be the class of $F(x)$ in $\Z^9/H$. For a positive integer
+$b$ write $\bb_b$ for the identity
+\[
+  f(by+j)=f(y)+f(j)\qquad(y\in\N,\ 0\le j<b).
+\]
+We know $f(0)=0$, $\bb_{10}$ (which iterates to
+$f(x10^s+y)=f(x)+f(y)$ for $0\le y<10^s$), and $f(ny)=f(y)$. We need the
+last relation with a nonzero remainder as well.
+
+\begin{lemma}[Filling a block]\label{lem:block}
+The function $f$ satisfies $\bb_n$.
+\end{lemma}
+\begin{proof}
+Fix $j<n$ and set $T=10^n>n$. Take
+$u=\lfloor jT/n\rfloor+1$, so $nu=jT+r$ with $1\le r\le n<T$.
+We also have $nu<(j+1)T\le nT$ and hence $u<T$. Apply $f(nz)=f(z)$
+to $z=u$ and $z=yT+u$, and split off the final $n$ decimal places:
+\[
+   f(u)=f(j)+f(r),\qquad
+   f(y)+f(u)=f(ny+j)+f(r).
+\]
+Cancellation gives the assertion.
+\end{proof}
+
+\begin{lemma}[Two carries]\label{lem:carry}
+Under \eqref{eq:good}, $f(x)=0$ for every $x\in\N$.
+\end{lemma}
+\begin{proof}
+Choose an even $b$ with $5\nmid b$ for which $\bb_b$ holds. Take
+$b=n$ if $n$ is even. For $n=5$ take $b=2$, since for $j\in\{0,1\}$ we
+have $5j<10$ and
+\[
+ f(2y+j)=f(5(2y+j))=f(10y+5j)=f(y)+f(5j)=f(y)+f(j).
+\]
+Writing a remainder modulo $b^2$ as $br+s$ with $r,s<b$ shows, by
+applying $\bb_b$ twice (and once at $y=0$ with $f(0)=0$ to reassemble
+$f(r)+f(s)=f(br+s)$), that $\bb_{b^2}$ holds. Three squarings give
+$\bb_q$ for $q=b^8$. Now $q\ge 2^8>20$ and $2q\equiv2\pmod{10}$, since
+$b$ ends in $2,4,6$ or $8$ and hence $b^8\equiv 6\pmod{10}$. Write
+$2q=10a+2$. Then
+\begin{equation}\label{eq:shift}
+ f(10a+2+j)=f(2)+f(j)\qquad(0\le j\le20).
+\end{equation}
+At $j=0$ this gives $f(a)=0$, and therefore
+\begin{equation}\label{eq:jump}
+ f(i+2)=f(2)+f(i)\qquad (0\le i\le7).
+\end{equation}
+
+The same shift removes a decimal carry in two different places.
+Subtract \eqref{eq:shift} at $j=10h+9$ from its value at $j=10h+10$,
+for $h=0,1$. The shifted numbers are $10(a+h+1)+1$ and
+$10(a+h+1)+2$. Their common prefix cancels. The unshifted difference
+therefore satisfies
+\[
+ f(h+1)-f(h)-f(9)=f(2)-f(1)\qquad(h=0,1).
+\]
+First $h=1$ gives $f(9)=0$; then $h=0$ gives $f(2)=2f(1)$.
+By \eqref{eq:jump}, $f(i)=if(1)$ for every digit $i$, in particular
+$9f(1)=0$. Consequently $10f(1)=f(1)$, so reading successive digits
+using $\bb_{10}$ gives $f(x)=xf(1)$ for all $x$. But $f(n)=f(1)$,
+so $(n-1)f(1)=0$ as well. Since $n\not\equiv1\pmod 3$, we have
+$3\nmid(n-1)$ and hence $\gcd(n-1,9)=1$; B\'ezout's identity gives
+$f(1)=0$.
+\end{proof}
+
+\subsection{Closing the decimal expansion}
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:frac}]
+Set $k=2d-1\ge 1$ and take $p\in\{2,5\}$ such that $n=p^k u$. Then $u>0$,
+$w=\dd(u)\ge 1$, and $v=(10/p)^k$ satisfies $nv=u10^k$,
+$v<10^k\le 10^{w+k}$, $10\nmid u$ and $10\nmid v$. Lemma~\ref{lem:carry}
+says that every $F(x)$ belongs to $H$. Since $H$ is a group, some
+$z\in\N$ satisfies
+\begin{equation}\label{eq:certificate}
+ F(nz)-F(z)=F(1)+F(v)-2F(n)-F(u).
+\end{equation}
+For any $L\in\N$ large enough that $z,nz<10^L$, take
+\begin{equation}\label{eq:pad}
+  m=(n10^L+nz)10^w+u,\qquad
+  X=(10^L+z)10^{w+k}+v.
+\end{equation}
+Then $nX=m10^k$, $X\ge 10^{w+k}\ge 10^k$, and the final digits of $m$ and
+$X$ are nonzero (since $w\ge 1$, $w+k\ge 2$, $10\nmid u$ and $10\nmid v$).
+Equations \eqref{eq:block} and \eqref{eq:certificate} give
+$F(X)=F(m)+F(n)$. For zeros, since $nz<10^L$, $u<10^w$, $z<10^L$ and
+$v<10^{w+k}$, we have $\dd(m)=d+L+w$ and therefore
+\[
+ \dd(X)=1+L+w+k=2d+L+w=\dd(m)+\dd(n).
+\]
+Subtracting the nine nonzero counts from the two lengths shows that the
+zero counts agree too. Thus \eqref{eq:sol} holds. Increasing $L$ strictly
+increases $m$, proving infinitude.
+\end{proof}
+
+\subsection{A certificate with two blocks}\label{sec:example}
+We now fill the two unspecified strings in Neroli's schematic example
+\cite[Fig.~1]{Digits}. For $n=24$ the parameters are $(k,u,v,w)=(3,3,125,1)$. One way to
+find $z$ is to tabulate defects and look up the complement of each entry
+in the target vector of \eqref{eq:certificate}. Only two rows are needed
+here. In the table $e_i$ denotes the $i$th unit vector.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$y$ & $24y$ & $F(24y)-F(y)$ \\
+\midrule
+$44$ & $1056$ & $e_1-2e_4+e_5+e_6$ \\
+$39625$ & $951000$ & $e_1-e_2-e_3-e_6$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Their sum is $2e_1-e_2-e_3-2e_4+e_5$, exactly the required defect. Use
+six places for the second row on both sides of the multiplication:
+\[
+ z=44\cdot10^6+39625=44039625,\qquad 24z=1056951000.
+\]
+At $L=10$, formula~\eqref{eq:pad} gives
+\[
+    \frac{2410569510003}{24}=100440396250.125.
+\]
+Each further increase of $L$ inserts a zero after the leading $24$ in the
+numerator and after the leading $1$ in the quotient; for this $z$ the
+threshold $L=10$ is sharp because $24z=1056951000\ge 10^9$ overflows at
+$L=9$. This construction also illustrates a limitation of small searches:
+among $1\le n\le99$, $n\le m\le10^4$ with nonzero last digits, direct
+enumeration finds eight pairs for $n=2$, one each for $32$ and $72$, and
+none for $24$ (the smallest solution for $n=24$ is in fact
+$25011/24=1042.125$, outside both the $m\le 10^4$ box and the padded
+template \eqref{eq:pad}).
+
+\subsection{A parity test for adjacent summands}
+The next local obstruction arises in Kenney and Guy's prime pyramids
+\cite{Guy,Pyramid}, where row $N$ is a permutation of $\{1,\ldots,N\}$
+starting at $1$ and ending at $N$ in which every pair of adjacent entries
+sums to a prime. In contrast to \eqref{eq:good}, it only tests a single
+pair, forcing adjacent entries to alternate in parity so that the
+underlying prime-sum graph is bipartite.
+
+\begin{proposition}\label{prop:parity}
+If $x,y\in\N$ are positive and distinct and $x+y$ is prime, then
+$x$ is even if and only if $y$ is odd.
+\end{proposition}
+\begin{proof}
+The smallest possible sum is $1+2=3$, so the prime cannot be $2$.
+Reducing $x+y\equiv1\pmod2$ gives the equivalence.
+\end{proof}
+
+\section{Finite graphs and distance levels}\label{sec:graphs}
+
+\subsection{The endpoint for three triangles}
+For $t\ge1$ a placement of a graph on the line is an injection of its
+vertices into $\R$ for which every edge has length in $[1,t]$. There is no
+length constraint on a nonedge. Eggleton, Erd\H{o}s and Skilton
+\cite[p.~91]{EES} asked whether a finite graph that embeds for every
+$t>d>1$ must also embed at $t=d$. Consider the book $K_{1,1,3}$: vertices
+$0,1$ form the spine, and each of $2,3,4$ is joined to both spine
+vertices. The obstruction at $t=2$ in \cite{Book} is a count of positions,
+not of allowed colors.
+
+\begin{proposition}[Common neighbours]\label{prop:common}
+Let $a,b\in\R$ with $1\le |a-b|\le2$. There exist $u,v\in\R$ such that
+every $z$ with $1\le |a-z|\le2$ and $1\le |b-z|\le2$ is either $u$ or $v$.
+\end{proposition}
+\begin{proof}
+Translate and reflect to set $a=0$, $b=s\in[1,2]$. Clearly $z\notin\{0,s\}$
+since $|a-z|\ge 1$ and $|b-z|\ge 1$. If $z<0$, then $z\le-1$ and
+$z\ge s-2$, possible only for $s=1$ and $z=-1$. Reflection about $s/2$
+gives the only possibility with $z>s$: $s=1$ and $z=2$. For $0<z<s$ we
+need $z\ge1$ and $s-z\ge1$, hence $s=2$ and $z=1$. Thus there are two
+positions at $s=1$, none for $1<s<2$, and just the midpoint at $s=2$. The
+witnesses $u,v$ need not be distinct or themselves admissible.
+\end{proof}
+
+\begin{theorem}[Three-page book, after Neroli]\label{thm:book}
+The book $K_{1,1,3}$ has no placement at $t=2$ and has a placement
+for every real $t>2$.
+\end{theorem}
+\begin{proof}
+At $2$, Proposition~\ref{prop:common} leaves at most two positions for
+three distinct vertices. For $t>2$ put
+$\varepsilon=\min\{(t-2)/2,1/2\}$. In vertex order take
+\begin{equation}\label{eq:book}
+   (0,1,-1,-1-\varepsilon,2).
+\end{equation}
+These positions are distinct. The spine has length $1$ and the three
+pairs of distances to its endpoints are $(1,2)$, $(1+\varepsilon,
+2+\varepsilon)$ and $(2,1)$. All lie in $[1,t]$.
+\end{proof}
+
+The injection matters: if coincident nonadjacent vertices were allowed,
+all three pages could use $-1$ with spine $(0,1)$ at the endpoint. The
+nondegeneracy convention in the line dilation problem of
+Milani\v c, Pisanski and \v Zitnik \cite{Dilation} excludes collapsed
+edges but allows that coincidence.
+
+\begin{proposition}[Reduction of a numerator]\label{prop:num}
+Let $p,q,a,b,n\in\N$, with $q,b,a>0$ and $\gcd(p,q)=1$. If
+$p/q=a/b$ in $\R$ and $a+2\le n$, then $p+2\le n$.
+\end{proposition}
+\begin{proof}
+Cross multiplication in $\R$ gives the integer equality $pb=qa$.
+Thus $p\mid qa$ and coprimality gives $p\mid a$. Since $a>0$, we have
+$p\le a$, and the bound follows.
+\end{proof}
+This is the arithmetic step one needs when a bound for a critical
+rational distance is first obtained in unreduced form \cite{Book}. It
+gives no graph-theoretic bound on $a$ by itself.
+
+\subsection{Coloring a join and selecting distances}
+In questions about large distances on a convex polytope
+\cite{ELV,Polytope}, two separate issues are the choice of distance levels
+and the chromatic number of a graph once its edges are known. Neither of
+the following facts requires a geometric realization.
+
+\begin{proposition}[Join coloring]\label{prop:join}
+Let $k,m\in\N$ and $m>0$. A simple graph on the disjoint union of a
+clique of size $2k+1$ and an independent set of size $m$, with all
+cross edges present, has chromatic number $2k+2$.
+\end{proposition}
+\begin{proof}
+One vertex of the independent set extends the clique to a clique of size
+$2k+2$, forcing that many colors. Conversely, give each vertex of the
+first part a different color and use one fresh color throughout the
+second part. This works also for $k=0$.
+\end{proof}
+
+\begin{proposition}[Largest distinct values]\label{prop:largest}
+Let $S\subseteq\R$ and let $D,E\subseteq S$ be finite and of equal size.
+For each $T\in\{D,E\}$ suppose that $x<y$ whenever $x\in S\setminus T$
+and $y\in T$. Then $D=E$.
+\end{proposition}
+\begin{proof}
+If the sets differ, equal finite cardinalities give both an
+$x\in D\setminus E$ and a $y\in E\setminus D$. Applying the hypothesis
+to $E$ gives $x<y$ and applying it to $D$ gives $y<x$.
+\end{proof}
+Thus ties between pairs realizing a distance have no bearing on selection
+from a \emph{set} of distances. Existence is separate: the open interval
+$(0,1)$ has no largest element.
+
+\section{From counts to tests and limits}\label{sec:limits}
+
+\subsection{Tree-parity transfer steps}
+A count of objects of each parity, a comparison of probability weights,
+and a limit for a conditional statistic are three distinct assertions. We
+isolate the transitions relevant to the unlabelled-tree parity problem
+\cite{Trees,Otter}. The sequences below are real, indexed by $n\in\N$,
+and limits are as $n\to\infty$. No enumeration of trees is assumed or
+proved here.
+
+\begin{proposition}[Parity fraction]\label{prop:ratio}
+If $O_n>0$ eventually and $E_n/O_n\to1$, then
+$E_n/(E_n+O_n)\to1/2$.
+\end{proposition}
+\begin{proof}
+Write $r_n=E_n/O_n$. Eventually $r_n+1>0$ and $O_n>0$, so that
+$E_n+O_n=O_n(r_n+1)\ne0$. On this tail the desired quotient is
+$r_n/(r_n+1)$. Continuity at $1$ gives the limit. The values at any
+early zero denominators are immaterial; Lean defines division by zero
+in $\R$ to give zero.
+\end{proof}
+
+\begin{proposition}[Residual test]\label{prop:residual}
+Let $s$ be a finite subset of a type $I$, let $p,q,f:I\to\R$, and let
+$M\in\R$. If $|f(i)|\le M$ for $i\in s$, then
+\begin{equation}\label{eq:tv}
+ \left|\sum_{i\in s} p(i)f(i)-\sum_{i\in s} q(i)f(i)\right|
+   \le M\sum_{i\in s}|p(i)-q(i)|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Bring the difference inside the sum. The triangle inequality bounds its
+absolute value by $\sum_{i\in s}|p(i)-q(i)|\,|f(i)|$; the multipliers of
+$|f(i)|$ are nonnegative. This also gives $0\le0$ when $s$ is empty (even
+if $M<0$).
+\end{proof}
+No normalization or sign condition on $p,q$ was used. For $M\ge0$ the
+test $f(i)=M\operatorname{sgn}(p(i)-q(i))$ attains the bound. In a
+comparison of conditional means one must still obtain the small residual
+on the right of \eqref{eq:tv}.
+
+\begin{proposition}[Conditional tests]\label{prop:cond}
+Suppose $p_n\to1/2$, $A_n=p_nE_n+(1-p_n)O_n\to L$ and $E_n-O_n\to0$.
+Then $E_n\to L$ and $O_n\to L$.
+\end{proposition}
+\begin{proof}
+With $d_n=E_n-O_n$, use the exact identities
+\[
+  E_n=A_n+(1-p_n)d_n,\qquad O_n=A_n-p_nd_n.
+\]
+The correction terms tend to zero by the product rule for limits.
+\end{proof}
+The algebraic proof requires only that $p_n$ be bounded (in particular,
+convergent to any finite limit); the specific assumption $p_n\to 1/2$
+reflects the balanced-parity task statement. Here $E_n,O_n$ can denote
+\emph{means}, whereas in Proposition~\ref{prop:ratio} they can denote
+\emph{counts}. For example, counts $n+1,n$ give $p_n=(n+1)/(2n+1)$; means
+$1/n,-1/n$ at $n\ge1$ then give $A_n=1/(n(2n+1))$. If instead $p_n=1/2$
+and the means are $1,-1$, the mixture is identically zero but neither mean
+tends to zero.
+
+\subsection{A one-sided estimate}
+The following statement records the final order comparison in an estimate
+of a normalized mass \cite{Mass}. It isolates exactly where positivity is
+needed.
+
+\begin{proposition}[Positive mass]\label{prop:mass}
+Let $a,b,c,d,A,B,C,D,W,V\in\R$. Assume $V>0$, $a-b-c-d>0$,
+$a\le A$, $B\le b$, $C\le c$, $D\le d$, and $A-B-C-D\le W/V$.
+Then $W>0$.
+\end{proposition}
+\begin{proof}
+We have $0<a-b-c-d\le A-B-C-D\le W/V$. Multiplying by $V>0$ proves
+the assertion.
+\end{proof}
+The hypotheses include all the quantitative input. In particular, this
+comparison supplies no analytic estimates for primes.
+
+\section{A derivative and a search}\label{sec:alg}
+
+Two tasks drawn from the discussion of plane curves in \cite{Zhu} have
+particularly short statements once one removes the geometry. One
+concerns divisibility in a polynomial ring; the other concerns the
+logical form of a search under a promise.
+
+\begin{proposition}[A transverse derivative]\label{prop:poly}
+If $P\in\Q[X_0,X_1]$ is irreducible, then for some $i\in\{0,1\}$,
+$P\nmid\partial P/\partial X_i$.
+\end{proposition}
+\begin{proof}
+The polynomial is nonzero and not a unit. As every nonzero rational
+constant is a unit, its total degree $d$ is positive. If $P$ divided
+both partial derivatives, each nonzero derivative would have degree at
+least $d$ by additivity of total degree on nonzero products. But a
+nonzero derivative has degree at most $d-1$. Hence both derivatives
+would vanish. For any nonconstant monomial $X^\alpha$ choose $i$ with
+$\alpha_i>0$. Its coefficient $c_\alpha$ in $P$ contributes
+$\alpha_i c_\alpha$ to $X^{\alpha-e_i}$ in the $i$th derivative, and no
+other monomial contributes there. Characteristic zero forces
+$c_\alpha=0$. This would make $P$ constant, a contradiction.
+\end{proof}
+This divisibility statement does not assert that any given point of the
+curve is nonsingular.
+
+\begin{proposition}[Least successful search]\label{prop:search}
+Let $D\subseteq\N$ and let $T:\N^2\to\{\mathrm{false},\mathrm{true}\}$ be
+computable. Suppose that for each $x\in D$ there exists $n\in\N$ with
+$T(x,n)=\mathrm{true}$. There exists a partial recursive function
+$g:\N\rightharpoonup\N$ such that for every $x\in D$, $g(x)$ is defined
+and is the least such $n$.
+\end{proposition}
+\begin{proof}
+On input $x$ evaluate $T(x,0),T(x,1),\ldots$ in order and return the
+first successful index. Unbounded minimization of a computable Boolean
+predicate is partial recursive. Every individual test terminates. For
+$x\in D$ the set of successes is nonempty, and all tests before its least
+element return false. Hence the procedure reaches that element and returns
+it.
+\end{proof}
+The algorithm does not consult $D$. Its behavior outside $D$ is
+unspecified by the conclusion. In particular, the promise in the
+proposition is neither a test for membership in $D$ nor a proof that a
+particular collection of models is searchable in this way.
+
+\section{Correspondence with Lean}\label{sec:map}
+
+The accompanying \href{https://github.com/ShakeCrane/Mathematics/tree/goldbach-proof-society/lean/Conjectures/CenterManuscripts}{Lean sources} use Lean 4.36.0 and Mathlib at commit
+\code{fc4f59e577fe}. Prefix each name below with
+\code{Conjectures.CenterManuscripts.} to get the full declaration name.
+Each file imports Mathlib directly and preserves the exact accepted
+submission bytes (including nonfatal Lean 4.36.0 linter warnings). In
+particular, the book proof includes its own common-neighbour argument.
+
+\begin{center}\small\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Declaration and file stem & Catalogue status \\
+\midrule
+Thm.~\ref{thm:frac} & \code{FractionClassification} & Published (adapted from \cite{Digits}) \\
+Prop.~\ref{prop:parity} & \code{PyramidNeighbourParity} & Published \\
+\addlinespace[1.5pt]
+Prop.~\ref{prop:common} & \code{BookCommonNeighbours} & Published \\
+Thm.~\ref{thm:book} & \code{BookCriticalFailure} & Published \\
+Prop.~\ref{prop:num} & \code{CriticalNumeratorBound} & Published \\
+Prop.~\ref{prop:join} & \code{DistanceJoinColors} & Published \\
+Prop.~\ref{prop:largest} & \code{LargestDistinctUnique} & Published \\
+\addlinespace[1.5pt]
+Prop.~\ref{prop:ratio} & \code{TreeParityFraction} & Published \\
+Prop.~\ref{prop:residual} & \code{TreeResidualTestBound} & Published \\
+Prop.~\ref{prop:cond} & \code{TreeConditionalTest} & Published \\
+Prop.~\ref{prop:mass} & \code{GlobalCellMass} & Published \\
+\addlinespace[1.5pt]
+Prop.~\ref{prop:poly} & \code{EliminationTransverse} & Published \\
+Prop.~\ref{prop:search} & \code{MordellModelSearch} & Local verified alternative \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the \code{Israel} namespace of the proof adapted from \cite{Digits},
+the vector $F$ is an integer-valued function on $\N$, zero at $0$ and
+above $9$. The private proofs \code{euler\_inverse} and \code{graph\_inv}
+supply the inverse in Lemma~\ref{lem:inv}; \code{quotient\_step} and
+\code{diff\_zero} give Lemmas~\ref{lem:block} and~\ref{lem:carry}. The
+proof \code{suff} builds the final strings. For
+Proposition~\ref{prop:search}, \code{Nat.rfind} performs the search and
+\code{Partrec.rfind} justifies partial recursiveness. The supplied proof
+of that proposition is a separate verified submission for the same
+statement as the public catalogue entry.
+
+Each of the thirteen declarations depends only on propositional
+extensionality, classical choice and the quotient axiom. This check covers
+formal dependencies only; the examples, finite searches and literature
+comparisons are separate. Source revisions, digests, licensing boundaries
+and replay commands appear in \code{NOTICE} and the verification notes.
+
+
+\section*{Provenance, Acknowledgments, and Use of AI}
+This manuscript is authored collectively by \textbf{Goldbach-proof-society} and presents an expository synthesis and machine-checked correspondence for thirteen statements from the open Apache-2.0 repository \nolinkurl{CGandGameEngineLearner/goldbach-proofs} (Center Manuscripts desk; Zenodo project record \cite{Platform}). The underlying mathematical statements and upstream proof developments are credited to Ziyu Neroli \cite{Pyramid,Book,Polytope,Digits,Trees}, Our Proof Project / Nero Ziyu Li and Zihao Shen \cite{Mass}, and Taoyu Zhu \cite{Zhu}. As noted in the branch and directory \code{NOTICE} files, the separate upstream repository \nolinkurl{GFRIEND-Eunha-Yuju/Some-conjectures} (at commit \code{846b13f23c}) contains no explicit open-source \code{LICENSE} file; no ownership of the source manuscripts or upstream proofs is claimed here.
+
+We thank the authors of the source manuscripts, the Goldbach Proofs contributors, and the Lean and Mathlib communities. Generative AI tools were used under human review to prepare the exposition, relate the proofs to the source literature, write and run the numerical checks, and integrate and audit the Lean files.
+
+\begin{thebibliography}{99}
+
+\bibitem{EES}
+R.~B. Eggleton, P.~Erd\H{o}s and D.~K. Skilton,
+\href{https://doi.org/10.1016/0095-8956(85)90039-5}{\emph{Colouring the real line}},
+J. Combin. Theory Ser. B \textbf{39} (1985), no.~1, 86--100.
+
+\bibitem{ELV}
+P.~Erd\H{o}s, L.~Lov\'asz and K.~Vesztergombi,
+\href{https://doi.org/10.1007/BF02187746}{\emph{On the graph of large distances}},
+Discrete Comput. Geom. \textbf{4} (1989), 541--549.
+
+\bibitem{Platform}
+Goldbach Proofs Contributors,
+\href{https://doi.org/10.5281/zenodo.25247742}{\emph{Goldbach Proofs: Open
+Conjecture Platform}}, 2026, project record. See the
+\href{https://www.goldbach.tech/problems/center-manuscripts/}{Center
+Manuscripts} collection and the revisions listed in the verification notes.
+
+\bibitem{Guy}
+R.~K. Guy,
+\emph{Prime pyramids},
+Crux Math. \textbf{19} (1993), no.~4, 97--99.
+
+\bibitem{Holt}
+B.~V. Holt,
+\href{https://arxiv.org/abs/2505.11414}{\emph{A multigraph characterization of permutiple strings}},
+Integers \textbf{25} (2025), \#A111.
+
+\bibitem{Israel}
+R.~B. Israel,
+\href{https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v17n09_Nov.pdf\#page=30}{Solution I to Problem 1575},
+\emph{Crux Math.} \textbf{17} (1991), no.~9, 283--284.
+
+\bibitem{Janous}
+W.~Janous,
+\href{https://cms.math.ca/wp-content/uploads/crux-pdfs/Crux_v16n08_Oct.pdf\#page=19}{Problem 1575},
+\emph{Crux Math.} \textbf{16} (1990), no.~8, 240.
+
+\bibitem{Dilation}
+M.~Milani\v c, T.~Pisanski and A.~\v Zitnik,
+\href{https://doi.org/10.1007/s00605-013-0482-5}{\emph{Dilation coefficient,
+plane-width, and resolution coefficient of graphs}}, Monatsh. Math.
+\textbf{170} (2013), no.~2, 179--193.
+
+\bibitem{Pyramid}
+Z.~Neroli, \nr{Counting\%20prime\%20pyramids}{Counting prime pyramids},
+preprint and Lean sources, December 2026.
+
+\bibitem{Book}
+Z.~Neroli, \nr{Embedding\%20finite\%20graphs\%20in\%20the\%20real\%20line\%20at\%20the\%20critical\%20distance}{Erdos problem: Embedding finite graphs in the real line at the critical distance},
+preprint and Lean sources, December 2026.
+
+\bibitem{Polytope}
+Z.~Neroli, \nr{Large\%20distances\%20on\%20the\%20vertices\%20of\%20a\%20convex\%20polytope}{Erdos problem: Large distances on the vertices of a convex polytope},
+preprint and Lean sources, December 2026.
+
+\bibitem{Digits}
+Z.~Neroli, \nr{Rearranging\%20the\%20digits\%20of\%20a\%20fraction}{Rearranging the digits of a fraction},
+preprint and Lean sources, December 2026.
+
+\bibitem{Trees}
+Z.~Neroli, \nr{The\%20parity\%20of\%20the\%20diameter\%20of\%20unlabelled\%20trees}{The parity of the diameter of unlabelled trees},
+preprint and Lean sources, December 2026.
+
+\bibitem{Otter}
+R.~Otter,
+\href{https://doi.org/10.2307/1969046}{\emph{The number of trees}},
+Ann. of Math. (2) \textbf{49} (1948), no.~3, 583--599.
+
+\bibitem{Mass}
+Our Proof Project, N.~Z. Li and Z.~Shen,
+\href{https://doi.org/10.5281/zenodo.24603388}{\emph{The global $1+2$
+Goldbach conjecture}}, 2026. See also the
+\href{https://github.com/GFRIEND-Eunha-Yuju/1-plus-2/tree/75ae2d9415e1b3479328a7c26cc2467e7490e041}{partial Lean sources for Section~4}.
+
+\bibitem{Zhu}
+T.~Zhu,
+\href{https://github.com/GFRIEND-Eunha-Yuju/deciding-rational-points-on-plane-curves/tree/6a1c1f1dbf69c4b209b966d2b3084c17f9f03487}{\emph{Hilbert's Tenth Problem in Two Variables over the Rationals}},
+preprint, version 7.2, 20 December 2026.
+
+\end{thebibliography}
+\end{document}

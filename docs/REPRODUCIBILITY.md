@@ -1,6 +1,6 @@
 # Reproducibility
 
-The repository includes authoritative LaTeX sources, compiled PDFs, independent Python checks, and complete top-line Lean 4.36.0 proofs for all five manuscripts.
+The repository includes authoritative LaTeX sources, compiled PDFs, independent Python checks, and complete top-line Lean 4.36.0 proofs for all six manuscripts.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ The Lean toolchain and Mathlib revision are pinned under `lean/`. Do not run `la
 python3 tools/verify.py --lean
 ```
 
-The checker compiles all twelve Lean 4 proof files (covering every top-line theorem of all five manuscripts), verifies zero `sorry`/`sorryAx`, and audits `#print axioms` to confirm only `{propext, Classical.choice, Quot.sound}` appear.
+The checker compiles all twelve `lean/auxiliary/` proof files (Families 001–005) and builds the full `Conjectures.CenterManuscripts` library (Family 006, 13 byte-identical accepted proof files plus `StatementCheck.lean` and `AxiomAudit.lean`), scans for forbidden proof shortcuts (`sorry`, `admit`, `sorryAx`, `native_decide`, `axiom`, `opaque`, `unsafe`, `partial`, `implemented_by`, `extern`), checks frozen task types, and audits `#print axioms` to confirm only `{propext, Classical.choice, Quot.sound}` appear.
 
 ## PDF sources
 

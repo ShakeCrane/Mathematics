@@ -1,0 +1,15 @@
+import Conjectures.CenterManuscripts
+
+#print axioms Conjectures.CenterManuscripts.FractionClassification
+#print axioms Conjectures.CenterManuscripts.PyramidNeighbourParity
+#print axioms Conjectures.CenterManuscripts.BookCommonNeighbours
+#print axioms Conjectures.CenterManuscripts.BookCriticalFailure
+#print axioms Conjectures.CenterManuscripts.CriticalNumeratorBound
+#print axioms Conjectures.CenterManuscripts.DistanceJoinColors
+#print axioms Conjectures.CenterManuscripts.LargestDistinctUnique
+#print axioms Conjectures.CenterManuscripts.TreeParityFraction
+#print axioms Conjectures.CenterManuscripts.TreeResidualTestBound
+#print axioms Conjectures.CenterManuscripts.TreeConditionalTest
+#print axioms Conjectures.CenterManuscripts.GlobalCellMass
+#print axioms Conjectures.CenterManuscripts.EliminationTransverse
+#print axioms Conjectures.CenterManuscripts.MordellModelSearch

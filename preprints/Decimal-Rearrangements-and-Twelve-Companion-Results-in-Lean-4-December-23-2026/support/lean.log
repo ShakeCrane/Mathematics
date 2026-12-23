@@ -1,0 +1,864 @@
+$ (cd lean && lake build Conjectures.CenterManuscripts)
+⚠ [18250/18277] Built Conjectures.CenterManuscripts.LargestDistinctUnique (9.6s)
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean:10:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean:14:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18251/18277] Built Conjectures.CenterManuscripts.TreeParityFraction (9.6s)
+warning: Conjectures/CenterManuscripts/TreeParityFraction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18277] Ran Conjectures.CenterManuscripts.LargestDistinctUnique:irArts
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18277] Ran Conjectures.CenterManuscripts.TreeParityFraction:irArts
+warning: Conjectures/CenterManuscripts/TreeParityFraction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18277] Built Conjectures.CenterManuscripts.MordellModelSearch (9.8s)
+warning: Conjectures/CenterManuscripts/MordellModelSearch.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18277] Ran Conjectures.CenterManuscripts.MordellModelSearch:irArts
+warning: Conjectures/CenterManuscripts/MordellModelSearch.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18277] Built Conjectures.CenterManuscripts.GlobalCellMass (9.9s)
+warning: Conjectures/CenterManuscripts/GlobalCellMass.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18277] Ran Conjectures.CenterManuscripts.GlobalCellMass:irArts
+warning: Conjectures/CenterManuscripts/GlobalCellMass.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18277] Built Conjectures.CenterManuscripts.TreeResidualTestBound (10s)
+warning: Conjectures/CenterManuscripts/TreeResidualTestBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18277] Ran Conjectures.CenterManuscripts.TreeResidualTestBound:irArts
+warning: Conjectures/CenterManuscripts/TreeResidualTestBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18277] Built Conjectures.CenterManuscripts.TreeConditionalTest (10s)
+warning: Conjectures/CenterManuscripts/TreeConditionalTest.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18277] Ran Conjectures.CenterManuscripts.TreeConditionalTest:irArts
+warning: Conjectures/CenterManuscripts/TreeConditionalTest.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18277] Built Conjectures.CenterManuscripts.DistanceJoinColors (10s)
+warning: Conjectures/CenterManuscripts/DistanceJoinColors.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18277] Ran Conjectures.CenterManuscripts.DistanceJoinColors:irArts
+warning: Conjectures/CenterManuscripts/DistanceJoinColors.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18277] Built Conjectures.CenterManuscripts.CriticalNumeratorBound (10s)
+warning: Conjectures/CenterManuscripts/CriticalNumeratorBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18277] Ran Conjectures.CenterManuscripts.CriticalNumeratorBound:irArts
+warning: Conjectures/CenterManuscripts/CriticalNumeratorBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18277] Built Conjectures.CenterManuscripts.PyramidNeighbourParity (8.0s)
+warning: Conjectures/CenterManuscripts/PyramidNeighbourParity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18267/18277] Ran Conjectures.CenterManuscripts.PyramidNeighbourParity:irArts
+warning: Conjectures/CenterManuscripts/PyramidNeighbourParity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18268/18277] Built Conjectures.CenterManuscripts.BookCommonNeighbours (9.9s)
+warning: Conjectures/CenterManuscripts/BookCommonNeighbours.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18269/18277] Ran Conjectures.CenterManuscripts.BookCommonNeighbours:irArts
+warning: Conjectures/CenterManuscripts/BookCommonNeighbours.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18270/18277] Built Conjectures.CenterManuscripts.EliminationTransverse (10s)
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean:8:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean:44:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18271/18277] Ran Conjectures.CenterManuscripts.EliminationTransverse:irArts
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18277] Built Conjectures.CenterManuscripts.FractionClassification (13s)
+warning: Conjectures/CenterManuscripts/FractionClassification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:24:21: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:25:12: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:25:32: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.count_cons, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:224:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:224:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:402:43: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, f9, zero_add, sub_zero] at hd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:47: Unused tactic linter: `decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:466:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:466:65: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:467:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:520:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18273/18277] Ran Conjectures.CenterManuscripts.FractionClassification:irArts
+warning: Conjectures/CenterManuscripts/FractionClassification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18274/18277] Built Conjectures.CenterManuscripts.BookCriticalFailure (30s)
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:72:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:72:12: Unused tactic linter: `(rw [abs_le]; constructor <;> linarith)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18275/18277] Ran Conjectures.CenterManuscripts.BookCriticalFailure:irArts
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18276/18277] Built Conjectures.CenterManuscripts (7.6s)
+Build completed successfully (18277 jobs).
+
+$ (cd lean && lake env lean Conjectures/CenterManuscripts/StatementCheck.lean)
+
+
+$ (cd lean && lake env lean Conjectures/CenterManuscripts/AxiomAudit.lean)
+'Conjectures.CenterManuscripts.FractionClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.PyramidNeighbourParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.BookCommonNeighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.BookCriticalFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.CriticalNumeratorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.DistanceJoinColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.LargestDistinctUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeParityFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeResidualTestBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeConditionalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.GlobalCellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.EliminationTransverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.MordellModelSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 tools/verify.py --lean
+SHA256 PASS: 140 files
+⚠ [3988/3989] Replayed Conjectures.OddPerfect.BlueFiveStartRadicalPrefix
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3989/3989] Ran Conjectures.OddPerfect.BlueFiveStartRadicalPrefix:irArts
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/OddPerfect/BlueFiveStartRadicalPrefix.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3989 jobs).
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:14:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:17:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:20:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:26:18: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:71:19: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:161:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean:152:19: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hd, hm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Conjectures.SquarePacking.SeventeenChargeAngleRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenChargeAngleRefutation.lean (1 audited declaration)
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean:124:10: warning: This simp argument is unused:
+  int_natAbs_cast_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean:171:53: warning: This simp argument is unused:
+  Int.cast_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [getHPs, Int.cast_add, Int.cast_neg, Int.cast_mul, Int.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean:178:37: warning: This simp argument is unused:
+  Int.cast_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [getHPs, Int.cast_add, Int.cast_neg, Int.cast_mul, Int.cast_ofNat] at h0 h1 h2 h3
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Conjectures.SquarePacking.SeventeenWeightedSites4661Refute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Dual-Fractional-Packing-Obstruction-for-17-Unit-Squares-December-9-2026/SeventeenWeightedSites4661Refute.lean (1 audited declaration)
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:40:8: warning: This simp argument is unused:
+  ZMod.natCast_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:69:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:76:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:91:10: warning: This simp argument is unused:
+  ZMod.natCast_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMod.natCast_zmod_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:91:29: warning: This simp argument is unused:
+  ZMod.natCast_zmod_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMod.natCast_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:127:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:132:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:136:53: warning: This simp argument is unused:
+  e0n
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, cI, h, e1n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:136:58: warning: This simp argument is unused:
+  e1n
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, cI, h, e0n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:139:57: warning: This simp argument is unused:
+  e0n
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, cI, h, e1n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:139:62: warning: This simp argument is unused:
+  e1n
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, cI, h, e0n]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:223:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:308:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:402:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:402:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:420:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:420:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:321:4: warning: This simp argument is unused:
+  cast_p
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, ZMod.natCast_self,
+    Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:321:46: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:321:61: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:322:4: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:429:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:520:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:520:34: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:540:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:540:34: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:442:4: warning: This simp argument is unused:
+  cast_p
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, ZMod.natCast_self,
+    Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:442:46: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:442:61: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:443:4: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:549:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:563:4: warning: This simp argument is unused:
+  cast_p
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, ZMod.natCast_self,
+    Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:563:46: warning: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, mul_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:563:61: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, zero_mul, add_zero, sub_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:564:4: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_natCast, cast_Yv, cast_Xv, cast_p,
+    ZMod.natCast_self, Int.cast_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean:716:81: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Conjectures.NoThreeInLine.FoldOptimalityAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/FoldOptimalityAttained.lean (1 audited declaration)
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:165:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:169:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:188:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:190:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:231:26: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean:248:2: warning: Try this: intro p _ hp hp2 det3 cap lift Mask points NoThreeCollinear t R h
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+'Conjectures.NoThreeInLine.HjswFoldUpperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026/HjswFoldUpperBound.lean (1 audited declaration)
+'Conjectures.LogRank.MinimalSliceProtocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/MinimalSliceProtocol.lean (1 audited declaration)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1424:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1431:4: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1462:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1465:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1474:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1477:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1526:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1530:29: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1543:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1545:31: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1552:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1554:31: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1599:31: warning: This simp argument is unused:
+  rsQ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rsP_succ, rsP_zero, rsQ_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1599:81: warning: This simp argument is unused:
+  rsP_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rsQ_succ, rsP_zero, rsQ_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1599:141: warning: This simp argument is unused:
+  rsQ_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rsP_succ, rsP_zero, rsQ_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1599:181: warning: This simp argument is unused:
+  rsP_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rsQ_succ, rsP_zero, rsQ_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1687:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1709:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1723:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/mnt/data1t/Research/Docs/Mathematics-Goldbach/lean/auxiliary/Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean:1745:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Conjectures.LogRank.TwoOrbitFullDetector' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Minimal-Slice-Protocols-and-Two-Orbit-Cyclic-Detectors-December-9-2026/TwoOrbitFullDetector.lean (1 audited declaration)
+'Conjectures.JoshiAbc.DeepThetaWitnessIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/DeepThetaWitnessIndex.lean (1 audited declaration)
+'Conjectures.JoshiAbc.RedTeamTameRootOrbitIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameRootOrbitIndex.lean (1 audited declaration)
+'Conjectures.JoshiAbc.RedTeamTameThetaOrbitDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Padic-Lattice-Index-Obstructions-for-Tame-Theta-Orbits-December-9-2026/RedTeamTameThetaOrbitDeficit.lean (1 audited declaration)
+'Conjectures.OddPerfect.BlueFiveStartRadicalPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/BlueFiveStartRadicalPrefix.lean (1 audited declaration)
+'Conjectures.OddPerfect.RedBEulerTopThreeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RedBEulerTopThreeProduct.lean (1 audited declaration)
+'Conjectures.OddPerfect.RoughStartRadicalPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RoughStartRadicalPrefix.lean (1 audited declaration)
+⚠ [18250/18277] Replayed Conjectures.CenterManuscripts.FractionClassification
+warning: Conjectures/CenterManuscripts/FractionClassification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:24:21: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:25:12: This simp argument is unused:
+  List.count_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:25:32: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.count_cons, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:224:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:224:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:402:43: This simp argument is unused:
+  Nat.zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h0, f9, zero_add, sub_zero] at hd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:47: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:43: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:372:47: Unused tactic linter: `decide` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:466:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:466:65: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:467:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Conjectures/CenterManuscripts/FractionClassification.lean:520:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18251/18277] Ran Conjectures.CenterManuscripts.FractionClassification:irArts
+warning: Conjectures/CenterManuscripts/FractionClassification.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18277] Replayed Conjectures.CenterManuscripts.PyramidNeighbourParity
+warning: Conjectures/CenterManuscripts/PyramidNeighbourParity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18277] Ran Conjectures.CenterManuscripts.PyramidNeighbourParity:irArts
+warning: Conjectures/CenterManuscripts/PyramidNeighbourParity.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18277] Replayed Conjectures.CenterManuscripts.BookCommonNeighbours
+warning: Conjectures/CenterManuscripts/BookCommonNeighbours.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18277] Ran Conjectures.CenterManuscripts.BookCommonNeighbours:irArts
+warning: Conjectures/CenterManuscripts/BookCommonNeighbours.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18277] Replayed Conjectures.CenterManuscripts.BookCriticalFailure
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:67:8: Tactic `constructor` applied constructor `Or.inl`, but `Or.inr` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:72:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean:72:12: Unused tactic linter: `(rw [abs_le]; constructor <;> linarith)` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18257/18277] Ran Conjectures.CenterManuscripts.BookCriticalFailure:irArts
+warning: Conjectures/CenterManuscripts/BookCriticalFailure.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18277] Replayed Conjectures.CenterManuscripts.CriticalNumeratorBound
+warning: Conjectures/CenterManuscripts/CriticalNumeratorBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18277] Ran Conjectures.CenterManuscripts.CriticalNumeratorBound:irArts
+warning: Conjectures/CenterManuscripts/CriticalNumeratorBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18277] Replayed Conjectures.CenterManuscripts.DistanceJoinColors
+warning: Conjectures/CenterManuscripts/DistanceJoinColors.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18277] Ran Conjectures.CenterManuscripts.DistanceJoinColors:irArts
+warning: Conjectures/CenterManuscripts/DistanceJoinColors.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18277] Replayed Conjectures.CenterManuscripts.LargestDistinctUnique
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean:10:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean:14:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18263/18277] Ran Conjectures.CenterManuscripts.LargestDistinctUnique:irArts
+warning: Conjectures/CenterManuscripts/LargestDistinctUnique.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18264/18277] Replayed Conjectures.CenterManuscripts.TreeParityFraction
+warning: Conjectures/CenterManuscripts/TreeParityFraction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18265/18277] Ran Conjectures.CenterManuscripts.TreeParityFraction:irArts
+warning: Conjectures/CenterManuscripts/TreeParityFraction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18266/18277] Replayed Conjectures.CenterManuscripts.TreeResidualTestBound
+warning: Conjectures/CenterManuscripts/TreeResidualTestBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18267/18277] Ran Conjectures.CenterManuscripts.TreeResidualTestBound:irArts
+warning: Conjectures/CenterManuscripts/TreeResidualTestBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18268/18277] Replayed Conjectures.CenterManuscripts.TreeConditionalTest
+warning: Conjectures/CenterManuscripts/TreeConditionalTest.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18269/18277] Ran Conjectures.CenterManuscripts.TreeConditionalTest:irArts
+warning: Conjectures/CenterManuscripts/TreeConditionalTest.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18270/18277] Replayed Conjectures.CenterManuscripts.GlobalCellMass
+warning: Conjectures/CenterManuscripts/GlobalCellMass.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18271/18277] Ran Conjectures.CenterManuscripts.GlobalCellMass:irArts
+warning: Conjectures/CenterManuscripts/GlobalCellMass.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18272/18277] Replayed Conjectures.CenterManuscripts.EliminationTransverse
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean:8:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean:44:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [18273/18277] Ran Conjectures.CenterManuscripts.EliminationTransverse:irArts
+warning: Conjectures/CenterManuscripts/EliminationTransverse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18274/18277] Replayed Conjectures.CenterManuscripts.MordellModelSearch
+warning: Conjectures/CenterManuscripts/MordellModelSearch.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18275/18277] Ran Conjectures.CenterManuscripts.MordellModelSearch:irArts
+warning: Conjectures/CenterManuscripts/MordellModelSearch.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18277 jobs).
+Lean PASS: Conjectures.CenterManuscripts (13 frozen task types)
+'Conjectures.CenterManuscripts.FractionClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.PyramidNeighbourParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.BookCommonNeighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.BookCriticalFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.CriticalNumeratorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.DistanceJoinColors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.LargestDistinctUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeParityFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeResidualTestBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.TreeConditionalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.GlobalCellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.EliminationTransverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.CenterManuscripts.MordellModelSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean PASS: Conjectures.CenterManuscripts (13 checked results)

@@ -1,5 +1,5 @@
 schema: 1
-top_line_formalized: 5
+top_line_formalized: 6
 manuscripts:
   - manuscript: Exact-Optimality-of-the-HJSW-Two-Periodic-Fold-Family-December-9-2026
     family: '001'
@@ -33,3 +33,23 @@ manuscripts:
       - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/BlueFiveStartRadicalPrefix.lean
       - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RoughStartRadicalPrefix.lean
       - auxiliary/Sharp-Radical-Prefix-and-Top-Three-Factor-Bounds-for-Odd-Perfect-Numbers-December-9-2026/RedBEulerTopThreeProduct.lean
+  - manuscript: Decimal-Rearrangements-and-Twelve-Companion-Results-in-Lean-4-December-23-2026
+    family: '006'
+    status: TOP_LINE_COMPLETE
+    files:
+      - Conjectures/CenterManuscripts.lean
+      - Conjectures/CenterManuscripts/FractionClassification.lean
+      - Conjectures/CenterManuscripts/PyramidNeighbourParity.lean
+      - Conjectures/CenterManuscripts/BookCommonNeighbours.lean
+      - Conjectures/CenterManuscripts/BookCriticalFailure.lean
+      - Conjectures/CenterManuscripts/CriticalNumeratorBound.lean
+      - Conjectures/CenterManuscripts/DistanceJoinColors.lean
+      - Conjectures/CenterManuscripts/LargestDistinctUnique.lean
+      - Conjectures/CenterManuscripts/TreeParityFraction.lean
+      - Conjectures/CenterManuscripts/TreeResidualTestBound.lean
+      - Conjectures/CenterManuscripts/TreeConditionalTest.lean
+      - Conjectures/CenterManuscripts/GlobalCellMass.lean
+      - Conjectures/CenterManuscripts/EliminationTransverse.lean
+      - Conjectures/CenterManuscripts/MordellModelSearch.lean
+      - Conjectures/CenterManuscripts/StatementCheck.lean
+      - Conjectures/CenterManuscripts/AxiomAudit.lean

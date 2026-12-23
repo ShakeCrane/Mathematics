@@ -1,0 +1,11 @@
+# AI-Assistance and Community Provenance Disclosure
+
+- **Collective Author:** Goldbach-proof-society (following the community attribution norms of `CGandGameEngineLearner/goldbach-proofs`, Apache-2.0).
+- **Document Type:** Expository and formalization companion manuscript (no claim of mathematical priority for the underlying theorems).
+- **Upstream Mathematical & Formal Credits:**
+  - **Ziyu Neroli** (`GFRIEND-Eunha-Yuju/Some-conjectures`, commit `846b13f23c`): source manuscripts for Theorems 2.1 and 3.2 and Propositions 2.5, 3.1, 3.3, 3.4, 3.5, 4.1, 4.2, and 4.3; eleven-file Lean 4 development incorporated (~96.5% of non-import lines) into `FractionClassification.lean`. **Important licensing note:** `Some-conjectures` carries no explicit open-source `LICENSE` file as of 23 December 2026; downstream reusers and uploaders must confirm reuse permissions directly with Ziyu Neroli.
+  - **Our Proof Project / Nero Ziyu Li & Zihao Shen** (`1-plus-2`, Zenodo `24603388`, CC BY 4.0): source manuscript for Proposition 4.4 (`GlobalCellMass.lean`).
+  - **Taoyu Zhu** (`deciding-rational-points-on-plane-curves`, commit `6a1c1f1dbf`): source manuscript for Propositions 5.1 and 5.2 (`EliminationTransverse.lean`, `MordellModelSearch.lean`).
+- **AI Assistance:** Generative AI tools were used under human review to prepare the unified exposition, relate the proofs to the primary literature, write and execute the exact integer/rational verification script (`support/experiment.py`), and integrate and audit the thirteen Lean 4 proof modules.
+- **Formal Verification Guarantee:** All thirteen statements in `article.pdf` are independently kernel-checked in Lean 4.36.0 (Mathlib `fc4f59e5`) against their frozen task statements (`StatementCheck.lean`) with zero `sorry`, zero `admit`, zero `native_decide`, and `#print axioms` (`AxiomAudit.lean`) restricted exclusively to `[propext, Classical.choice, Quot.sound]`.
+- **Scope & Non-Claims:** This manuscript explains and formally cross-references thirteen component statements from the Center Manuscripts task bank. It does not claim new mathematical priority over the credited source preprints, does not resolve the surrounding open conjectures in the parent manuscripts, and does not claim that finite Python checks establish universal statements.
