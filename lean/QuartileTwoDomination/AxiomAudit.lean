@@ -1,0 +1,112 @@
+module
+import QuartileTwoDomination
+
+/- Public lemmas and theorems, grouped by source module. -/
+
+-- Core
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.gamma2_le_card
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.degree_pos_of_connected
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.two_le_maxDegMult
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.card_filter_deg_eq_le
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.quartile_le_count_deg_le
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.card_le_four_mul_lowDeg
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.card_le_four_mul_lowDeg_add_mult
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.maxCut_ge_half_mem
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.cutSize_compl
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.maxCut_ge_half_not_mem
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.two_mul_gamma2_le_card_add_lowDeg
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.lowDegCount_le_two_mul_maxDegMult
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.theorem_q_le_two
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.theorem_q_eq_three_of_ne_boundary
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.bernRepair_isTwoDom
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.teleT_sub_succ
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.sum_bernTail_Ico_lt
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.sum_pow_five_sub_card
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.sum_weight_restrict
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.vertex_bern_weight
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Core.theorem_q_ge_nineteen
+
+-- Reciprocal
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.sum_w1k_powerset
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.w1k_univ_split
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.sum_w1k_restrict
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.teleT1k_sub_succ
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.sum_bernTail1k_Ico_eq
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.sum_bernTail1k_Ico_le
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.vertex_weight1k_div_eq
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.vertex_weight1k_div_le_one
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.universal_p1k_gamma2_bound
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.q_ge_18_a1_a2_closed
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.q_ge_19_a0_closed
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.q16_q17_a1_mult_caps
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.q13_to_q17_a2_mult_caps
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reciprocal.a2_universal_mult_le_seventeen
+
+-- Bands
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Bands.a2_q4_to_q17_mult_caps
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Bands.a2_q4_to_q17_sharp_lower_bounds
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Bands.q16_a2_exact_two_orders
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Bands.q17_a2_exact_unique_order
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Bands.a2_failure_finite_summary
+
+-- ForcedVertex
+#print axioms WrittenOnTheWall.QuartileTwoDomination.ForcedVertex.q16_a1_mult_le_nine
+#print axioms WrittenOnTheWall.QuartileTwoDomination.ForcedVertex.bernRepairLeaf_isTwoDom
+#print axioms WrittenOnTheWall.QuartileTwoDomination.ForcedVertex.vertex_weight1k_leaf_neighbor_div_eq
+
+-- Rational
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.sum_wRS_powerset
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.sum_wRS_disjoint
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.sum_wRS_mem
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.teleTRS_sub_succ
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.sum_bernTailRS_Ico_lt
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.vertex_weightRS_div_eq
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.universal_prs_gamma2_lt_with_deg2
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.q16_a2_unique_order_unconditional
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Rational.q17_a2_two_leaves_forced
+
+-- OneLeaf
+#print axioms WrittenOnTheWall.QuartileTwoDomination.OneLeaf.vertex_weightRS_leaf_neighbor_div_eq
+#print axioms WrittenOnTheWall.QuartileTwoDomination.OneLeaf.universal_prs_gamma2_lt_with_leaf
+#print axioms WrittenOnTheWall.QuartileTwoDomination.OneLeaf.q17_a2_leaf_neighbor_deg_ge_36
+
+-- TwoLeaves
+#print axioms WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.bernRepairTwoLeaves_isTwoDom
+#print axioms WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.vertex_weightRS_two_leaves_shared_div_eq
+#print axioms WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.vertex_weightRS_two_leaves_single_div_le
+#print axioms WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.q17_a2_shared_support_deg_ge_37
+#print axioms WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.q17_a2_distinct_supports_max_deg_ge_41
+
+-- Reductions
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reductions.large_quartile
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Reductions.order_cap
+
+-- Switch
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.minimum
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.removable
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.rotate_ne
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.connected
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.routes
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.route_injective
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.degree
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.restrict
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.loss
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Switch.cyclic_switch
+
+-- Profile
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.quartile_upper
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.count_first
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.profile
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.regular_ring
+
+-- Density
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.transport
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.amplify
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.feasible
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.upper
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.approx
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.discounted_le
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.finite_formula
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.replicate_bound
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.transfer
+#print axioms WrittenOnTheWall.QuartileTwoDomination.Barrier.obstruction

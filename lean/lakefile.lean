@@ -9,3 +9,6 @@ require mathlib from git
 lean_lib CriticalScaleSquareEnergy where
 
 lean_lib PureKleeneFrege where
+
+@[default_target]
+lean_lib QuartileTwoDomination where

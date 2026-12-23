@@ -1,6 +1,6 @@
 # Manuscript catalogue
 
-Eight manuscript records in six result families on main.
+Nine manuscript records in seven result families on main.
 This catalogue describes the main-branch contents and current evidential status; it is
 not a ranking or a publication verdict. For the consolidated list of all seven public alphaXiv
 preprints across main and the separate goldbach-proof-society release branch, see
@@ -34,6 +34,10 @@ preprints across main and the separate goldbach-proof-society release branch, se
 
 - **[Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4](../preprints/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4-December-21-2026/README.md)** — Unreviewed manuscript. A list-based calculus charges for every formula occurrence. A 29-line excluded-middle derivation costs exactly 183|A| + 315. The other compositional budgets are upper bounds. The library also proves semantic soundness and a lower bound given by the target formula size. [PDF](../preprints/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4-December-21-2026/article.pdf), [source](../preprints/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4-December-21-2026/build/source/main.tex), [audit](../lean/PureKleeneFrege/AxiomAudit.lean), [verification boundary](../preprints/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4-December-21-2026/support/verification.md).
 
+## Family 007 — Extremal graph theory
+
+**[Quartile Bounds for Two-Domination and Rings of Regular Graphs](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/README.md)** is an unreviewed repository preprint, version 1.0. A cyclic switch controls two-domination by the sum over blocks with loss at most one per block. The exact quartile conjecture would force a sum bound on the upper limiting densities of connected regular graphs. The paper also proves restrictions on failure, including order at most 620 when exactly two vertices have degree at most two. Conjecture 389a remains unresolved here. The two main results are formalized. [PDF](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/article.pdf) · [TeX](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/build/source/main.tex) · [Lean](../lean/QuartileTwoDomination.lean) · [Verification](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support/verification.md) · [Submission guide](../submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs/submission-guide.md)
+
 ## Formalization scope
 
-Families 004 and 006 have top-line formalizations. Five other manuscripts have auxiliary files. See the [Lean index](../lean/README.md).
+Families 004, 006 and 007 have top-line formalizations. Five other manuscripts have auxiliary files. See the [Lean index](../lean/README.md).

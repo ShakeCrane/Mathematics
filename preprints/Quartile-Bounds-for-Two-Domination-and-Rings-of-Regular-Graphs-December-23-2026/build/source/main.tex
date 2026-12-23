@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=28mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{184866}
+\definecolor{ochre}{HTML}{A54A20}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Quartile Bounds for Two-Domination and Rings of Regular Graphs},pdfauthor={Shaoxun Fang and AI Assistant}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\ga}{\gamma_2}
+\newcommand{\cs}{c^{*}_{\mathrm{conn}}}
+\newcommand{\ddg}{\operatorname{deg}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\vv}{\lvert V\rvert}
+\begin{document}
+\begin{center}
+{\fontsize{20}{24}\selectfont Quartile Bounds for Two-Domination\\and Rings of Regular Graphs\par}
+\vspace{12pt}
+{\fontsize{15}{18}\selectfont Shaoxun Fang and AI Assistant\par}
+\vspace{3pt}
+{\fontsize{13}{16}\selectfont Westlake University\par}
+\vspace{2pt}
+{\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
+\vspace{9pt}
+{\small 23 December 2026\par}
+\end{center}
+
+\begin{quotation}\small
+\noindent\textsc{Abstract.}
+For a connected graph of order divisible by four, let $q$ be the first
+degree quartile, $m$ the largest degree multiplicity and $a$ the number
+of vertices of degree at most two. We study the proposed inequality
+$\ga<m(q+a)$ for the two-domination number. A cyclic edge switch
+gives, for $q\ge4$, the necessary inequality
+$\sum_{d=3}^{4q-6}\cs(d)\le q$ for the upper limiting densities of
+connected regular graphs. The switch costs at most one vertex per block
+and gives a supremum formula over finite graphs for each density. For $5\le q\le8$
+the degreewise estimates obtained from the Bujt\'as--Jask\'o table and
+optimized Bernoulli sampling still exceed the required sum.
+In the other direction, a telescoping estimate proves the proposed
+inequality for $q\ge19$ and bounds the order of any counterexample with
+$a=2$ by $620$. At $(q,a)=(17,2)$ it forces two leaves and large
+degrees at their neighbours. The graph bounds and the conditional
+density theorem are formalized in Lean~4. The general conjecture
+remains unresolved here.
+\end{quotation}
+
+\section{The quartile question}\label{sec:start}
+
+Let $G=(V,E)$ be a finite simple graph. A set $D\subseteq V$ is
+\emph{two-dominating} if every vertex in $V\setminus D$ has at least
+two neighbours in $D$. Write $\ga(G)$ for the minimum size of such a
+set. There is no requirement on vertices of $D$.
+
+Call $G$ admissible if it is connected, $n=\vv>2$ and $4\mid n$.
+For its degrees $d_1\le\cdots\le d_n$ put
+\[
+ n_j=\card{\{v:\ddg v=j\}},\qquad
+ m=\max_j n_j,\qquad a=n_1+n_2,\qquad q=d_{n/4}.
+\]
+The exact-rank version of Graffiti.pc Conjecture~389a on
+DeLaVina's list \cite{WOW,FC} asks whether every admissible graph satisfies
+\begin{equation*}\tag{Q}\label{eq:Q}
+                 \ga(G)<m(q+a).
+\end{equation*}
+The strict inequality is essential. A counterexample has
+$\ga(G)\ge m(q+a)$, including equality. The rank convention is essential
+too. Oliver's eleven-vertex example \cite{Oliver} concerns the extension
+using a floor rank. Its order excludes it from \eqref{eq:Q}.
+
+Two graphs with the same degree list can have quite different local
+constraints on $D$. Our first result uses this freedom to put many
+regular graphs in one admissible graph. For $d\ge2$ let $\mathcal R_d$
+be the class of finite connected $d$-regular simple graphs and set
+\begin{equation}\label{eq:dens}
+ \cs(d)=\inf_{N\ge1}\ \sup_{\substack{H\in\mathcal R_d\\ |H|\ge N}}
+                   \frac{\ga(H)}{|H|},
+ \qquad |H|=\card{V(H)}.
+\end{equation}
+Thus orders at which no such graph exists are simply omitted.
+
+Bounds depending on minimum degree, including probabilistic estimates
+of Hansberg and Volkmann \cite{HV} and the changing-weight method of
+Bujt\'as and Jask\'o \cite{BJ}, give useful comparisons for regular graphs. We retain the
+whole multiplicity constraint in the sampling argument.
+Hoppen and Mansan \cite{HM} study random regular graphs and graphs
+of sufficiently large girth. The supremum in \eqref{eq:dens} includes
+graphs with arbitrarily many short cycles.
+
+
+\newpage
+\begin{theorem}[Regular graph obstruction]\label{th:main}
+For each $d\ge2$,
+\begin{equation}\label{eq:finite}
+             \cs(d)=\sup_{H\in\mathcal R_d}
+                    \frac{\ga(H)-1}{|H|}.
+\end{equation}
+Fix $q\ge4$, set $k=4q-8$ and let $S_q=\sum_{d=3}^{4q-6}\cs(d)$.
+For every $\eta>0$ and every $N$ there is an admissible graph $G$
+of order $km$ with $m\ge N$, exactly $m$ vertices of every degree
+from $3$ to $4q-6$, and
+\begin{equation}\label{eq:approx}
+                      \ga(G)/m>S_q-\eta .
+\end{equation}
+In particular, \eqref{eq:Q} for all admissible graphs implies $S_q\le q$.
+\end{theorem}
+
+The sum in this theorem involves independent extremal problems.
+Taking an upper limit of sums at a common order would give the wrong
+direction for the desired implication. Formula~\eqref{eq:finite} lets us
+choose one finite graph per degree and repeat it at a common multiple
+of all the orders. This also gives a finite test for a possible
+disproof. A collection of blocks for which the ratios on the right
+of \eqref{eq:finite} sum to more than $q$ would suffice.
+
+The obstruction uses graphs with $a=0$. In the opposite direction,
+we can rule out several ranges of $q$ and obtain more precise
+restrictions when there are a few low-degree vertices. A \emph{support} means a neighbour of a leaf.
+
+\begin{theorem}[Restrictions on failure]\label{th:bounds}
+Suppose an admissible graph fails \eqref{eq:Q}.
+\begin{enumerate}
+\item Either $(q,m,a,n)=(3,2,4,24)$ or $4\le q\le18$.
+If $q=18$ then $a=0$.
+\item If $a=1$, then $q=16$ forces $m\le9$ and $q=17$ forces $m\le3$.
+\item If $a=2$, then $4\le q\le17$, $m\le17$ and $n\le620$.
+At $q=16$ one must have $(m,n)=(2,120)$.
+At $q=17$ one must have $(m,n)=(2,128)$, with two leaves and
+no vertex of degree two. Each support has degree at least $36$.
+A common support has degree at least $37$. For distinct supports
+at least one has degree at least $41$.
+\end{enumerate}
+\end{theorem}
+
+\section{Joining regular graphs}\label{sec:ring}
+
+\begin{lemma}[Cyclic switch]\label{lem:switch}
+Let $H_1,\ldots,H_k$ be disjoint connected graphs of the same order
+and minimum degree at least two, with $k\ge2$. There is a connected
+graph $G$ on their union that preserves each vertex degree and satisfies
+\begin{equation}\label{eq:loss}
+                 \ga(G)\ \ge\ \sum_{i=1}^k\ga(H_i)-k .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each block contains a cycle, since a finite tree of order at least
+two has a leaf. Choose an edge $a_i b_i$ on such a cycle. Delete all
+these edges and insert $b_i a_{i+1}$, reading indices modulo $k$.
+The remaining part of each block is connected. The new edges join
+the blocks in cyclic order. They have distinct endpoints and cross
+between blocks, so the graph is simple and each affected degree is
+restored. See Figure~\ref{fig:join}.
+
+Let $D$ two-dominate $G$ and put $D_i=D\cap V(H_i)$. In $H_i$ the
+set $D_i\cup\{a_i\}$ two-dominates. Indeed, away from $a_i,b_i$ no
+neighbour has changed. If $b_i\notin D_i$, then at most one of its
+neighbours in $D$ was external, so it has an internal neighbour in
+$D_i$ distinct from $a_i$. The restored edge gives it a second
+neighbour. Summing $\ga(H_i)\le |D_i|+1$ and minimizing proves
+\eqref{eq:loss}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \x/\idx in {0/{i-1},4/{i},8/{i+1}} {
+  \begin{scope}[shift={(\x,0)}]
+    \draw[ink,fill=ink!4,rounded corners=8pt] (-1.48,-.68) rectangle (1.48,.86);
+    \draw[ink!70] (-1,0) .. controls (-.55,.66) and (.55,.66) .. (1,0);
+    \draw[ochre,densely dashed] (-1,0)--(1,0);
+    \fill[ink] (-1,0) circle(2.1pt) node[below=2pt] {$a_{\idx}$};
+    \fill[ink] (1,0) circle(2.1pt) node[below=2pt] {$b_{\idx}$};
+    \node[ink] at (0,1.15) {$H_{\idx}$};
+  \end{scope}
+}
+\foreach \x in {1,5} {\draw[ochre,very thick] (\x+.08,0)--(\x+1.92,0);}
+\draw[ochre,very thick] (-1.08,0)--(-1.92,0) (9.08,0)--(9.92,0);
+\node at (-2.2,0) {$\cdots$};
+\node at (10.2,0) {$\cdots$};
+\end{tikzpicture}
+\caption{Dashed edges are deleted and solid horizontal edges inserted.
+Each arc stands for a surviving path. Restoring $a_i b_i$ and selecting
+$a_i$ repairs the entire block.}\label{fig:join}
+\end{figure}
+
+\begin{corollary}\label{cor:ring}
+For $q\ge4$, take $H_d\in\mathcal R_d$, one for each
+$3\le d\le4q-6$, all of order $m$. Their switch gives an admissible $G$
+with parameters $(q,m,0)$ and $\ga(G)\ge\sum_d\ga(H_d)-k$, where $k=4q-8$.
+\end{corollary}
+\begin{proof}
+There are $k=4(q-2)$ blocks and each degree occurs exactly $m$ times.
+Exactly $(q-3)m$ vertices have degree less than $q$ and $(q-2)m=n/4$
+have degree at most $q$. Now apply Lemma~\ref{lem:switch}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix $d\ge2$ and a graph $H\in\mathcal R_d$ of order $h$.
+Switching $r\ge2$ copies gives $F_r\in\mathcal R_d$ of order $rh$ with
+\begin{equation}\label{eq:repeat}
+                 \frac{\ga(F_r)}{rh}\ge\frac{\ga(H)-1}{h}.
+\end{equation}
+Starting with $K_{d+1}$ shows that every tail in \eqref{eq:dens} is
+nonempty. All ratios are at most one. Taking arbitrarily large $r$
+proves that the right side of \eqref{eq:finite} is at most $\cs(d)$.
+Conversely, for any $\epsilon>0$ choose $N>2/\epsilon$. By
+\eqref{eq:dens} some $H$ of order $h\ge N$ satisfies
+$\ga(H)/h>\cs(d)-\epsilon/2$. Subtracting $1/h$ gives
+$(\ga(H)-1)/h>\cs(d)-\epsilon$. This proves the formula.
+
+Now put $\epsilon=\eta/(k+1)$. Independently for each degree in
+Corollary~\ref{cor:ring} choose a graph $H_d$ of order $h_d$ whose
+ratio in \eqref{eq:finite} exceeds $\cs(d)-\epsilon$. Take an integer
+$m\ge N$ divisible by every $2h_d$ and large enough that $k/m<\epsilon$.
+Apply \eqref{eq:repeat} with $r=m/h_d$ in each degree. The resulting
+blocks $F_d$ have common order $m$. One more switch gives
+\[
+ \frac{\ga(G)}m\ge \sum_{d=3}^{4q-6}\frac{\ga(F_d)}m-\frac{k}{m}
+      >S_q-k\epsilon-\epsilon=S_q-\eta .
+\]
+If $S_q>q$, take $\eta=S_q-q$. The resulting graph violates
+\eqref{eq:Q} since $a=0$. This proves the implication.
+\end{proof}
+
+
+\section{Counting degree classes and repairing a sample}\label{sec:sample}
+
+In an admissible graph every degree is between $1$ and $n-1$, so
+$m\ge2$ by the pigeonhole principle and $a\le2m$. Counting the first
+$n/4$ entries of the degree list gives
+\begin{equation}\label{eq:count}
+ \begin{aligned}
+ n&\le4a &&(q\le2),\\
+ n&\le4a+4m(q-2) &&(q\ge3).
+ \end{aligned}
+\end{equation}
+For $q=1$ we also have $n\le4m$.
+
+\begin{lemma}\label{lem:cut}
+For a finite simple graph with $a$ vertices of degree at most two,
+$2\ga(G)\le n+a$.
+\end{lemma}
+\begin{proof}
+Choose a cut maximizing the number of crossing edges. Moving a
+single vertex cannot increase this number, so every vertex has at
+least half its neighbours across the cut. Enlarge each side by all
+vertices of degree at most two on the other side. Each enlarged set
+two-dominates and their sizes sum to $n+a$.
+\end{proof}
+
+\noindent
+This is the max-cut argument for minimum degree three recalled in
+\cite[Section 1.3]{BJ}, with an explicit charge for small degrees.
+If \eqref{eq:Q} fails at $q\le2$, then
+$2m(q+a)\le n+a\le5a$. This is impossible for $m\ge3$.
+For $m=2$ it implies $4q\le a\le4$, hence $q=1$ and $a=4$.
+But $n\le8$ would then give $20\le n+a\le12$.
+At $q=3$ failure requires
+\[
+        6m+2ma\le n+a\le4m+5a,\qquad 2m\le(5-2m)a .
+\]
+Thus $m=2$ and $a=4$, and both inequalities force $n=24$.
+
+\subsection{A degree-sensitive expectation}
+Take a random set $S$ by choosing vertices independently with probability
+$p\in(0,1)$. Add every vertex outside $S$ with fewer than two neighbours
+in $S$. Denote the resulting two-dominating set by $R(S)$ and put
+\[
+ z=1-p,\qquad B_p(d)=(z+pd)z^d,\qquad
+ T_p(d)=(d+2/p-2)z^d .
+\]
+A vertex $v$ of degree $d$ is present either from the initial
+sample or because it was absent and saw zero or one selected neighbours.
+These disjoint alternatives give
+\[
+ \Pr(v\in R(S))=p+z^{d+1}+dpz^d=p+B_p(d).
+\]
+The vertex events need not be independent. To sum the last term over
+the different degree classes, observe that
+\begin{equation}\label{eq:tele}
+                         B_p(d)=T_p(d)-T_p(d+1).
+\end{equation}
+
+\begin{proposition}\label{prop:bound}
+In an admissible graph with a vertex of degree at least three, put
+$\ell=n_1$ and $b=n_2$. Then
+\begin{equation}\label{eq:expect}
+ \ga(G)\le \mathbb E|R(S)|<
+ U_p(n,m,\ell,b):=pn+mT_p(3)+z\ell+B_p(2)b .
+\end{equation}
+For every integer $k\ge2$ and every finite simple graph, counting
+isolates in $a$ as well and setting $m=0$ on the empty graph,
+\begin{equation}\label{eq:integer}
+ k^3\ga(G)\le k^2n+(2k+1)(k-1)^3m+(k-1)k^2a .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Sum the indicators and use \eqref{eq:tele}. The excess over $pn$ from degrees at least three
+is bounded, for maximum degree $\Delta\ge3$, by
+\[
+       m\sum_{d=3}^{\Delta}B_p(d)
+          =m\bigl(T_p(3)-T_p(\Delta+1)\bigr)<mT_p(3).
+\]
+For degree one the excess is $z$. For degree two it is
+$B_p(2)=(1+p)z^2=z-p^2z$. This proves \eqref{eq:expect}.
+Every vertex of degree at most two contributes excess at most $z$,
+and an empty high-degree sum is at most $mT_p(3)$. Substitute
+$p=1/k$ and clear denominators to obtain \eqref{eq:integer}.
+\end{proof}
+
+The expectation has a finite rational interpretation. When $p=r/s$
+with integers $0<r<s$, give $S$ weight
+$r^{|S|}(s-r)^{n-|S|}$. The sum of weights is $s^n$.
+For a fixed intersection with a closed neighbourhood the free choices
+on its complement contribute the corresponding power of $s$.
+For example, if $v$ has degree $d$, the total weight of samples
+missing $v$ and selecting exactly one of its neighbours is
+\[
+             d r (s-r)^d s^{n-d-1}.
+\]
+Dividing by $s^n$ recovers $dpz^d$. This is the finite summation
+used in Lean.
+
+\subsection{Large quartiles}
+For $q\ge3$ combine \eqref{eq:count} and \eqref{eq:integer} at $k=6$.
+After subtracting the proposed threshold we obtain
+\begin{equation}\label{eq:six}
+ 216\bigl(\ga(G)-m(q+a)\bigr)
+ \le (1337-72q)m+(324-216m)a .
+\end{equation}
+Both coefficients are negative for $q\ge19$ and $m\ge2$.
+At $q=18$ and $a\ge1$ the right side is at most $324-175m<0$.
+For $a=1$ and $q=17$ failure requires $103m\le324$.
+For $a=1$ and $q=16$ use $k=5$ instead. Then
+$125\ga(G)\le25n+704m+100$ and $n\le56m+4$ imply
+$21m\le200$ under failure. This proves the first two parts of
+Theorem~\ref{th:bounds}.
+
+\newpage
+\section{Two vertices of small degree}\label{sec:leaves}
+
+Assume throughout this section that $a=2$ and \eqref{eq:Q} fails.
+We already know $4\le q\le17$. For each $k\ge2$ put
+$A_k=k^3(q+2)-(2k+1)(k-1)^3$. Equations
+\eqref{eq:integer} and \eqref{eq:count} yield
+\begin{equation}\label{eq:caps}
+  A_km\le k^2n+2(k-1)k^2,\qquad
+  n\le4m(q-2)+8 .
+\end{equation}
+Thus if $A_k-4k^2(q-2)>0$, dividing $(2k+6)k^2$ by this
+difference and rounding down gives an upper bound for $m$.
+Table~\ref{tab:caps} takes the smallest such bound over
+$2\le k\le6$. The row for $n$ substitutes it into the second
+inequality of \eqref{eq:caps}.
+
+\begin{table}[ht]
+\caption{Necessary upper bounds under failure with $a=2$.}\label{tab:caps}
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+$q$ &4&5&6&7&8&9&10&11&12&13&14&15&16&17\\
+\midrule
+$m$ &3&4&6&15&17&17&17&17&8&5&4&3&2&2\\
+$n$ &32&56&104&308&416&484&552&620&328&228&200&164&120&128\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, $k=4$ gives $A_4=64q-115$. The coefficient after
+eliminating $n$ is $13$ for every $q$, so $13m\le224$.
+This explains the uniform cap $17$ in the middle of the table.
+
+In particular $n\le620$. At $q=16,17$ we have $m=2$. Taking $k=6$
+gives $2263m\le36n+360$ and $2479m\le36n+360$, respectively.
+Since $4\mid n$, the orders left are $116,120$ at $q=16$ and $128$
+at $q=17$. These are necessary conditions only.
+
+\subsection{Separating leaves from degree two}
+At $q=16$ the order $116$ is excluded by
+\[
+ U_{2/11}(116,2,\ell,2-\ell)\le U_{2/11}(116,2,2,0)
+     =47746/1331<36 .
+\]
+At $q=17$ the threshold is $38$. With $p=4/23$, the three values
+of $U_p(128,2,\ell,2-\ell)$ for $\ell=0,1,2$ are
+\[
+             \frac{873}{23},\qquad
+             \frac{462121}{12167},\qquad
+             \frac{462425}{12167}.
+\]
+Only the last exceeds $38$, by $\delta=79/12167$. Both low-degree
+vertices must therefore be leaves.
+
+\subsection{Forcing the leaves}
+A leaf $u$ belongs to every two-dominating set. Replace $S$ by
+$S\cup\{u\}$ before repair. This does not increase the inclusion
+probability at any vertex. The leaf was always present after repair,
+and other vertices can only gain selected neighbours. For its
+support $w$, of degree $d$, the new inclusion probability is precisely
+$p+z^d$. Indeed, to be added in the repair, $w$ and all its neighbours
+except $u$ must be absent from $S$. The saving is
+\begin{equation}\label{eq:saving}
+                    L_p(d)=B_p(d)-z^d=p(d-1)z^d .
+\end{equation}
+If two forced leaves have a common support, it is selected with
+probability $p$, saving $B_p(d)$. For distinct supports of degrees
+$d,e$ the saving is at least $L_p(d)+L_p(e)$ by linearity of expectation.
+
+Keep $p=4/23$. A support has degree at least two by connectedness
+and $n>2$. Since $L_p(d+1)/L_p(d)=zd/(d-1)$ decreases for $d\ge2$,
+the minimum on $[2,D]$ occurs at an endpoint. Clearing denominators gives the rational comparisons
+\[
+ \begin{aligned}
+ \min\{L_p(2),L_p(35)\}&>0.007374,\\
+ B_p(36)&>0.007301,\\
+ 2\min\{L_p(2),L_p(40)\}&>0.006508,\qquad \delta<0.006493 .
+ \end{aligned}
+\]
+Each saving exceeds the excess over $38$ in \eqref{eq:expect}.
+The first line excludes support degrees up to $35$. For a common
+support the second excludes degree $36$ as well. The last excludes
+two distinct supports both of degree at most $40$. This completes
+the proof of Theorem~\ref{th:bounds}.
+
+
+\newpage
+\section{What the degreewise estimates give}\label{sec:comparison}
+
+For comparison with Theorem~\ref{th:main}, consider the best expectation
+from a single independent sample on a $d$-regular graph,
+\[
+             \beta_d=\min_{0\le p\le1} f_d(p),\qquad
+             f_d(p)=p+(1+(d-1)p)(1-p)^d .
+\]
+The calculation in Section~\ref{sec:sample} gives $\ga(H)/|H|\le\beta_d$
+for every such graph. Let $J_3=J_4=J_5=1/2$ by Lemma~\ref{lem:cut}.
+For $6\le d\le26$ take $J_d$ from the first results row
+in \cite[Table~1]{BJ}, using the printed five-place decimals.
+We compare $S_q\le q$ with the numerical benchmark
+\[
+                    M_q=\sum_{d=3}^{4q-6}\min\{J_d,\beta_d\}.
+\]
+It uses $J_d$ through degree ten and $\beta_d$ thereafter in this
+range. The five active entries from \cite{BJ} are $0.49754$, $0.46682$,
+$0.44016$, $0.41702$ and $0.39679$.
+
+\begin{table}[ht]
+\caption{Comparison with the target $q$. Intervals enclose the
+benchmark at the printed input precision.}\label{tab:comparison}
+\centering
+\begin{tabular}{@{}rrcr@{}}
+\toprule
+$q$ & Last degree & Enclosure for $M_q$ & $M_q-q$ (rounded)\\
+\midrule
+4&10&$3.718330000$&$-0.2817$\\
+5&14&$[5.121457239,5.121457240]$&$+0.1215$\\
+6&18&$[6.287623643,6.287623644]$&$+0.2876$\\
+7&22&$[7.290521047,7.290521048]$&$+0.2905$\\
+8&26&$[8.173321520,8.173321521]$&$+0.1733$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is a reproducible way to bound each minimum. Write
+$f'_d(p)=1-g_d(p)$, where
+\[
+ g_d(p)=(1-p)^{d-1}\bigl(1+(d^2-1)p\bigr),\qquad
+ g'_d(p)=d(d-1)(1-p)^{d-2}\bigl(1-(d+1)p\bigr).
+\]
+Since $g_d(0)=1$, the minimum occurs at the unique root of $g_d=1$
+in $(1/(d+1),1)$. Bisect this interval 56 times with exact rational
+comparisons. For a final bracket $[l,u]$,
+\[
+         l+(1+(d-1)l)(1-u)^d\le\beta_d\le f_d(l).
+\]
+The script sums the two endpoints separately after taking minima
+with $J_d$ and rounds outwards. Even changing each of the five active
+tabular inputs by $10^{-5}$ changes the sum by at most $5\cdot10^{-5}$.
+
+At $q=5$ the first eight degrees already use $3.71833$ of the target
+$5$ in this comparison. The next four contribute about $1.40313$
+against a remaining $1.28167$. Thus for $5\le q\le8$ a bound obtained
+by merely summing these estimates falls short. The actual extremal
+densities could be smaller. Table~\ref{tab:comparison} gives no
+lower bound on $S_q$ and makes no claim of optimality across methods.
+
+\subsection{A test in the other direction}
+A lower bound can come from explicit graphs. To see the scale of this test, take $q=4$
+and $m=12$. For $3\le d\le10$, on the residues modulo $12$ join each
+vertex to those at cyclic distances $1$ through $\lfloor d/2\rfloor$,
+and also to its antipode for odd $d$. Delete the edge from $0$ to $1$
+in each block and join $1$ to $0$ in the next block. The cycle of
+distance-one edges in each original graph certifies that the chosen
+edge can be removed. The resulting graph has order $96$.
+
+Exhaustive enumeration gives the block minima $6,4,4,3,3,3,3,2$ in order of increasing degree. Hence
+\eqref{eq:loss} gives the lower bound $28-8=20$ for the ring.
+The failure threshold would be $48$. This example illustrates how to
+check the inputs to \eqref{eq:finite} and why even exact block minima
+need not yield a decisive comparison.
+
+\newpage
+\section{Verification and scope}\label{sec:verification}
+
+The accompanying \href{https://github.com/ShakeCrane/Mathematics/tree/main/lean/QuartileTwoDomination}{Lean library}
+uses Lean 4.36.0. Seven modules prove the cut, sampling, and leaf
+estimates. \texttt{Reductions} combines their consequences,
+including the order bound. The modules \texttt{Switch},
+\texttt{Profile} and \texttt{Density} prove the cyclic switch, the
+sorted quartile computation and Theorem~\ref{th:main}. The last
+uses $t=q-2$ and indexes degrees by $i+3$ for $0\le i<4t$.
+Its declaration \texttt{obstruction} takes \eqref{eq:Q} as an explicit
+hypothesis. Both main theorems are checked through their full proof chains. The real-variable notation for sampling denotes
+ordinary finite expectations, implemented for rational parameters
+sufficient for all applications.
+
+The audit queries all 86 public lemmas and theorems with
+\texttt{\#print axioms}. The reported dependencies lie in
+$\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$.
+Table~\ref{tab:map} gives entry points for the main arguments.
+
+\begin{table}[ht]
+\caption{Selected Lean declarations by argument.}\label{tab:map}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Declaration within the library namespace\\
+\midrule
+Switch loss & \texttt{Switch.cyclic\_switch}\\
+Degree profile & \texttt{Barrier.regular\_ring}\\
+Finite supremum & \texttt{Barrier.finite\_formula}\\
+Common orders & \texttt{Barrier.transfer}\\
+Conditional sum & \texttt{Barrier.obstruction}\\
+Maximal cut & \texttt{Core.two\_mul\_gamma2\_le\_card\_add\_lowDeg}\\
+Rational sampling & \texttt{Rational.universal\_prs\_gamma2\_lt\_with\_deg2}\\
+Order bound & \texttt{Reductions.order\_cap}\\
+Two supports & \texttt{TwoLeaves.q17\_a2\_distinct\_supports\_max\_deg\_ge\_41}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison in Section~\ref{sec:comparison} is a separate
+calculation. The Python script builds five rings. In the order-$96$ example
+it also checks the repair for all $32\,768$ local subsets, allowing
+both external neighbours to be selected. These checks do not
+enumerate the graphs in Table~\ref{tab:caps}. In particular, we
+neither exclude all remaining degree lists nor exhibit a failure
+of \eqref{eq:Q}.
+
+\medskip
+\noindent\textit{AI assistance.}
+Generative AI tools were used in developing the mathematical arguments,
+writing and checking Lean proofs, implementing the computations,
+reviewing references and drafting the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BJ}
+C. Bujt\'as and S. Jask\'o,
+\emph{Bounds on the 2-domination number},
+\href{https://arxiv.org/abs/1612.08301v1}{arXiv:1612.08301v1}
+(2016), especially Theorem~1 and Table~1.
+
+\bibitem{WOW}
+E. DeLaVina,
+\emph{Written on the Wall II: Conjectures of Graffiti.pc},
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{University of Houston--Downtown},
+Conjecture~389a, online list, accessed 23 December 2026.
+
+\bibitem{FC}
+Google DeepMind and contributors,
+\emph{Formal Conjectures},
+\href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/}{Written on the Wall II, Conjecture 389a},
+Lean statement and rank variants, accessed 23 December 2026.
+
+\bibitem{HV}
+A. Hansberg and L. Volkmann,
+\emph{Upper bounds on the $k$-domination number and the $k$-Roman
+domination number}, Discrete Appl. Math. \textbf{157} (2009),
+no.~7, 1634--1639.
+\href{https://doi.org/10.1016/j.dam.2008.10.011}{doi:10.1016/j.dam.2008.10.011}.
+
+\bibitem{HM}
+C. Hoppen and G. Mansan,
+\emph{Minimum 2-dominating sets in regular graphs},
+Discrete Appl. Math. \textbf{323} (2022), 268--285.
+\href{https://doi.org/10.1016/j.dam.2022.01.002}{doi:10.1016/j.dam.2022.01.002}.
+
+\bibitem{Oliver}
+J. Oliver,
+\emph{Written on the Wall II, Conjecture 389a (floor variant) is false},
+Palomar Registry,
+\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000020-v1.json}{PALOMAR-2026-12-15-000020-v1}
+(15 December 2026).
+\end{thebibliography}
+\end{document}

@@ -2,7 +2,7 @@
 
 An AI-assisted mathematical research collection by Shaoxun Fang and AI Assistant.
 
-The main branch contains eight manuscript records across six result families. Two manuscripts are publicly available as alphaXiv preprints: *Sharp Window Variance* (Family 002) and *Critical-Scale Additive Energy of Short Intervals of Squares* (Family 004). Family 004 has 100% of its theorems, lemmas, and propositions formally verified in Lean 4 (lean/CriticalScaleSquareEnergy/, zero sorry, standard axioms only). Family 006 has a Lean library covering the stated proof budgets and soundness. Five other entries are auxiliary files. The separate goldbach-proof-society release branch contains five additional community-authored alphaXiv preprints. The [consolidated publications index](docs/PUBLICATIONS.md) links all seven public preprints to their source and Lean records. No claim to have proved the binary Goldbach conjecture is made.
+The main branch contains nine manuscript records across seven result families. Two manuscripts are publicly available as alphaXiv preprints: *Sharp Window Variance* (Family 002) and *Critical-Scale Additive Energy of Short Intervals of Squares* (Family 004). Family 004 has 100% of its theorems, lemmas, and propositions formally verified in Lean 4 (lean/CriticalScaleSquareEnergy/, zero sorry, standard axioms only). Family 006 has a Lean library covering the stated proof budgets and soundness. Family 007 proves quartile reductions for two-domination and a conditional sum bound for connected regular graphs in Lean 4. Five manuscripts have auxiliary Lean files. The separate goldbach-proof-society release branch contains five additional community-authored alphaXiv preprints. The [consolidated publications index](docs/PUBLICATIONS.md) links all seven public preprints to their source and Lean records. No claim to have proved the binary Goldbach conjecture is made.
 
 ## License
 
@@ -25,6 +25,7 @@ All agents and contributors must read [AGENTS.md](AGENTS.md) before working in t
 - [Submission package — Family 002 (Goldbach Singular Series)](submission/Sharp-Window-Variance-of-the-Goldbach-Singular-Series/submission-guide.md)
 - [Submission package — Family 004 (Critical-Scale Square Energy)](submission/Critical-Scale-Additive-Energy-of-Squares/submission-guide.md)
 - [Submission package — Family 006 (Explicit Symbol-Size Bounds for Kleene-Style Frege Proofs in Lean 4)](submission/Explicit-Symbol-Size-Bounds-for-Kleene-Style-Frege-Proofs-in-Lean-4/submission-guide.md)
+- [Family 007 — Quartile Bounds for Two-Domination and Rings of Regular Graphs](preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/README.md) · [PDF](preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/article.pdf) · [Submission package](submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs/submission-guide.md)
 - [Reproducibility](docs/REPRODUCIBILITY.md)
 
 Cite a specific manuscript and version using the citation information in its directory. Repository-level citation metadata is provided in [CITATION.cff](CITATION.cff).

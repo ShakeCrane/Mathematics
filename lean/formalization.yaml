@@ -1,5 +1,5 @@
 schema: 1
-top_line_formalized: 2
+top_line_formalized: 3
 manuscripts:
   - manuscript: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026
     family: '001'
@@ -31,3 +31,13 @@ manuscripts:
     status: full_top_line
     library: PureKleeneFrege
     file: PureKleeneFrege/AxiomAudit.lean
+  - manuscript: Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026
+    family: '007'
+    status: TOP_LINE_COMPLETE
+    top_line_formalized: true
+    library: QuartileTwoDomination
+    file: QuartileTwoDomination.lean
+    audit: QuartileTwoDomination/AxiomAudit.lean
+    audited_declarations: 86
+    scope: Theorems 1.1 and 1.2, including the conditional regular graph obstruction and reductions.
+    exclusions: Conjecture 389a itself, real-parameter exposition, literature comparison and finite experiments.

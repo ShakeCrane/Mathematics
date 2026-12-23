@@ -35,8 +35,20 @@ cd ..
 python tools/verify.py --lean
 ```
 
-The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy and PureKleeneFrege. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
+The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy, PureKleeneFrege and QuartileTwoDomination. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
 
 ## PDF sources
 
 For manuscripts with archived PDFs, the corresponding `article.pdf` is stored beside the manuscript's LaTeX source directory. For Family 006 run `tectonic -X compile build/source/main.tex --outdir .` in its manuscript directory and rename main.pdf to article.pdf. PDF rendering is not mathematical verification.
+
+## Family 007
+
+The [two-domination verification record](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support/verification.md) maps both main theorems to their Lean declarations. Run the following commands at the repository root to reproduce the focused checks.
+
+```sh
+(cd lean && lake build && lake env lean QuartileTwoDomination/AxiomAudit.lean)
+(cd preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support && python3 experiment.py)
+(cd submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs && sha256sum -c SHA256SUMS)
+```
+
+The [submission guide](../submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs/submission-guide.md) describes the arXiv-specific byline. Both archived PDFs are the repository edition. The TeX archive contains the human-author edition and keeps the AI disclosure. The seven public alphaXiv records are unchanged.

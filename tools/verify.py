@@ -62,7 +62,36 @@ if args.lean:
             raise SystemExit(f"Axiom audit failed: CriticalScaleSquareEnergy/{fname}")
         total_ax += len(ax)
     print(f"Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 ({total_ax} printed declarations, full paper formalized)", flush=True)
-    frege = list((ROOT / "preprints").glob("Exact-Symbol-Size-*/support/experiment.py"))
+    frege = list((ROOT / "preprints").glob("Explicit-Symbol-Size-*/support/experiment.py"))
     if len(frege) != 1:
         raise SystemExit("Expected one Family 006 verifier")
     subprocess.run([sys.executable, str(frege[0]), "--lean"], cwd=ROOT, check=True, timeout=900)
+
+    lib = ROOT / "lean" / "QuartileTwoDomination"
+    audit = lib / "AxiomAudit.lean"
+    required = set()
+    for module in lib.glob("*.lean"):
+        if module == audit:
+            continue
+        src = module.read_text(encoding="utf-8")
+        if re.search(r"\b(sorry|admit|sorryAx|native_decide|axiom|opaque)\b", src):
+            raise SystemExit("Forbidden proof shortcut in " + module.name)
+        namespace = re.search(r"^namespace ([\w.]+)", src, re.M)[1]
+        required.update(namespace + "." + x for x in re.findall(r"^(?:theorem|lemma) (\w+)", src, re.M))
+    targets = re.findall(r"^#print axioms ([\w.]+)$", audit.read_text(encoding="utf-8"), re.M)
+    if len(targets) != 86 or set(targets) != required:
+        raise SystemExit("QuartileTwoDomination audit inventory mismatch")
+    subprocess.run(["lake", "build", "QuartileTwoDomination"], cwd=lib.parent, check=True, timeout=1200)
+    result = subprocess.run(["lake", "env", "lean", "QuartileTwoDomination/AxiomAudit.lean"],
+                            cwd=lib.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, encoding="utf-8", timeout=300)
+    print(result.stdout, end="")
+    result.check_returncode()
+    seen = re.findall(r"'([\w.]+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+                      result.stdout)
+    if len(seen) != len(required) or {name for name, _ in seen} != required:
+        raise SystemExit("QuartileTwoDomination missing audit output")
+    for name, deps in seen:
+        if deps and set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
+            raise SystemExit("Unexpected axioms for " + name)
+    print(f"Lean PASS: QuartileTwoDomination ({len(seen)} public lemmas and theorems)", flush=True)
