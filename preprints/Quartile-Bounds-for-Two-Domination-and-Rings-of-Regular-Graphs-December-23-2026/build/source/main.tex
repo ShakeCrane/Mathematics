@@ -54,9 +54,10 @@ remains unresolved here.
 
 \section{The quartile question}\label{sec:start}
 
-Let $G=(V,E)$ be a finite simple graph. A set $D\subseteq V$ is
-\emph{two-dominating} if every vertex in $V\setminus D$ has at least
-two neighbours in $D$. Write $\ga(G)$ for the minimum size of such a
+Let $G=(V,E)$ be a finite simple graph. Following Fink and
+Jacobson~\cite{FJ} (see also the survey~\cite{CFHV}), a set
+$D\subseteq V$ is \emph{two-dominating} if every vertex in
+$V\setminus D$ has at least two neighbours in $D$. Write $\ga(G)$ for the minimum size of such a
 set. There is no requirement on vertices of $D$.
 
 Call $G$ admissible if it is connected, $n=\vv>2$ and $4\mid n$.
@@ -66,7 +67,7 @@ For its degrees $d_1\le\cdots\le d_n$ put
  m=\max_j n_j,\qquad a=n_1+n_2,\qquad q=d_{n/4}.
 \]
 The exact-rank version of Graffiti.pc Conjecture~389a on
-DeLaVina's list \cite{WOW,FC} asks whether every admissible graph satisfies
+DeLaVi\~na's list \cite{WOW,FC} asks whether every admissible graph satisfies
 \begin{equation*}\tag{Q}\label{eq:Q}
                  \ga(G)<m(q+a).
 \end{equation*}
@@ -95,7 +96,6 @@ of sufficiently large girth. The supremum in \eqref{eq:dens} includes
 graphs with arbitrarily many short cycles.
 
 
-\newpage
 \begin{theorem}[Regular graph obstruction]\label{th:main}
 For each $d\ge2$,
 \begin{equation}\label{eq:finite}
@@ -103,7 +103,7 @@ For each $d\ge2$,
                     \frac{\ga(H)-1}{|H|}.
 \end{equation}
 Fix $q\ge4$, set $k=4q-8$ and let $S_q=\sum_{d=3}^{4q-6}\cs(d)$.
-For every $\eta>0$ and every $N$ there is an admissible graph $G$
+For every $\eta>0$ and every integer $N\ge1$ there is an admissible graph $G$
 of order $km$ with $m\ge N$, exactly $m$ vertices of every degree
 from $3$ to $4q-6$, and
 \begin{equation}\label{eq:approx}
@@ -155,9 +155,11 @@ Each block contains a cycle, since a finite tree of order at least
 two has a leaf. Choose an edge $a_i b_i$ on such a cycle. Delete all
 these edges and insert $b_i a_{i+1}$, reading indices modulo $k$.
 The remaining part of each block is connected. The new edges join
-the blocks in cyclic order. They have distinct endpoints and cross
-between blocks, so the graph is simple and each affected degree is
-restored. See Figure~\ref{fig:join}.
+the blocks in cyclic order. Because $a_i\ne b_i$ in each block, the inserted edges are pairwise
+distinct even when $k=2$ and cross between blocks, so the graph is
+simple and each affected degree is restored. (Equal block order is
+not used here and is retained for Corollary~\ref{cor:ring} and the
+Lean product indexing.) See Figure~\ref{fig:join}.
 
 Let $D$ two-dominate $G$ and put $D_i=D\cap V(H_i)$. In $H_i$ the
 set $D_i\cup\{a_i\}$ two-dominates. Indeed, away from $a_i,b_i$ no
@@ -218,7 +220,7 @@ $(\ga(H)-1)/h>\cs(d)-\epsilon$. This proves the formula.
 
 Now put $\epsilon=\eta/(k+1)$. Independently for each degree in
 Corollary~\ref{cor:ring} choose a graph $H_d$ of order $h_d$ whose
-ratio in \eqref{eq:finite} exceeds $\cs(d)-\epsilon$. Take an integer
+ratio in \eqref{eq:finite} exceeds $\cs(d)-\epsilon$. Take a positive integer
 $m\ge N$ divisible by every $2h_d$ and large enough that $k/m<\epsilon$.
 Apply \eqref{eq:repeat} with $r=m/h_d$ in each degree. The resulting
 blocks $F_d$ have common order $m$. One more switch gives
@@ -257,12 +259,13 @@ two-dominates and their sizes sum to $n+a$.
 \end{proof}
 
 \noindent
-This is the max-cut argument for minimum degree three recalled in
-\cite[Section 1.3]{BJ}, with an explicit charge for small degrees.
+This is the max-cut argument for minimum degree three of Caro and
+Roditty~\cite{CR} (recalled in \cite[Section 1.3]{BJ}), with an
+explicit charge for small degrees.
 If \eqref{eq:Q} fails at $q\le2$, then
 $2m(q+a)\le n+a\le5a$. This is impossible for $m\ge3$.
 For $m=2$ it implies $4q\le a\le4$, hence $q=1$ and $a=4$.
-But $n\le8$ would then give $20\le n+a\le12$.
+But $n\le4m=8$ would then give $20=2m(q+a)\le n+a\le12$.
 At $q=3$ failure requires
 \[
         6m+2ma\le n+a\le4m+5a,\qquad 2m\le(5-2m)a .
@@ -290,7 +293,8 @@ the different degree classes, observe that
 \end{equation}
 
 \begin{proposition}\label{prop:bound}
-In an admissible graph with a vertex of degree at least three, put
+For every $p\in(0,1)$ and every admissible graph with a vertex of
+degree at least three, put
 $\ell=n_1$ and $b=n_2$. Then
 \begin{equation}\label{eq:expect}
  \ga(G)\le \mathbb E|R(S)|<
@@ -344,7 +348,6 @@ $125\ga(G)\le25n+704m+100$ and $n\le56m+4$ imply
 $21m\le200$ under failure. This proves the first two parts of
 Theorem~\ref{th:bounds}.
 
-\newpage
 \section{Two vertices of small degree}\label{sec:leaves}
 
 Assume throughout this section that $a=2$ and \eqref{eq:Q} fails.
@@ -416,8 +419,9 @@ probability $p$, saving $B_p(d)$. For distinct supports of degrees
 $d,e$ the saving is at least $L_p(d)+L_p(e)$ by linearity of expectation.
 
 Keep $p=4/23$. A support has degree at least two by connectedness
-and $n>2$. Since $L_p(d+1)/L_p(d)=zd/(d-1)$ decreases for $d\ge2$,
-the minimum on $[2,D]$ occurs at an endpoint. Clearing denominators gives the rational comparisons
+and $n>2$. Since $L_p(d+1)/L_p(d)=zd/(d-1)$ decreases for $d\ge2$, the sequence
+$L_p(d)$ is unimodal on $d\ge2$ and attains its minimum on $[2,D]$
+at an endpoint. Clearing denominators gives the rational comparisons
 \[
  \begin{aligned}
  \min\{L_p(2),L_p(35)\}&>0.007374,\\
@@ -432,7 +436,6 @@ two distinct supports both of degree at most $40$. This completes
 the proof of Theorem~\ref{th:bounds}.
 
 
-\newpage
 \section{What the degreewise estimates give}\label{sec:comparison}
 
 For comparison with Theorem~\ref{th:main}, consider the best expectation
@@ -487,11 +490,29 @@ with $J_d$ and rounds outwards. Even changing each of the five active
 tabular inputs by $10^{-5}$ changes the sum by at most $5\cdot10^{-5}$.
 
 At $q=5$ the first eight degrees already use $3.71833$ of the target
-$5$ in this comparison. The next four contribute about $1.40313$
-against a remaining $1.28167$. Thus for $5\le q\le8$ a bound obtained
-by merely summing these estimates falls short. The actual extremal
-densities could be smaller. Table~\ref{tab:comparison} gives no
-lower bound on $S_q$ and makes no claim of optimality across methods.
+$5$ in this comparison, while the next four contribute about $1.40313$
+against a remaining $1.28167$. Thus for $5\le q\le8$ summing these
+degreewise bounds falls short. Since $\beta_d<1/4$ for all $d\ge21$
+(and $J_d>0.30$ throughout \cite[Table~1]{BJ}), extending the
+benchmark to $q=9$ ($3\le d\le30$) already gives
+$M_9\in[8.963674573,8.963674574]<9$; hence $M_q>q$ holds precisely
+on $5\le q\le8$.
+
+The first two benchmark terms are exact: Lemma~\ref{lem:cut} gives
+$\cs(d)\le1/2$ for $d\ge3$, whereas applying the cyclic switch to
+$r\ge2$ copies of $K_4$ (respectively, $K_{4,4}$) yields connected
+$3$-regular graphs of order $4r$ with $\ga=2r$ (respectively,
+$4$-regular graphs of order $8r$ with $\ga=4r$), proving
+$\cs(3)=\cs(4)=1/2$. (In a switched $K_4$-block the two uncut
+vertices force $|D_i|\ge2$; in a switched $K_{4,4}$-block with
+deleted edge $a_1b_1$, if $|D_i|\le3$ then some bipartition side $X$
+has $|D_i\cap X|\le1$, leaving on the opposite side either an uncut
+vertex with only one neighbour in $D$ when $|D_i\cap X|=1$, or a
+vertex with zero internal and at most one external neighbour in $D$
+when $|D_i\cap X|=0$.) Whether $\cs(5)<1/2$ remains open; \cite{BJ}
+improves $1/2$ starting at $\delta=6$. For $d\ge5$ the actual
+extremal densities could be smaller, and Table~\ref{tab:comparison}
+gives no lower bound on $S_q$.
 
 \subsection{A test in the other direction}
 A lower bound can come from explicit graphs. To see the scale of this test, take $q=4$
@@ -508,7 +529,6 @@ The failure threshold would be $48$. This example illustrates how to
 check the inputs to \eqref{eq:finite} and why even exact block minima
 need not yield a decisive comparison.
 
-\newpage
 \section{Verification and scope}\label{sec:verification}
 
 The accompanying \href{https://github.com/ShakeCrane/Mathematics/tree/main/lean/QuartileTwoDomination}{Lean library}
@@ -548,10 +568,13 @@ Two supports & \texttt{TwoLeaves.q17\_a2\_distinct\_supports\_max\_deg\_ge\_41}\
 \end{tabular}
 \end{table}
 
-The comparison in Section~\ref{sec:comparison} is a separate
-calculation. The Python script builds five rings. In the order-$96$ example
-it also checks the repair for all $32\,768$ local subsets, allowing
-both external neighbours to be selected. These checks do not
+The comparison and sharpness checks in Section~\ref{sec:comparison}
+are outside the Lean audit. The Python script encloses $M_q$ through
+$q=9$, builds five circulant rings, and checks the exact
+two-domination numbers of the switched $K_4$-rings ($r=2,3$) and
+$K_{4,4}$-ring ($r=2$). In the order-$96$ example it also checks the
+repair for all $32\,768$ local subsets, allowing both external
+neighbours to be selected. These checks do not
 enumerate the graphs in Table~\ref{tab:caps}. In particular, we
 neither exclude all remaining degree lists nor exhibit a failure
 of \eqref{eq:Q}.
@@ -566,14 +589,34 @@ reviewing references and drafting the manuscript.
 \bibitem{BJ}
 C. Bujt\'as and S. Jask\'o,
 \emph{Bounds on the 2-domination number},
-\href{https://arxiv.org/abs/1612.08301v1}{arXiv:1612.08301v1}
-(2016), especially Theorem~1 and Table~1.
+Discrete Appl. Math. \textbf{242} (2018), 4--15,
+\href{https://doi.org/10.1016/j.dam.2017.05.014}{doi:10.1016/j.dam.2017.05.014};
+preprint \href{https://arxiv.org/abs/1612.08301v1}{arXiv:1612.08301v1}
+(2016), Theorem~1 and Table~1.
+
+\bibitem{CR}
+Y. Caro and Y. Roditty,
+\emph{A note on the $k$-domination number of a graph},
+Int. J. Math. Math. Sci. \textbf{13} (1990), no.~1, 205--206,
+\href{https://doi.org/10.1155/S016117129000031X}{doi:10.1155/S016117129000031X}.
+
+\bibitem{CFHV}
+M. Chellali, O. Favaron, A. Hansberg and L. Volkmann,
+\emph{$k$-domination and $k$-independence in graphs: A survey},
+Graphs Combin. \textbf{28} (2012), no.~1, 1--55,
+\href{https://doi.org/10.1007/s00373-011-1040-3}{doi:10.1007/s00373-011-1040-3}.
 
 \bibitem{WOW}
-E. DeLaVina,
+E. DeLaVi\~na,
 \emph{Written on the Wall II: Conjectures of Graffiti.pc},
 \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{University of Houston--Downtown},
 Conjecture~389a, online list, accessed 23 December 2026.
+
+\bibitem{FJ}
+J. F. Fink and M. S. Jacobson,
+\emph{$n$-domination in graphs},
+in \emph{Graph Theory with Applications to Algorithms and Computer Science},
+Wiley, New York, 1985, pp.~283--300.
 
 \bibitem{FC}
 Google DeepMind and contributors,

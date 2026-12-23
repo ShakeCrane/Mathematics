@@ -56,6 +56,11 @@ q 7 sum 7.290521047 7.290521048 difference 0.290521047 0.290521048
 25      0.31309   [0.217239135, 0.217239136]
 26      0.31192   [0.211138995, 0.211138996]
 q 8 sum 8.173321520 8.173321521 difference 0.173321520 0.173321521
+27      >0.30     [0.205402074, 0.205402075]
+28      >0.30     [0.199995809, 0.199995810]
+29      >0.30     [0.194891487, 0.194891488]
+30      >0.30     [0.190063682, 0.190063683]
+q 9 sum 8.963674573 8.963674574 difference -0.036325427 -0.036325426
 Ring q 4 m 12 n 96 degree range (3, 10)
 Block minima [6, 4, 4, 3, 3, 3, 3, 2] ring lower bound 20
 Local repair tests 32768
@@ -63,4 +68,7 @@ Ring q 5 m 16 n 192 degree range (3, 14)
 Ring q 6 m 20 n 320 degree range (3, 18)
 Ring q 7 m 24 n 480 degree range (3, 22)
 Ring q 8 m 28 n 672 degree range (3, 26)
+Sharp ring K4 copies 2 n 8 gamma2 4
+Sharp ring K4 copies 3 n 12 gamma2 6
+Sharp ring K4,4 copies 2 n 16 gamma2 8
 All finite checks passed.

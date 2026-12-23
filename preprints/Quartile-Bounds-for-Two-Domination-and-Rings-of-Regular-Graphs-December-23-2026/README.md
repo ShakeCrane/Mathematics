@@ -10,7 +10,7 @@ This is an unreviewed repository preprint. It studies the exact rank `n/4` for c
 
 * A cyclic switch preserves the degree list and loses at most one unit of two-domination per block. Theorem 1.1 identifies the upper limiting density in connected regular graphs with a supremum of finite ratios. It proves that the conjecture would imply a sum bound over degrees 3 through `4q−6` for every `q ≥ 4`.
 * Theorem 1.2 proves the proposed inequality for `q ≤ 2`, for `q = 3` off a single parameter tuple, for `q ≥ 19`, and for `q = 18` with at least one vertex of degree at most two. Any failure with exactly two such vertices has order at most 620. At `q = 17` it requires order 128, two leaves and large support degrees.
-* The comparison in Table 2 uses the published Bujtás–Jaskó decimals and optimized one-sample Bernoulli expectations. Their sums exceed the target for `q = 5, 6, 7, 8`. This gives no counterexample or lower bound for the extremal sum.
+* The comparison in Table 2 uses the Bujtás–Jaskó Table 1 decimals and optimized one-sample Bernoulli expectations. Their sums exceed the target precisely on `q = 5, 6, 7, 8` (dropping below `9` at `q = 9`). Cyclic rings of `K_4` and `K_{4,4}` show that the first two entries `c*_conn(3) = c*_conn(4) = 1/2` are exact; for `d >= 5` Table 2 gives no lower bound for the extremal sum.
 
 ## Evidence and files
 

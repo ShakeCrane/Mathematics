@@ -120,6 +120,17 @@ def comparison():
             require(right+err < q if q == 4 else left-err > q, ("comparison", q))
             print("q", q, "sum", decimals(left), decimals(right, up=True),
                   "difference", decimals(left-q), decimals(right-q, up=True))
+    # Extend to q = 9 (d = 27..30): beta_d < 0.21 < 0.30803 (BJ16 at d = 30).
+    for d in range(27, 31):
+        l, u = minimum_interval(d)
+        require(u < Q(1, 4), ("subquarter", d))
+        print(f"{d:2}      >0.30     [{decimals(l)}, {decimals(u, up=True)}]")
+        left += l
+        right += u
+    err = Q(5, 100000)
+    require(right+err < 9, ("comparison", 9))
+    print("q 9 sum", decimals(left), decimals(right, up=True),
+          "difference", decimals(left-9), decimals(right-9, up=True))
 
 
 def connected(adj):
@@ -191,10 +202,56 @@ def small_check():
         ring(q, 4*q-4)
 
 
+def sharp_rings():
+    # Exact two-domination checks for cyclic rings of K_4 (d=3) and K_{4,4} (d=4).
+    def exact_gamma2(adj):
+        n = len(adj)
+        for r in range(1, n+1):
+            for comb in combinations(range(n), r):
+                mask = 0
+                for v in comb:
+                    mask |= 1 << v
+                if all((mask & (1 << v)) or (adj[v] & mask).bit_count() >= 2 for v in range(n)):
+                    return r
+        return n
+
+    def switch_copies(block, a, b, copies):
+        h = len(block)
+        adj = [0] * (copies * h)
+        for idx in range(copies):
+            off = idx * h
+            for u in range(h):
+                for v in range(u+1, h):
+                    if (block[u] & (1 << v)) and not (u == a and v == b):
+                        adj[off+u] |= 1 << (off+v)
+                        adj[off+v] |= 1 << (off+u)
+            nxt = ((idx + 1) % copies) * h
+            adj[off+b] |= 1 << (nxt+a)
+            adj[nxt+a] |= 1 << (off+b)
+        sets = [{v for v in range(len(adj)) if adj[u] & (1 << v)} for u in range(len(adj))]
+        require(connected(sets), "sharp ring connected")
+        return adj
+
+    k4 = [0b1110, 0b1101, 0b1011, 0b0111]
+    for copies in (2, 3):
+        g = switch_copies(k4, 0, 1, copies)
+        require(all(x.bit_count() == 3 for x in g), "k4 3-regular")
+        val = exact_gamma2(g)
+        require(val == 2 * copies, ("k4 ring", copies, val))
+        print(f"Sharp ring K4 copies {copies} n {4*copies} gamma2 {val}")
+    k44 = [0b11110000]*4 + [0b00001111]*4
+    g = switch_copies(k44, 0, 4, 2)
+    require(all(x.bit_count() == 4 for x in g), "k44 4-regular")
+    val = exact_gamma2(g)
+    require(val == 8, ("k44 ring", 2, val))
+    print("Sharp ring K4,4 copies 2 n 16 gamma2", val)
+
+
 if __name__ == "__main__":
     print("Command: python3 experiment.py")
     print(python_implementation(), python_version(), "standard library, exact rational arithmetic")
     reductions()
     comparison()
     small_check()
+    sharp_rings()
     print("All finite checks passed.")
