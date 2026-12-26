@@ -43,7 +43,7 @@ For manuscripts with archived PDFs, the corresponding `article.pdf` is stored be
 
 ## Family 007
 
-The [two-domination verification record](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support/verification.md) maps both main theorems to their Lean declarations. Run the following commands at the repository root to reproduce the focused checks.
+The [two-domination verification record](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support/verification.md) maps all three main theorems (v2.0: 35 modules, 297 audited declarations) to their Lean declarations. Run the following commands at the repository root to reproduce the focused checks.
 
 ```sh
 (cd lean && lake build && lake env lean QuartileTwoDomination/AxiomAudit.lean)

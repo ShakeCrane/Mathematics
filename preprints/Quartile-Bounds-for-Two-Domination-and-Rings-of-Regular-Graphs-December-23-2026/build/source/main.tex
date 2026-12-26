@@ -13,6 +13,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 \newcommand{\ga}{\gamma_2}
 \newcommand{\cs}{c^{*}_{\mathrm{conn}}}
@@ -29,145 +31,270 @@
 \vspace{2pt}
 {\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
 \vspace{9pt}
-{\small 23 December 2026\par}
+{\small 26 December 2026\quad (Version 2.0; revises v1, 23 December 2026)\par}
 \end{center}
 
 \begin{quotation}\small
 \noindent\textsc{Abstract.}
-For a connected graph of order divisible by four, let $q$ be the first
-degree quartile, $m$ the largest degree multiplicity and $a$ the number
-of vertices of degree at most two. We study the proposed inequality
-$\ga<m(q+a)$ for the two-domination number. A cyclic edge switch
-gives, for $q\ge4$, the necessary inequality
-$\sum_{d=3}^{4q-6}\cs(d)\le q$ for the upper limiting densities of
-connected regular graphs. The switch costs at most one vertex per block
-and gives a supremum formula over finite graphs for each density. For $5\le q\le8$
-the degreewise estimates obtained from the Bujt\'as--Jask\'o table and
-optimized Bernoulli sampling still exceed the required sum.
-In the other direction, a telescoping estimate proves the proposed
-inequality for $q\ge19$ and bounds the order of any counterexample with
-$a=2$ by $620$. At $(q,a)=(17,2)$ it forces two leaves and large
-degrees at their neighbours. The graph bounds and the conditional
-density theorem are formalized in Lean~4. The general conjecture
-remains unresolved here.
+For a connected simple graph $G$ on $n>2$ vertices, let $m$ be the
+largest degree multiplicity, $a$ the number of vertices of degree at
+most two, and $q$ the first degree quartile. We study the proposed
+inequality $\ga(G)<m(q+a)$ from Graffiti.pc Conjecture~389a,
+distinguishing the exact rank $q=d_{n/4}$ ($4\mid n$), the disproved
+floor rank $q=d_{\max(1,\lfloor n/4\rfloor)}$, and the open ceiling
+rank $q=d_{\lceil n/4\rceil}$. First, retaining the exact-rank
+regular-graph obstruction, a cyclic edge switch shows that the
+conjecture forces $\sum_{d=3}^{4q-6}\cs(d)\le q$ for every $q\ge4$,
+with $\cs(d)=\sup_{H\in\mathcal R_d}(\ga(H)-1)/|H|$ and
+$\cs(3)=\cs(4)=1/2$; degreewise estimates from Bujt\'as--Jask\'o and
+one-sample Bernoulli optimization exceed $q$ precisely on $5\le q\le8$.
+Second, in this major revision (v2.0) we eliminate the sole
+$q=3$ boundary tuple $(q,m,a,n)=(3,2,4,24)$ via $7$-subset
+hypergeometric averaging, and remove the divisibility assumption
+$4\mid n$ across all upper and middle-quartile bounds so that every
+new result covers the ceiling rank directly. A general
+Hub+MIS+Bernoulli coupling closes $q\ge18$ for all $m\ge2$ and
+$a\ge0$, closes $q\ge16$ whenever $a\ge1$ (together with $q=17,m=2,
+a=0$ and the diagonals $q+a\ge17$ with $q\ge14$ at $m=2$ via
+hypergeometric alteration), and closes all graphs with $a\ge5$. At $q=5$, a
+finite-pivot truncation at $d=15$ cuts the $a\ge1$ multiplicity
+threshold from $m\ge3805$ (infinite tail) to $m\ge43$ (an 88-fold
+reduction) and proves $q=5,a\ge3,m\ge3$. Any ceiling-rank failure
+with $a\ge2$ satisfies $4\le q\le14$, $a\le4$, $m\le8$, and
+$n\le232$ (down from $n\le620$ for $a=2$ in v1). All main theorems
+and bounds are formalized in Lean~4. Both the exact-rank and
+ceiling-rank conjectures remain open in general.
 \end{quotation}
 
-\section{The quartile question}\label{sec:start}
+\section{The quartile question and summary of v2 advances}\label{sec:start}
 
 Let $G=(V,E)$ be a finite simple graph. Following Fink and
 Jacobson~\cite{FJ} (see also the survey~\cite{CFHV}), a set
 $D\subseteq V$ is \emph{two-dominating} if every vertex in
-$V\setminus D$ has at least two neighbours in $D$. Write $\ga(G)$ for the minimum size of such a
-set. There is no requirement on vertices of $D$.
+$V\setminus D$ has at least two neighbours in $D$. Write $\ga(G)$ for
+the minimum cardinality of such a set. There is no requirement on
+vertices of $D$.
 
-Call $G$ admissible if it is connected, $n=\vv>2$ and $4\mid n$.
-For its degrees $d_1\le\cdots\le d_n$ put
+For a connected simple graph $G$ of order $n=\vv>2$ with
+nondecreasing degree sequence $d_1\le d_2\le\cdots\le d_n$, put
 \[
- n_j=\card{\{v:\ddg v=j\}},\qquad
- m=\max_j n_j,\qquad a=n_1+n_2,\qquad q=d_{n/4}.
+ n_j=\card{\{v\in V:\ddg v=j\}},\qquad
+ m=\max_j n_j,\qquad a=n_1+n_2.
 \]
-The exact-rank version of Graffiti.pc Conjecture~389a on
-DeLaVi\~na's list \cite{WOW,FC} asks whether every admissible graph satisfies
+DeLaVi\~na's \emph{Written on the Wall II} list~\cite{WOW}
+(Conjecture~389a; Formal Conjectures~\cite{FC}) asks whether
 \begin{equation*}\tag{Q}\label{eq:Q}
-                 \ga(G)<m(q+a).
+ \ga(G) \le m(q+a)-1,
 \end{equation*}
-The strict inequality is essential. A counterexample has
-$\ga(G)\ge m(q+a)$, including equality. The rank convention is essential
-too. Oliver's eleven-vertex example \cite{Oliver} concerns the extension
-using a floor rank. Its order excludes it from \eqref{eq:Q}.
+equivalently $\ga(G)<m(q+a)$ since all terms are integers. The
+strict inequality is essential: equality counts as a failure. Because
+WOWII Definition~96 writes the first quartile as $d_{n/4}$ without
+specifying a rounding rule, Formal Conjectures~\cite{FC} separates
+three distinct statements:
+\begin{itemize}
+\item \emph{Exact rank} (\texttt{conjecture389a}): $4\mid n$ and
+  $q=d_{n/4}$. Status: \textbf{open}.
+\item \emph{Floor rank} (\texttt{variants.floor}): arbitrary $n>2$
+  and $q_{\mathrm{floor}}=d_{\max(1,\lfloor n/4\rfloor)}$.
+  Status: \textbf{disproved}. The $11$-vertex connected graph with
+  degrees $1,1,3,3,4,4,5,5,6,6,8$, parameters $(m,a)=(2,2)$,
+  and $\ga(G)=6$ was identified on Thesis (Unit~3007)~\cite{Thesis3007}
+  and Lean-verified by J.~Oliver~\cite{Oliver}; it has
+  $q_{\mathrm{floor}}=d_2=1$ and bound $2(1+2)-1=5<6$.
+\item \emph{Ceiling rank} (\texttt{variants.ceil}): arbitrary $n>2$
+  and $q_{\mathrm{ceil}}=d_{\lceil n/4\rceil}$. Status: \textbf{open}.
+  On Oliver's $11$-vertex graph, $q_{\mathrm{ceil}}=d_3=3$, giving
+  bound $2(3+2)-1=9\ge6$ (slack~$3$).
+\end{itemize}
+Whenever $4\mid n$ we have $\lceil n/4\rceil=n/4$, so every bound
+proved for $q_{\mathrm{ceil}}$ immediately implies the corresponding
+statement for $q=d_{n/4}$. We call $G$ \emph{admissible} when it is
+connected, $n>2$, and $4\mid n$, and \emph{weakly admissible} when it
+is connected and $n>2$ (no divisibility condition on $n$).
 
-Two graphs with the same degree list can have quite different local
-constraints on $D$. Our first result uses this freedom to put many
-regular graphs in one admissible graph. For $d\ge2$ let $\mathcal R_d$
-be the class of finite connected $d$-regular simple graphs and set
+An adjacent problem on the same list, Graffiti.pc Conjecture~387,
+replaces the first quartile by the upper median degree
+$d_{\lfloor n/2\rfloor+1}$ and asks for $\ga(G)\le n-d_{\lfloor
+n/2\rfloor+1}+1$; this was recently proved by Jun Qing~\cite{Qing}
+using a polynomial linear-dependence argument on the complement graph.
+Conjecture~389a is qualitatively different because the degree
+multiplicity $m$ enters multiplicatively with $q+a$.
+
+\subsection{Relationship to version 1.0}
+This paper is Version~2.0, a substantial revision and expansion of
+our alphaXiv preprint of 23~December~2026~\cite{FangV1}
+(\texttt{doi:10.83249/yv41-6240}). It retains the cyclic-switch
+obstruction and benchmark comparison of v1 while resolving every
+boundary left open at $q=3$ and $q=18$, introducing a general
+Hub+MIS+Bernoulli coupling and a finite-pivot truncation at $q=5$,
+integrating exact hypergeometric sampling without replacement and
+pool-domination alterations on the $m=2$ diagonals, and lifting all
+reductions from $4\mid n$ to the ceiling rank $q_{\mathrm{ceil}}$.
+Table~\ref{tab:v1v2} gives a row-by-row comparison of the v1 and v2
+boundaries.
+
+\begin{table}[ht]
+\caption{Comparison of sufficient conditions proving $\ga(G)<m(q+a)$
+between v1~\cite{FangV1} ($4\mid n$, exact rank) and v2 (no $4\mid n$,
+ceiling rank, hence also exact rank). Note that v1 gave no finite
+threshold for $(q,a)=(5,1)$; the ratio $3805\to43$ compares the
+infinite-tail and finite-pivot ($d=15$) bounds inside v2's
+$K=6$ Hub+MIS module.}\label{tab:v1v2}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$q$ & $a$ & v1 ($4\mid n$) & v2 (ceiling, all $n>2$) & Method / Lean module\\
+\midrule
+$\le 2$ & any & all $m\ge2$ & all $m\ge2$ & Max cut (\texttt{Ceiling})\\
+$3$ & any & except $(2,4,24)$ & \textbf{all $m\ge2$} & $7$-subset hyp.\ (\texttt{Q3Closed})\\
+$4$ & $a=1$ & --- & $m\ge5$ & Bern.\ $p=0.37$ (\texttt{BernUniversal})\\
+$4$ & $a\ge2$ & $m\ge4$ ($a=2$) & $m\ge3$ & Hub+MIS slack (\texttt{HubMisSlack})\\
+$5$ & $a=1$ & --- & $m\ge43$ (vs.\ $3805$ inf.) & $K{=}6$, pivot $d{=}15$ (\texttt{HubMisK6})\\
+$5$ & $a=2$ & $m\ge5$ & $m\ge4$ & $K{=}6$, pivot $d{=}15$ (\texttt{HubMisK6})\\
+$5$ & $a\ge3$ & --- & $m\ge3$ & $K{=}6$, pivot $d{=}15$ (\texttt{HubMisK6})\\
+$6$--$13$ & $a=2$ & see Table~\ref{tab:caps} & $m\ge[6,8,9,9,8,7,5,4]$ & \texttt{HubMisK6/Slack/Mid}\\
+$6$--$13$ & $a\ge3$ & --- & $m\ge4$ ($m\ge3$ at $12,13$) & \texttt{HubMisSlack/Mid}\\
+$14$ & $a=1$ & --- & $m\ge26$ & \texttt{HubMisMid}\\
+$14$ & $a=2$ & $m\ge5$ & $m\ge3$ & \texttt{HubMisMid}\\
+$14$ & $a\ge3$ & --- & \textbf{all $m\ge2$} & \texttt{Double} + \texttt{HubMisMid}\\
+$15$ & $a=1$ & --- & $m\ge6$ & \texttt{HubMisMid}\\
+$15$ & $a\ge2$ & $m\ge4$ ($a=2$) & \textbf{all $m\ge2$} & \texttt{Double} + \texttt{HubMisMid}\\
+$16$ & $a=1$ & $m\ge10$ & \textbf{all $m\ge2$}$^{\dagger}$ & \texttt{HubMisP16/Param} + \texttt{Double}\\
+$16$ & $a\ge2$ & $m\ge3$ ($a=2$) & \textbf{all $m\ge2$} & \texttt{Double} + \texttt{HubMisParam}\\
+$17$ & $a=0$ & --- & $m=2$ closed & \texttt{Double} + \texttt{M2B34Closed}\\
+$17$ & $a\ge1$ & $m\ge4$ ($a=1$)$^{\ddagger}$ & \textbf{all $m\ge2$} & \texttt{HubMisP16}\\
+$18$ & $a\ge0$ & $a\ge1$ only & \textbf{all $m\ge2,a\ge0$} & \texttt{HubMisP16} ($p=1/6,D=9$)\\
+$\ge19$ & $a\ge0$ & all $m\ge2$ & \textbf{all $m\ge2,a\ge0$} & Bern.\ / \texttt{HubMisP16}\\
+any & $a\ge5$ & --- & \textbf{all $q,m\ge2$} & \texttt{Ceiling} + \texttt{HubMisSlack}\\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}{\scriptsize
+$^{\dagger}$At $(q,a)=(16,1)$ the progression is: v1 $m\ge10$ $\to$
+\texttt{HubMisP16} ($p{=}1/6$) $m\ge4$ $\to$ \texttt{HubMisParam} $m\ge3$
+$\to$ \texttt{Double}+\texttt{M2B34Closed} $m\ge2$.\\
+$^{\ddagger}$In v1, $a=2,q=17$ was also narrowed to $(m,n)=(2,128)$
+with two forced leaves and support degrees $\ge36$ (shared $\ge37$,
+distinct $\max\ge41$).}
+\end{table}
+
+\subsection{Main theorems}
+For $d\ge2$, let $\mathcal R_d$ be the class of finite connected
+$d$-regular simple graphs, and define the upper limiting density
 \begin{equation}\label{eq:dens}
  \cs(d)=\inf_{N\ge1}\ \sup_{\substack{H\in\mathcal R_d\\ |H|\ge N}}
                    \frac{\ga(H)}{|H|},
  \qquad |H|=\card{V(H)}.
 \end{equation}
-Thus orders at which no such graph exists are simply omitted.
+Orders at which no graph in $\mathcal R_d$ exists are omitted.
 
-Bounds depending on minimum degree, including probabilistic estimates
-of Hansberg and Volkmann \cite{HV} and the changing-weight method of
-Bujt\'as and Jask\'o \cite{BJ}, give useful comparisons for regular graphs. We retain the
-whole multiplicity constraint in the sampling argument.
-Hoppen and Mansan \cite{HM} study random regular graphs and graphs
-of sufficiently large girth. The supremum in \eqref{eq:dens} includes
-graphs with arbitrarily many short cycles.
-
-
-\begin{theorem}[Regular graph obstruction]\label{th:main}
+\begin{theorem}[Regular graph obstruction; preserved from v1]\label{th:main}
 For each $d\ge2$,
 \begin{equation}\label{eq:finite}
-             \cs(d)=\sup_{H\in\mathcal R_d}
-                    \frac{\ga(H)-1}{|H|}.
+ \cs(d)=\sup_{H\in\mathcal R_d}\frac{\ga(H)-1}{|H|}.
 \end{equation}
-Fix $q\ge4$, set $k=4q-8$ and let $S_q=\sum_{d=3}^{4q-6}\cs(d)$.
-For every $\eta>0$ and every integer $N\ge1$ there is an admissible graph $G$
-of order $km$ with $m\ge N$, exactly $m$ vertices of every degree
-from $3$ to $4q-6$, and
+Fix $q\ge4$, set $k=4q-8$, and let $S_q=\sum_{d=3}^{4q-6}\cs(d)$.
+For every $\eta>0$ and every integer $N\ge1$ there is an admissible
+graph $G$ of order $km$ with $m\ge N$, exactly $m$ vertices of every
+degree from $3$ to $4q-6$, and
 \begin{equation}\label{eq:approx}
-                      \ga(G)/m>S_q-\eta .
+ \ga(G)/m > S_q - \eta.
 \end{equation}
-In particular, \eqref{eq:Q} for all admissible graphs implies $S_q\le q$.
+In particular, \eqref{eq:Q} for all admissible graphs (and therefore
+also for the ceiling rank on all weakly admissible graphs) implies
+$S_q\le q$.
 \end{theorem}
 
-The sum in this theorem involves independent extremal problems.
-Taking an upper limit of sums at a common order would give the wrong
-direction for the desired implication. Formula~\eqref{eq:finite} lets us
-choose one finite graph per degree and repeat it at a common multiple
-of all the orders. This also gives a finite test for a possible
-disproof. A collection of blocks for which the ratios on the right
-of \eqref{eq:finite} sum to more than $q$ would suffice.
+The obstruction lives at $a=0$. In the opposite direction, our two
+new main theorems cover the ceiling rank $q=q_{\mathrm{ceil}}$ for
+every connected graph of order $n>2$, without requiring $4\mid n$.
 
-The obstruction uses graphs with $a=0$. In the opposite direction,
-we can rule out several ranges of $q$ and obtain more precise
-restrictions when there are a few low-degree vertices. A \emph{support} means a neighbour of a leaf.
-
-\begin{theorem}[Restrictions on failure]\label{th:bounds}
-Suppose an admissible graph fails \eqref{eq:Q}.
+\begin{theorem}[End-range and high-$a$ closure for ceiling rank]\label{th:ends}
+Let $G$ be a weakly admissible graph with $q=q_{\mathrm{ceil}}$,
+$m=\max_j n_j$, and $a=n_1+n_2$. Then $\ga(G)<m(q+a)$ holds whenever
+at least one of the following holds:
 \begin{enumerate}
-\item Either $(q,m,a,n)=(3,2,4,24)$ or $4\le q\le18$.
-If $q=18$ then $a=0$.
-\item If $a=1$, then $q=16$ forces $m\le9$ and $q=17$ forces $m\le3$.
-\item If $a=2$, then $4\le q\le17$, $m\le17$ and $n\le620$.
-At $q=16$ one must have $(m,n)=(2,120)$.
-At $q=17$ one must have $(m,n)=(2,128)$, with two leaves and
-no vertex of degree two. Each support has degree at least $36$.
-A common support has degree at least $37$. For distinct supports
-at least one has degree at least $41$.
+\item $q\le3$ (eliminating the v1 exception $(q,m,a,n)=(3,2,4,24)$);
+\item $q\ge18$ (for all $m\ge2$ and all $a\ge0$);
+\item $q\ge16$ and $a\ge1$;
+\item $q\ge17$ and $m=2$;
+\item $q\ge15$ and $a\ge2$;
+\item $q\ge14$ and $a\ge3$;
+\item $a\ge5$ (for all $q$ and $m\ge2$).
 \end{enumerate}
+In particular, every clause also holds for the exact rank $q=d_{n/4}$
+whenever $4\mid n$.
 \end{theorem}
+
+\begin{theorem}[Middle-quartile thresholds and global $a\ge2$ order caps]\label{th:mid}
+Let $G$ be a weakly admissible graph with $q=q_{\mathrm{ceil}}$. Then
+$\ga(G)<m(q+a)$ holds in every upward-closed region below:
+\begin{enumerate}
+\item For $a\ge1$: $(q,m)\in\{(4,\ge5),\,(5,\ge43),\,(14,\ge26),\,(15,\ge6)\}$.
+\item For $a\ge2$ and $4\le q\le14$: $m\ge m_2(q)$, where\\
+  $(m_2(4),\ldots,m_2(14))=(3,4,6,8,9,9,8,7,5,4,3)$.
+\item For $a\ge3$ and $5\le q\le13$ (with $q=4$, $m\ge3$ covered by
+  item~2): $m\ge m_3(q)$, where\\
+  $(m_3(5),\ldots,m_3(13))=(3,4,4,4,4,4,4,3,3)$.
+\item For $a\ge4$ and $q\ge4$: $m\ge3$.
+\end{enumerate}
+Consequently, if a weakly admissible graph fails \eqref{eq:Q} for
+$q=q_{\mathrm{ceil}}$ with $a\ge2$, then $4\le q\le14$, $a\le4$,
+$m\le8$, and $n\le232$. More precisely:
+\begin{itemize}
+\item if $a=2$, then $4\le q\le14$, $m\le8$, and $n\le232$
+  (attained at $q=9,10$);
+\item if $a=3$, then $4\le q\le13$, $m\le3$, and $n\le120$
+  (attained at $q=11$);
+\item if $a\ge4$, then $a=4$, $m=2$, $4\le q\le13$, and $n\le104$
+  (attained at $q=13$).
+\end{itemize}
+\end{theorem}
+
+The earlier v1 bounds for $a=2$ ($n\le620$, plus forced-leaf support
+bounds $36,37,41$ at $(q,a)=(17,2)$ under $4\mid n$) remain archived
+in the Lean library (\texttt{Bands}, \texttt{Rational},
+\texttt{OneLeaf}, \texttt{TwoLeaves}, \texttt{Reductions}) and are
+strictly superseded by Theorems~\ref{th:ends} and~\ref{th:mid}.
 
 \section{Joining regular graphs}\label{sec:ring}
+
+For completeness, we retain the self-contained proof of
+Theorem~\ref{th:main} from v1~\cite{FangV1}. Bounds depending on
+minimum degree include probabilistic estimates of Hansberg and
+Volkmann~\cite{HV} and the changing-weight method of Bujt\'as and
+Jask\'o~\cite{BJ}; Hoppen and Mansan~\cite{HM} study random regular
+graphs and graphs of large girth. The supremum in~\eqref{eq:dens}
+includes connected regular graphs with arbitrarily many short cycles.
 
 \begin{lemma}[Cyclic switch]\label{lem:switch}
 Let $H_1,\ldots,H_k$ be disjoint connected graphs of the same order
 and minimum degree at least two, with $k\ge2$. There is a connected
-graph $G$ on their union that preserves each vertex degree and satisfies
+graph $G$ on their union that preserves each vertex degree and
+satisfies
 \begin{equation}\label{eq:loss}
-                 \ga(G)\ \ge\ \sum_{i=1}^k\ga(H_i)-k .
+ \ga(G) \ge \sum_{i=1}^k\ga(H_i) - k.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Each block contains a cycle, since a finite tree of order at least
 two has a leaf. Choose an edge $a_i b_i$ on such a cycle. Delete all
-these edges and insert $b_i a_{i+1}$, reading indices modulo $k$.
-The remaining part of each block is connected. The new edges join
-the blocks in cyclic order. Because $a_i\ne b_i$ in each block, the inserted edges are pairwise
-distinct even when $k=2$ and cross between blocks, so the graph is
-simple and each affected degree is restored. (Equal block order is
-not used here and is retained for Corollary~\ref{cor:ring} and the
-Lean product indexing.) See Figure~\ref{fig:join}.
+these edges and insert $b_i a_{i+1}$, reading indices modulo~$k$.
+The remaining part of each block is connected, and the new edges join
+the blocks in cyclic order. Because $a_i\ne b_i$ in each block, the
+inserted edges are pairwise distinct even when $k=2$ and cross
+between blocks, so $G$ is simple and every degree is restored.
+(Equal block order is not used here and is retained for
+Corollary~\ref{cor:ring} and the Lean product indexing.) See
+Figure~\ref{fig:join}.
 
-Let $D$ two-dominate $G$ and put $D_i=D\cap V(H_i)$. In $H_i$ the
-set $D_i\cup\{a_i\}$ two-dominates. Indeed, away from $a_i,b_i$ no
-neighbour has changed. If $b_i\notin D_i$, then at most one of its
-neighbours in $D$ was external, so it has an internal neighbour in
-$D_i$ distinct from $a_i$. The restored edge gives it a second
-neighbour. Summing $\ga(H_i)\le |D_i|+1$ and minimizing proves
-\eqref{eq:loss}.
+Let $D$ two-dominate $G$ and put $D_i=D\cap V(H_i)$. In $H_i$, the
+set $D_i\cup\{a_i\}$ two-dominates: away from $a_i,b_i$ no neighbour
+has changed; if $b_i\notin D_i$, then at most one of its neighbours
+in $D$ was external, so it has an internal neighbour in $D_i$ distinct
+from $a_i$, and the restored edge $a_i b_i$ gives it a second.
+Summing $\ga(H_i)\le |D_i|+1$ and minimizing proves~\eqref{eq:loss}.
 \end{proof}
 
 \begin{figure}[ht]
@@ -189,395 +316,768 @@ neighbour. Summing $\ga(H_i)\le |D_i|+1$ and minimizing proves
 \node at (10.2,0) {$\cdots$};
 \end{tikzpicture}
 \caption{Dashed edges are deleted and solid horizontal edges inserted.
-Each arc stands for a surviving path. Restoring $a_i b_i$ and selecting
-$a_i$ repairs the entire block.}\label{fig:join}
+Each arc stands for a surviving path. Restoring $a_i b_i$ and
+selecting $a_i$ repairs the entire block.}\label{fig:join}
 \end{figure}
 
 \begin{corollary}\label{cor:ring}
 For $q\ge4$, take $H_d\in\mathcal R_d$, one for each
-$3\le d\le4q-6$, all of order $m$. Their switch gives an admissible $G$
-with parameters $(q,m,0)$ and $\ga(G)\ge\sum_d\ga(H_d)-k$, where $k=4q-8$.
+$3\le d\le4q-6$, all of order $m$. Their switch gives an admissible
+$G$ with parameters $(q,m,0)$ and $\ga(G)\ge\sum_d\ga(H_d)-k$, where
+$k=4q-8$.
 \end{corollary}
 \begin{proof}
 There are $k=4(q-2)$ blocks and each degree occurs exactly $m$ times.
-Exactly $(q-3)m$ vertices have degree less than $q$ and $(q-2)m=n/4$
-have degree at most $q$. Now apply Lemma~\ref{lem:switch}.
+Exactly $(q-3)m$ vertices have degree less than $q$ and
+$(q-2)m=n/4$ have degree at most $q$. Apply Lemma~\ref{lem:switch}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
-Fix $d\ge2$ and a graph $H\in\mathcal R_d$ of order $h$.
-Switching $r\ge2$ copies gives $F_r\in\mathcal R_d$ of order $rh$ with
-\begin{equation}\label{eq:repeat}
-                 \frac{\ga(F_r)}{rh}\ge\frac{\ga(H)-1}{h}.
-\end{equation}
-Starting with $K_{d+1}$ shows that every tail in \eqref{eq:dens} is
-nonempty. All ratios are at most one. Taking arbitrarily large $r$
-proves that the right side of \eqref{eq:finite} is at most $\cs(d)$.
-Conversely, for any $\epsilon>0$ choose $N>2/\epsilon$. By
-\eqref{eq:dens} some $H$ of order $h\ge N$ satisfies
-$\ga(H)/h>\cs(d)-\epsilon/2$. Subtracting $1/h$ gives
-$(\ga(H)-1)/h>\cs(d)-\epsilon$. This proves the formula.
+Fix $d\ge2$ and $H\in\mathcal R_d$ of order $h$. Switching $r\ge2$
+copies yields $F_r\in\mathcal R_d$ of order $rh$ with
+$\ga(F_r)/(rh)\ge(\ga(H)-1)/h$. Starting with $K_{d+1}$ shows that
+every tail in~\eqref{eq:dens} is nonempty, and all ratios are at
+most~$1$. Letting $r\to\infty$ proves that the right side
+of~\eqref{eq:finite} is at most $\cs(d)$. Conversely, for any
+$\epsilon>0$ choose $N>2/\epsilon$; some $H\in\mathcal R_d$ of order
+$h\ge N$ satisfies $\ga(H)/h>\cs(d)-\epsilon/2$, hence
+$(\ga(H)-1)/h>\cs(d)-\epsilon$. This proves~\eqref{eq:finite}.
 
-Now put $\epsilon=\eta/(k+1)$. Independently for each degree in
-Corollary~\ref{cor:ring} choose a graph $H_d$ of order $h_d$ whose
-ratio in \eqref{eq:finite} exceeds $\cs(d)-\epsilon$. Take a positive integer
-$m\ge N$ divisible by every $2h_d$ and large enough that $k/m<\epsilon$.
-Apply \eqref{eq:repeat} with $r=m/h_d$ in each degree. The resulting
-blocks $F_d$ have common order $m$. One more switch gives
+Put $\epsilon=\eta/(k+1)$. Independently for each $3\le d\le4q-6$,
+choose $H_d\in\mathcal R_d$ of order $h_d$ with
+$(\ga(H_d)-1)/h_d>\cs(d)-\epsilon$. Choose $m\ge N$ divisible by
+every $2h_d$ with $k/m<\epsilon$. Replicating each $H_d$ with
+$r=m/h_d$ produces blocks $F_d\in\mathcal R_d$ of common order $m$.
+One more switch gives
 \[
- \frac{\ga(G)}m\ge \sum_{d=3}^{4q-6}\frac{\ga(F_d)}m-\frac{k}{m}
-      >S_q-k\epsilon-\epsilon=S_q-\eta .
+ \frac{\ga(G)}{m}\ge\sum_{d=3}^{4q-6}\frac{\ga(F_d)}{m}-\frac{k}{m}
+ >S_q-k\epsilon-\epsilon=S_q-\eta.
 \]
-If $S_q>q$, take $\eta=S_q-q$. The resulting graph violates
-\eqref{eq:Q} since $a=0$. This proves the implication.
+If $S_q>q$, setting $\eta=S_q-q$ gives an admissible graph violating
+\eqref{eq:Q} since $a=0$.
 \end{proof}
 
+\section{Ceiling degree counts and complete closure of \texorpdfstring{$q\le3$}{q <= 3}}\label{sec:q3}
 
-\section{Counting degree classes and repairing a sample}\label{sec:sample}
-
-In an admissible graph every degree is between $1$ and $n-1$, so
-$m\ge2$ by the pigeonhole principle and $a\le2m$. Counting the first
-$n/4$ entries of the degree list gives
+Let $G$ be weakly admissible ($n>2$, connected), and put
+$i=\lceil n/4\rceil=\lfloor(n+3)/4\rfloor$ and $q=q_{\mathrm{ceil}}=d_i$.
+By connectedness every degree lies in $\{1,\ldots,n-1\}$, so
+$m\ge2$ by the pigeonhole principle and $a=n_1+n_2\le2m$.
+Since the first $i$ entries of the sorted degree sequence are at
+most $q$, we have
+\[
+ i \le \card{\{v\in V:\ddg v\le q\}} =
+ \begin{cases}
+  \le a & \text{if } q\le2,\\
+  \le a + m(q-2) & \text{if } q\ge3.
+ \end{cases}
+\]
+Because $n\le4\lceil n/4\rceil=4i$, we obtain the divisibility-free
+counting bounds (\texttt{count\_small} and \texttt{count\_large} in
+\texttt{Ceiling}):
 \begin{equation}\label{eq:count}
  \begin{aligned}
- n&\le4a &&(q\le2),\\
- n&\le4a+4m(q-2) &&(q\ge3).
+  n &\le 4a && (q\le2),\\
+  n &\le 4a + 4m(q-2) && (q\ge3),
  \end{aligned}
 \end{equation}
-For $q=1$ we also have $n\le4m$.
+and for $q=1$ also $n\le4n_1\le4m$.
 
-\begin{lemma}\label{lem:cut}
-For a finite simple graph with $a$ vertices of degree at most two,
+\begin{lemma}[Caro--Roditty max cut with small degrees]\label{lem:cut}
+For every finite simple graph with $a$ vertices of degree at most two,
 $2\ga(G)\le n+a$.
 \end{lemma}
 \begin{proof}
-Choose a cut maximizing the number of crossing edges. Moving a
-single vertex cannot increase this number, so every vertex has at
-least half its neighbours across the cut. Enlarge each side by all
-vertices of degree at most two on the other side. Each enlarged set
-two-dominates and their sizes sum to $n+a$.
+Take a cut $(S,V\setminus S)$ maximizing the number of crossing
+edges. Moving any vertex cannot increase the cut size, so every
+vertex has at least half its neighbours on the opposite side. Adding
+all vertices of degree at most two from $V\setminus S$ to $S$ (and
+symmetrically for $V\setminus S$) gives two two-dominating sets
+whose sizes sum to $n+a$.
 \end{proof}
 
-\noindent
-This is the max-cut argument for minimum degree three of Caro and
-Roditty~\cite{CR} (recalled in \cite[Section 1.3]{BJ}), with an
-explicit charge for small degrees.
-If \eqref{eq:Q} fails at $q\le2$, then
-$2m(q+a)\le n+a\le5a$. This is impossible for $m\ge3$.
-For $m=2$ it implies $4q\le a\le4$, hence $q=1$ and $a=4$.
-But $n\le4m=8$ would then give $20=2m(q+a)\le n+a\le12$.
-At $q=3$ failure requires
-\[
-        6m+2ma\le n+a\le4m+5a,\qquad 2m\le(5-2m)a .
-\]
-Thus $m=2$ and $a=4$, and both inequalities force $n=24$.
+As in v1 (following~\cite{CR}), Lemma~\ref{lem:cut} and
+\eqref{eq:count} immediately rule out all ceiling-rank failures for
+$q\le2$ and for $q=3$ except $(q,m,a,n)=(3,2,4,24)$:
+\begin{itemize}
+\item If $q\le2$ fails, then $2m(q+a)\le n+a\le5a$, impossible for
+  $m\ge3$; for $m=2$ we get $4q\le a\le4$, so $q=1$, $a=4$, and
+  $n\le4m=8$, giving the contradiction $20\le n+a\le12$.
+\item If $q=3$ fails, then $6m+2ma\le n+a\le4m+5a$, i.e.,
+  $2m\le(5-2m)a$. Since $m\ge2$ and $a\le2m$, this forces $m=2$,
+  $a=4$, and equality throughout, hence $n=24$.
+\end{itemize}
 
-\subsection{A degree-sensitive expectation}
-Take a random set $S$ by choosing vertices independently with probability
-$p\in(0,1)$. Add every vertex outside $S$ with fewer than two neighbours
-in $S$. Denote the resulting two-dominating set by $R(S)$ and put
-\[
- z=1-p,\qquad B_p(d)=(z+pd)z^d,\qquad
- T_p(d)=(d+2/p-2)z^d .
-\]
-A vertex $v$ of degree $d$ is present either from the initial
-sample or because it was absent and saw zero or one selected neighbours.
-These disjoint alternatives give
-\[
- \Pr(v\in R(S))=p+z^{d+1}+dpz^d=p+B_p(d).
-\]
-The vertex events need not be independent. To sum the last term over
-the different degree classes, observe that
-\begin{equation}\label{eq:tele}
-                         B_p(d)=T_p(d)-T_p(d+1).
-\end{equation}
+\begin{theorem}[Complete closure of $q=3$]\label{th:q3}
+Every finite simple graph $G$ with $n=24$, $m=2$, and $a=4$ satisfies
+$\ga(G)\le13$. Consequently, every weakly admissible graph with
+$q_{\mathrm{ceil}}\le3$ satisfies $\ga(G)<m(q_{\mathrm{ceil}}+a)$.
+\end{theorem}
 
-\begin{proposition}\label{prop:bound}
-For every $p\in(0,1)$ and every admissible graph with a vertex of
-degree at least three, put
-$\ell=n_1$ and $b=n_2$. Then
-\begin{equation}\label{eq:expect}
- \ga(G)\le \mathbb E|R(S)|<
- U_p(n,m,\ell,b):=pn+mT_p(3)+z\ell+B_p(2)b .
-\end{equation}
-For every integer $k\ge2$ and every finite simple graph, counting
-isolates in $a$ as well and setting $m=0$ on the empty graph,
-\begin{equation}\label{eq:integer}
- k^3\ga(G)\le k^2n+(2k+1)(k-1)^3m+(k-1)k^2a .
-\end{equation}
-\end{proposition}
 \begin{proof}
-Sum the indicators and use \eqref{eq:tele}. The excess over $pn$ from degrees at least three
-is bounded, for maximum degree $\Delta\ge3$, by
+Let $L=\{v\in V:\ddg v\le2\}$ and $H=V\setminus L$, so $|L|=4$ and
+$|H|=20$. Sample a subset $A\subseteq H$ uniformly among all
+$\binom{20}{7}=77\,520$ subsets of size $k=7$. Repair $L\cup A$ by
+setting
 \[
-       m\sum_{d=3}^{\Delta}B_p(d)
-          =m\bigl(T_p(3)-T_p(\Delta+1)\bigr)<mT_p(3).
+ B(A)=\{v\in H\setminus A : |N(v)\cap(L\cup A)|\le1\},
+ \qquad D(A)=L\cup A\cup B(A).
 \]
-For degree one the excess is $z$. For degree two it is
-$B_p(2)=(1+p)z^2=z-p^2z$. This proves \eqref{eq:expect}.
-Every vertex of degree at most two contributes excess at most $z$,
-and an empty high-degree sum is at most $mT_p(3)$. Substitute
-$p=1/k$ and clear denominators to obtain \eqref{eq:integer}.
+Every $D(A)$ is two-dominating in $G$ (vertices outside $D(A)$ lie in
+$H\setminus(A\cup B(A))$ and hence have at least two neighbours in
+$L\cup A\subseteq D(A)$), and $|D(A)|=11+|B(A)|$.
+
+For a fixed vertex $v\in H$ of degree $d=\ddg v\ge3$, write
+$N_L=N(v)\cap L$ and $N_H=N(v)\cap H$, so $|N_L|+|N_H|=d$ and
+$v\in B(A)$ holds iff $v\notin A$ and $|N_L|+|N_H\cap A|\le1$.
+Set $g_7(d):=\binom{19-d}{7}+d\binom{19-d}{6}$ (with $\binom{r}{s}=0$
+for $r<s$). There are three cases:
+\begin{itemize}
+\item If $|N_L|\ge2$, then $v\notin B(A)$ for every $A$, contributing
+  $0\le g_7(d)$ bad subsets.
+\item If $|N_L|=1$, then $|N_H|=d-1$ and $v\in B(A)$ requires
+  $A\subseteq H\setminus(\{v\}\cup N_H)$, giving
+  $\binom{19-(d-1)}{7}=\binom{20-d}{7}$ bad subsets. By Pascal's
+  identity, $\binom{20-d}{7}=\binom{19-d}{7}+\binom{19-d}{6}\le g_7(d)$
+  since $d\ge1$.
+\item If $|N_L|=0$, then $|N_H|=d$ and $v\in B(A)$ requires
+  $v\notin A$ and $|N_H\cap A|\le1$, giving exactly
+  $\binom{19-d}{7}+d\binom{19-d}{6}=g_7(d)$ bad subsets.
+\end{itemize}
+Moreover $g_7(d)=0$ for all $d\ge14$, since $19-d<6$. Since each degree
+occurs at most $m=2$ times, double counting gives
+\[
+ \sum_{A\in\binom{H}{7}} |B(A)|
+ \le \sum_{v\in H} g_7(\ddg v)
+ \le \sum_{d=3}^{13} 2 g_7(d) = 213\,928.
+\]
+Hence
+\[
+ \sum_{A\in\binom{H}{7}} |D(A)|
+ \le 11\binom{20}{7} + 213\,928 = 1\,066\,648 < 1\,085\,280 = 14\binom{20}{7}.
+\]
+Some $A\in\binom{H}{7}$ therefore satisfies $|D(A)|\le13$, proving
+$\ga(G)\le13$. For $(q,m,a,n)=(3,2,4,24)$ this gives
+$\ga(G)\le13<14=2(3+4)$, closing all $q_{\mathrm{ceil}}=3$.
 \end{proof}
 
-The expectation has a finite rational interpretation. When $p=r/s$
-with integers $0<r<s$, give $S$ weight
-$r^{|S|}(s-r)^{n-|S|}$. The sum of weights is $s^n$.
-For a fixed intersection with a closed neighbourhood the free choices
-on its complement contribute the corresponding power of $s$.
-For example, if $v$ has degree $d$, the total weight of samples
-missing $v$ and selecting exactly one of its neighbours is
+\begin{remark}[Structural analysis of the $q=3$ boundary]
+Prior to Theorem~\ref{th:q3}, we also formalized a structural
+max-cut analysis of a hypothetical connected $(3,2,4,24)$ graph with
+$\ga(G)=14$ (\texttt{Q3Boundary}, \texttt{Q3Balanced}): it must have
+exactly two leaves and two vertices of degree~$2$, every max-cut has
+$10$ high-degree vertices on each side, and flipping degree-$2$
+vertices yields a balanced max-cut $(S,S^c)$ with $|S|=|S^c|=12$.
+These modules are retained in the Lean library alongside the short
+hypergeometric proof of Theorem~\ref{th:q3}.
+\end{remark}
+
+\section{Hub+MIS+Bernoulli coupling and finite-pivot truncation}\label{sec:hub}
+
+Version~1 relied solely on independent Bernoulli($p$) sampling on $V$.
+Its leading constant could not close $q=18,a=0$ or sharpen $q\in
+\{4,\ldots,17\}$ past the reciprocal estimates of Section~3 of v1.
+To overcome the worst-case contribution of low-degree vertices
+($3\le d\le D$) without losing the degree-multiplicity telescoping
+on large degrees, we introduce a two-stage Hub+MIS+Bernoulli coupling
+(\texttt{HubMisP16Closed}, \texttt{HubMisParamClosed},
+\texttt{HubMisMidClosed}, \texttt{HubMisSlackClosed},
+\texttt{HubMisK6Closed}).
+
+\subsection{The general \texorpdfstring{$(p,D,K)$}{(p,D,K)} coupling}
+Fix rational $p\in(0,1)$ and integers $D\ge3$, $K\in\{5,6\}$. Let
+$G=(V,E)$ be any finite simple graph, $L=\{v\in V:\ddg v\le2\}$, and
+$U_0$ the \emph{clean low-degree pool}:
 \[
-             d r (s-r)^d s^{n-d-1}.
+ U_0 = \{u\in V : 3\le\ddg u\le D \text{ and } N(u)\cap L=\emptyset\}.
 \]
-Dividing by $s^n$ recovers $dpz^d$. This is the finite summation
-used in Lean.
+We construct a partition $V=L\sqcup S\sqcup U\sqcup P$ as follows:
+\begin{enumerate}
+\item \emph{Greedy hubs $S$}: Starting from $S=\emptyset$, repeatedly
+  add any vertex $x\in V\setminus(L\cup S)$ that has at least $K$
+  neighbours in $U_0\setminus R(S)$, where
+  $R(S)=\{u\in U_0 : u\in S \text{ or } N(u)\cap S\ne\emptyset\}$.
+  At termination, $K|S|\le |R(S)|$ and every vertex
+  $v\in V\setminus(L\cup S)$ has at most $K-1$ neighbours in
+  $U_0\setminus R(S)$.
+\item \emph{Maximal independent set $U$}: Choose a maximal independent
+  set $U\subseteq U_0\setminus R(S)$. By definition, $U$ is disjoint
+  from $L\cup S$, every $u\in U$ has $N(u)\subseteq P:=V\setminus
+  (L\cup S\cup U)$, and every $v\in P$ satisfies
+  $e(v):=|N(v)\cap U|\le K-1$ (and has at least one neighbour in $U$
+  if $v\in U_0\setminus(R(S)\cup U)$).
+\item \emph{Bernoulli sample on $P$}: Put $S_{\mathrm{full}}=L\cup S$,
+  and select $A\subseteq P$ by including each vertex independently
+  with probability $p$. Form the two-dominating set
+  $D(A)=S_{\mathrm{full}}\cup A\cup B_U(A)\cup B_P(A)$, where
+  \begin{align*}
+   B_U(A) &= \{u\in U : |N(u)\cap A|\le1\},\\
+   B_P(A) &= \{v\in P\setminus A : |N(v)\cap S_{\mathrm{full}}|
+     +|N(v)\cap A|+|N(v)\cap B_U(A)|\le1\}.
+  \end{align*}
+\end{enumerate}
+To state the resulting rational upper bounds, define for
+$z\in\mathbb N$ and $d\in\mathbb N$:
+\begin{align*}
+ g_p(d) &= (1-p)^d + d p (1-p)^{d-1}, &
+ h_{p,D}(d) &= \begin{cases} g_p(d)-p & (d\le D),\\ (1-p)g_p(d) & (d>D),\end{cases}\\
+ T_p(k) &= \Bigl(k+\frac{2(1-p)}{p}\Bigr)(1-p)^k, &
+ q_1(p,z) &= 1-(1-p)^z,
+\end{align*}
+and $q_2(p,z)=1-(1-p)^z-zp(1-p)^{z-1}$ for $z\ge1$ (with
+$q_2(p,0)=0$). Note the exact telescoping identity
+$T_p(k)-T_p(k+1)=(1-p)g_p(k)$ for all $k\ge1$. Set
+\[
+ c_1(p,D,e) = \begin{cases} 1 & (e=1),\\ \frac{e}{e-1}\,q_2(p,D-1) & (e\ge2),\end{cases}
+\]
+and for $r=d-e$ (with $1\le e\le K-1$):
+\begin{align*}
+ U_0(p,D,M;d,e) &= (1-p)^{r+1} c_1(p,D,e)
+  + \mathbf 1_{r\ge1}\,(1-p)p(1-p)^{r-1}\bigl(r\,q_2(p,D-1)+M\bigr),\\
+ U_1(p,D;d,e) &= \begin{cases} (1-p)^d & (e=0),\\
+  (1-p)^{d-e}\,q_2(p,D-1) & (e\ge1).\end{cases}
+\end{align*}
+For a vertex $v\in P$, write $e=|N(v)\cap U|\le K-1$ and
+$s_0=|N(v)\cap S_{\mathrm{full}}|$. If $s_0\ge2$ then
+$v\notin B_P(A)$ always; the bounds $U_0$ and $U_1$ control the
+remaining cases $s_0=0$ and $s_0=1$, respectively, while $B_U(A)$
+events are accounted for by independence of $U$ and the upper bound
+$\ddg u\le D$. To pay for the greedy hubs in $S$, define a vertex
+charge (for $K=5$): assign $-(1-p)$ to each $v\in S\setminus U_0$,
+assign $-4(1-p)/5$ to each $v\in S\cap U_0$, assign $+(1-p)/5$ to
+each $v\in R(S)\setminus S$, and assign $0$ elsewhere. Because
+$5|S|\le|R(S)|=|R(S)\setminus S|+|R(S)\cap S|$ and
+$|R(S)\cap S|=|S\cap U_0|$, we have
+$5|S\setminus U_0|+4|S\cap U_0|\le|R(S)\setminus S|$, so the total
+charge is nonnegative (and analogously with $K=6$ in
+\texttt{HubMisK6Closed}). Adding this charge to the expected
+contributions yields the universal certificate below.
 
-\subsection{Large quartiles}
-For $q\ge3$ combine \eqref{eq:count} and \eqref{eq:integer} at $k=6$.
-After subtracting the proposed threshold we obtain
-\begin{equation}\label{eq:six}
- 216\bigl(\ga(G)-m(q+a)\bigr)
- \le (1337-72q)m+(324-216m)a .
+\begin{theorem}[Parametric Hub+MIS+Bernoulli bound]\label{th:hub}
+Let $p\in(0,1)$ be rational, $D\ge3$, $K=5$, $M\ge0$, and $s\ge0$ be
+rational numbers such that:
+\begin{enumerate}
+\item $t\bigl(q_1(p,D-1-t)-q_2(p,D-1)\bigr)\le M$ for all $0\le t\le D-1$;
+\item $(1-p)/5 \le g_p(d)-p$ for all $3\le d\le D$;
+\item $U_0(p,D,M;d,e)\le h_{p,D}(d)+s\mathbf 1_{d=D}$ for all
+  $d\ge3$ and $1\le e\le\min(4,d)$;
+\item $U_1(p,D;d,e)+\frac{1-p}{5}\mathbf 1_{d\le D}\le
+  h_{p,D}(d)+s\mathbf 1_{d=D}$ for all $d\ge3$ and $0\le e\le4$
+  with $1+e\le d$.
+\end{enumerate}
+Then every finite simple graph $G$ satisfies
+\begin{equation}\label{eq:hub-linear}
+ \ga(G) \le p\,n + (1-p)\,a + C\,m,
+ \qquad
+ C := \sum_{d=3}^{D}\bigl(g_p(d)-p\bigr) + s + T_p(D+1).
 \end{equation}
-Both coefficients are negative for $q\ge19$ and $m\ge2$.
-At $q=18$ and $a\ge1$ the right side is at most $324-175m<0$.
-For $a=1$ and $q=17$ failure requires $103m\le324$.
-For $a=1$ and $q=16$ use $k=5$ instead. Then
-$125\ga(G)\le25n+704m+100$ and $n\le56m+4$ imply
-$21m\le200$ under failure. This proves the first two parts of
-Theorem~\ref{th:bounds}.
-
-\section{Two vertices of small degree}\label{sec:leaves}
-
-Assume throughout this section that $a=2$ and \eqref{eq:Q} fails.
-We already know $4\le q\le17$. For each $k\ge2$ put
-$A_k=k^3(q+2)-(2k+1)(k-1)^3$. Equations
-\eqref{eq:integer} and \eqref{eq:count} yield
-\begin{equation}\label{eq:caps}
-  A_km\le k^2n+2(k-1)k^2,\qquad
-  n\le4m(q-2)+8 .
+The exact rational inequality $\sum_{d=3}^{9}h_{1/6,9}(d)+T_{1/6}(10)\le
+7.2151$ holds for $(p,D,K,M,s)=(1/6,9,5,2/3,0)$, giving
+\begin{equation}\label{eq:p16}
+ \ga(G) \le \frac{n}{6} + \frac{5}{6}a + 7.2151\,m.
 \end{equation}
-Thus if $A_k-4k^2(q-2)>0$, dividing $(2k+6)k^2$ by this
-difference and rounding down gives an upper bound for $m$.
-Table~\ref{tab:caps} takes the smallest such bound over
-$2\le k\le6$. The row for $n$ substitutes it into the second
-inequality of \eqref{eq:caps}.
+\end{theorem}
+
+\begin{proof}
+Let $D(A)=S_{\mathrm{full}}\cup A\cup B_U(A)\cup B_P(A)$ with $A\subseteq P$
+sampled independently at probability $p$. By construction, $D(A)$
+two-dominates $G$: vertices in $S_{\mathrm{full}}\cup A\cup B_U(A)$
+belong to $D(A)$, while every $v\in P\setminus(A\cup B_P(A))$ has at
+least two neighbours in $S_{\mathrm{full}}\cup A\cup B_U(A)$. Let
+$\chi(v)$ denote the hub charge assigned to $v$. Because
+$\sum_{v\in V}\chi(v)\ge0$, linearity of expectation gives
+\[
+ \ga(G) \le \mathbb E[|D(A)|] + \sum_{v\in V}\chi(v)
+ = p\,n + (1-p)\,a + \sum_{v\in V\setminus L}\bigl(\Pr[v\in D(A)] - p + \chi(v)\bigr).
+\]
+We verify that every $v\in V\setminus L$ of degree $d=\ddg v\ge3$
+contributes at most $h_{p,D}(d)+s\mathbf 1_{d=D}$:
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item If $v\in U$, then $3\le d\le D$, $\chi(v)=0$, and
+  $N(v)\subseteq P$, so $\Pr[v\in D(A)]=\Pr[v\in B_U(A)]=g_p(d)$ and
+  the contribution is $g_p(d)-p=h_{p,D}(d)$.
+\item If $v\in S\cap U_0$, then $3\le d\le D$ and
+  $\Pr[v\in D(A)]-p+\chi(v)=(1-p)-4(1-p)/5=(1-p)/5\le g_p(d)-p$ by
+  condition~(2). If $v\in S\setminus U_0$, then
+  $(1-p)+\chi(v)=0\le h_{p,D}(d)$ (since $g_p(d)-p\ge(1-p)/5>0$ for
+  $d\le D$ and $(1-p)g_p(d)>0$ for $d>D$).
+\item If $v\in P$, write $N_p=N(v)\cap P$, $N_u=N(v)\cap U$,
+  $e=|N_u|\le4$, and $s_0=|N(v)\cap S_{\mathrm{full}}|$, so
+  $d=s_0+e+|N_p|$. Note that $v\in R(S)\setminus S$ implies $s_0\ge1$
+  and $v\in U_0$ ($d\le D$), and is the only case in $P$ with nonzero
+  charge $\chi(v)=(1-p)/5$.
+  \begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}
+  \item For $s_0\ge2$, $v\notin B_P(A)$ always; if
+    $v\in R(S)\setminus S$, condition~(2) bounds $\chi(v)\le g_p(d)-p$,
+    and otherwise $\chi(v)=0\le h_{p,D}(d)$.
+  \item For $s_0=1$ (so $1+e\le d$ and $|N_p|=d-1-e$), $v\in B_P(A)$
+    requires $v\notin A$, $A\cap N_p=\emptyset$, and (if $e\ge1$)
+    $N(v)\cap B_U(A)=\emptyset$. Fixing any $u_0\in N_u$, since
+    $u_0\in U$ has $\ddg u_0\le D$ and $v\in N(u_0)\subseteq P$, the
+    set $N(u_0)\setminus(\{v\}\cup N_p)$ has size at most $D-1$ and is
+    independent of $\{v\}\cup N_p$; hence
+    $\Pr[u_0\notin B_U(A)\mid v\notin A,\,A\cap N_p=\emptyset]\le
+    q_2(p,D-1)$. Thus $\Pr[v\in B_P(A)]\le U_1(p,D;d,e)$, and
+    condition~(4) handles both $d\le D$ (including $\chi(v)=(1-p)/5$)
+    and $d>D$ (where $\chi(v)=0$).
+  \item For $s_0=0$, we have $\chi(v)=0$ and $r=|N_p|=d-e$. If $e=0$,
+    then $v\notin U_0$ by maximality of $U$ in $U_0\setminus R(S)$,
+    and $N(v)\cap L=\emptyset$ since $s_0=0$; hence $d>D$ and
+    $\Pr[v\in B_P(A)]=(1-p)g_p(d)=h_{p,D}(d)$. If $e\ge1$, split the
+    event $v\in B_P(A)$ by $|A\cap N_p|\in\{0,1\}$. On $v\notin A$ and
+    $A\cap N_p=\emptyset$ (probability $(1-p)^{r+1}$), we need
+    $|N_u\setminus B_U(A)|\ge e-1$. For $e=1$ the conditional
+    probability is at most $1$; for $e\ge2$, each $u\in N_u$ satisfies
+    $\Pr[u\notin B_U(A)\mid v\notin A,\,A\cap N_p=\emptyset]\le
+    q_2(p,D-1)$, so Markov's inequality bounds the conditional
+    probability by $\frac{e}{e-1}q_2(p,D-1)=c_1(p,D,e)$. On $v\notin A$
+    and $A\cap N_p=\{w\}$ for a fixed $w\in N_p$ (probability
+    $(1-p)p(1-p)^{r-1}$ when $r\ge1$), we need $N_u\cap B_U(A)=\emptyset$.
+    Picking one $u_0\in N_u$ and letting $T=N(u_0)\cap N_p$ of size
+    $t=|T|\le D-1$, the set $N(u_0)\setminus(\{v\}\cup N_p)$ has size
+    at most $D-1-t$. Hence the conditional probability of
+    $u_0\notin B_U(A)$ is at most $q_1(p,D-1-t)$ for $w\in T$ and at
+    most $q_2(p,D-1)$ for $w\in N_p\setminus T$. Summing over
+    $w\in N_p$ yields
+    $r\,q_2(p,D-1)+t\bigl(q_1(p,D-1-t)-q_2(p,D-1)\bigr)\le
+    r\,q_2(p,D-1)+M$ by condition~(1). Therefore
+    $\Pr[v\in B_P(A)]\le U_0(p,D,M;d,e)$, bounded by condition~(3).
+  \end{itemize}
+\end{itemize}
+Grouping $V\setminus L$ by degree, bounding each degree class by $m$,
+and telescoping $\sum_{d>D}(1-p)g_p(d)\le T_p(D+1)$ yields
+\eqref{eq:hub-linear}. The rational bound \eqref{eq:p16} follows by
+checking conditions~(1)--(4) and $\sum_{d=3}^{9}(g_{1/6}(d)-1/6)+
+T_{1/6}(10)\le 7.2151$ directly (see \texttt{HubMisP16Closed}).
+\end{proof}
+
+
+For any weakly admissible graph with $q=q_{\mathrm{ceil}}\ge4$,
+substituting~\eqref{eq:count} ($n\le4m(q-2)+4a$) into~\eqref{eq:p16}
+gives
+\[
+ \ga(G) \le \Bigl(\frac{2}{3}(q-2)+7.2151\Bigr)m + \frac{3}{2}a.
+\]
+Comparing with $m(q+a)$ requires
+$\bigl(7.2151-(q+4)/3\bigr)m < (m-3/2)a$.
+For $q\ge18$, $7.2151-(q+4)/3\le 7.2151-22/3=-0.1182\ldots<0$, so
+\emph{every} $a\ge0$ and $m\ge2$ is closed immediately (resolving
+the v1 open case $q=18,a=0$). At $(q,a)=(17,1)$, the coefficient is
+exact: $7.2151-7=0.2151$, and $0.2151\,m<m-3/2$ holds for all
+$m\ge2$. At $(q,a)=(16,1)$, $7.2151-20/3<0.5485$, closing all
+$m\ge4$.
+
+Table~\ref{tab:hub} records all twelve $K=5$ configurations and the
+$K=6$ configuration verified in Lean and independently checked by
+exact rational arithmetic in \texttt{support/experiment.py}.
+
+At $q=4$, Theorem~\ref{th:mid} invokes \texttt{BernUniversalClosed},
+which adds $L$ and repairs $V\setminus(L\cup A)$ under one-sample
+Bernoulli($p$) sampling without hubs. For every finite simple graph
+$G$ and rational $p\in(0,1)$, this yields
+\[
+ \ga(G) \le p\,n + (1-p)\,a + \frac{(1-p)^3(2+p)}{p}\,m.
+\]
+At $p=37/100$ and $q=4$ ($n\le8m+4a$), since $4p+(1-p)=2.11$ and
+$8p+0.63^3\cdot2.37/0.37<4.5617$, we obtain
+$\ga(G)<4.5617\,m+2.11\,a<m(4+a)$ for all $a\ge1$ and $m\ge5$
+(at $m=5,a=1$: $24.9185<25$).
 
 \begin{table}[ht]
-\caption{Necessary upper bounds under failure with $a=2$.}\label{tab:caps}
-\centering\small
-\setlength{\tabcolsep}{4.3pt}
+\caption{Verified Hub+MIS+Bernoulli linear bounds
+$\ga(G)\le p_{\mathrm{eff}}n+(1-p_{\mathrm{eff}})a+C\,m$ valid for
+every finite simple graph $G$ (no $4\mid n$). All entries have
+$p_{\mathrm{eff}}=p$ except the finite-pivot ($d=15$) row, where
+$p_{\mathrm{eff}}=p+H$.}\label{tab:hub}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Module & $p$ & $D$ & $K$ & $M$ & $s$ & $C$ upper & Key new region\\
+\midrule
+\texttt{HubMisP16} & $1/6$ & $9$ & $5$ & $2/3$ & $0$ & $7.215100$ & $q{\ge}18$; $q{\ge}17,a{\ge}1,m{\ge}2$\\
+\texttt{HubMisParam} & $0.18$ & $8$ & $5$ & $0.55$ & $0$ & $6.397130$ & $q{\ge}16,a{\ge}1,m{\ge}3$; $17,m{\ge}2$\\
+\texttt{HubMisParam} & $0.19$ & $7$ & $5$ & $0.50$ & $0$ & $5.894090$ & $q{\ge}15,a{\ge}1,m{\ge}7$\\
+\texttt{HubMisParam} & $0.20$ & $7$ & $5$ & $0.50$ & $0$ & $5.368920$ & $q{=}13,a{\ge}2,m{\ge}4$; $q{+}a{\ge}19$\\
+\texttt{HubMisMid} & $0.19$ & $8$ & $5$ & $0.522$ & $0.01301$ & $5.818380$ & $q{=}14,m{\ge}26$; $15,m{\ge}6$ ($a{\ge}1$)\\
+\texttt{HubMisMid} & $0.22$ & $6$ & $5$ & $0.45$ & $0$ & $4.561200$ & $q{=}11,a{\ge}2,m{\ge}7$; $a{\ge}3,m{\ge}4$\\
+\texttt{HubMisMid} & $0.24$ & $5$ & $5$ & $0.36$ & $0$ & $3.920420$ & $q{=}8,9,a{\ge}3,m{\ge}4$\\
+\texttt{HubMisSlack} & $0.21$ & $7$ & $5$ & $0.483$ & $0.01720$ & $4.909070$ & $q{=}12,a{\ge}2,m{\ge}5$\\
+\texttt{HubMisSlack} & $0.23$ & $6$ & $5$ & $0.437$ & $0.01060$ & $4.182630$ & $q{=}10,a{\ge}2,m{\ge}8$\\
+\texttt{HubMisSlack} & $0.25$ & $5$ & $5$ & $0.352$ & $0.00460$ & $3.605190$ & $q{=}8,9,a{\ge}2,m{\ge}9$; $a{\ge}4,m{\ge}3$\\
+\texttt{HubMisSlack} & $0.27$ & $4$ & $5$ & $0.288$ & $0$ & $3.142320$ & $q{=}7,a{\ge}2,m{\ge}8$; $6,7,a{\ge}3,m{\ge}4$\\
+\texttt{HubMisSlack} & $0.34$ & $3$ & $5$ & $0.225$ & $0.02800$ & $1.915470$ & $q{=}4,a{\ge}2,m{\ge}3$\\
+\texttt{HubMisK6} (inf.) & $0.33$ & $3$ & $6$ & $0.2211$ & $0$ & $2.039477$ & $q{=}6,a{\ge}2,m{\ge}6$; $5,a{\ge}1,m{\ge}3805$\\
+\texttt{HubMisK6} ($d{=}15$) & $0.33$ & $3$ & $6$ & $0.2211$ & $0$ & $1.821260^{\ast}$ & $q{=}5,a{\ge}1,m{\ge}43$; $a{\ge}3,m{\ge}3$\\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}{\scriptsize
+$^{\ast}$Uses finite-pivot truncation $H=14276/10^6$, yielding
+$p_{\mathrm{eff}}=0.344276$ and $1-p_{\mathrm{eff}}=0.655724$
+(Proposition~\ref{prop:k6-fin15}).}
+\end{table}
+
+\subsection{Finite-pivot truncation at \texorpdfstring{$K=6$}{K=6} and \texorpdfstring{$q=5$}{q=5}}
+At $(p,D,K)=(33/100,3,6)$, the full vertexwise sum bound
+(\texttt{hub\_mis\_k6\_p33\_D3\_sum\_bound}) states that for every
+finite simple graph $G$,
+\begin{equation}\label{eq:k6sum}
+ \ga(G) \le \frac{33}{100}n + \frac{67}{100}a
+ + \sum_{v\in V\setminus L} h_{33/100,3}(\ddg v).
+\end{equation}
+Telescoping the entire tail from $d=4$ to $\infty$ gives
+$h_{33/100,3}(3)+T_{33/100}(4)\le 2.039477$, hence
+\[
+ \ga(G) \le 0.33\,n + 0.67\,a + 2.039477\,m.
+\]
+At $(q,a)=(5,1)$ with $n\le12m+4$, this implies failure requires
+$6m\le(3.96+2.039477)m+1.99$, i.e., $0.000523\,m\le1.99$, closing only
+$m\ge3805$. The bottleneck is the tiny gap $6-5.999477=0.000523$,
+caused by charging the entire tail $T_{33/100}(4)$ to $m$.
+
+\begin{proposition}[Finite-pivot $d=15$ truncation]\label{prop:k6-fin15}
+Every finite simple graph $G$ satisfies
+\begin{equation}\label{eq:k6-fin15}
+ \ga(G) \le 0.344276\,n + 0.655724\,a + 1.821260\,m.
+\end{equation}
+Consequently, every weakly admissible graph with $q_{\mathrm{ceil}}=5$
+satisfies $\ga(G)<m(5+a)$ whenever $(a\ge1,\,m\ge43)$,
+$(a\ge2,\,m\ge4)$, or $(a\ge3,\,m\ge3)$.
+\end{proposition}
+
+\begin{proof}
+Set $H=14276/10^6$. Because $g_{33/100}(d)$ is strictly decreasing in
+$d\ge1$ (indeed $g_p(d)-g_p(d+1)=dp^2(1-p)^{d-1}>0$), every degree
+$d\ge15$ satisfies
+\[
+ h_{33/100,3}(d) = 0.67\,g_{33/100}(d) \le 0.67\,g_{33/100}(15) \le H.
+\]
+Split $V\setminus L$ into $A_1=\{v\in V\setminus L:\ddg v<15\}$ and
+$A_2=\{v\in V\setminus L:\ddg v\ge15\}$, and rewrite the sum
+in~\eqref{eq:k6sum} as
+$(n-a)H+\sum_{v\in A_1}(h_{33/100,3}(\ddg v)-H)+\sum_{v\in A_2}(h_{33/100,3}(\ddg v)-H)$.
+The $A_2$ sum is nonpositive. For each $d\in\{3,\ldots,14\}$, exact
+rational arithmetic checks $h_{33/100,3}(d)-H\ge0$, so grouping by
+degree yields
+\[
+ \sum_{v\in A_1}\bigl(h_{33/100,3}(\ddg v)-H\bigr)
+ \le m\sum_{d=3}^{14}\bigl(h_{33/100,3}(d)-H\bigr)
+ \le 1.821260\,m.
+\]
+Adding $(n-a)H$ to~\eqref{eq:k6sum} produces~\eqref{eq:k6-fin15}.
+Now substitute $n\le12m+4a$:
+\[
+ \ga(G) \le 5.952572\,m + 2.032828\,a.
+\]
+To force $\ga(G)<5m+ma$, it suffices that
+$0.952572\,m<(m-2.032828)a$. For $a=1$, this is
+$0.047428\,m>2.032828$, i.e., $m>42.8613$, hence $m\ge43$ (an
+$88.5$-fold reduction from $3805$). For $a=2$ it gives
+$1.047428\,m>4.065656$, hence $m\ge4$; for $a=3$ it gives
+$2.047428\,m>6.098484$, hence $m\ge3$.
+\end{proof}
+
+\section{Hypergeometric sampling without replacement and the \texorpdfstring{$m=2$}{m=2} bands}\label{sec:hyp}
+
+Once $q\ge18$ and all $m\ge3$ cases with $q\ge16,a\ge1$ are closed by
+Table~\ref{tab:hub}, the only remaining end-range obstacle to
+Theorem~\ref{th:ends} consists of graphs with maximum degree
+multiplicity $m=2$ along the diagonals $q+a\in\{17,18\}$ (specifically
+$q\in\{14,15,16,17\}$ with $q+a=17$ and $q\in\{14,15,16\}$ with
+$q+a=18$). Here $B=2(q+a)\in\{34,36\}$.
+
+\subsection{Fixed-size \texorpdfstring{$k$}{k}-subset sampling and degree packing}
+Given $G$ with $a=\card{L}$, $h=\card{H}=n-a$ where $H=V\setminus L$,
+and an integer $1\le k\le h$, define the hypergeometric kernel
+\[
+ g_H(h,k,d) = \binom{h-1-d}{k} + d\binom{h-1-d}{k-1}.
+\]
+Sampling $A\in\tbinom{H}{k}$ uniformly and repairing $L\cup A$ yields
+the exact averaging theorem
+(\texttt{universal\_hypergeom\_gamma2\_lt} in \texttt{Hypergeom}):
+if
+\begin{equation}\label{eq:hyp}
+ (a+k)\binom{h}{k} + \sum_{v\in H} g_H(h,k,\ddg v) < B\binom{h}{k},
+\end{equation}
+then $\ga(G)<B$. Note that $g_H(h,k,d)$ is nonincreasing in $d$, and
+vanishes for $d>h-k$. Since every degree in $H$ is at least~$3$ and
+occurs at most $m=2$ times, the worst-case sum in~\eqref{eq:hyp} is
+attained by the packed degree list $d_i^*=3+\lfloor i/2\rfloor$ for
+$0\le i<h$ (\texttt{SumBridge.sum\_gH\_le\_range\_foldl}):
+\[
+ \sum_{v\in H} g_H(h,k,\ddg v) \le \sum_{i=0}^{h-1} g_H(h,k,3+\lfloor i/2\rfloor).
+\]
+
+On the diagonal $B=36$ ($q+a=18$, $a\in\{2,3,4\}$) and strictly below
+the top two orders on the diagonal $B=34$ ($q+a=17$, $a\in\{0,1,2,3\}$),
+this inequality closes every weakly admissible order directly
+(\texttt{Double.bound34\_0..3}, \texttt{Double.bound36\_2..4}):
+\begin{itemize}
+\item For small $n$ (specifically $36n+180a+3250<216B$, i.e.,
+  $n<(216B-3250-180a)/36$), the
+  $p=1/6$ reciprocal bound (\texttt{Reciprocal.universal\_p1k\_gamma2\_bound})
+  already gives $\ga(G)<B$.
+\item For all intermediate orders up to $n=119$ ($a=0$), $114$ ($a=1$),
+  $110$ ($a=2$), $106$ ($a=3$) at $B=34$, and up to $n=120$ ($a=2$),
+  $116$ ($a=3$), $112$ ($a=4$) at $B=36$, the Lean kernel checks the
+  packed inequality~\eqref{eq:hyp} directly with $k\in\{19,20\}$ via
+  exact natural-number arithmetic (verified independently in
+  \texttt{support/experiment.log}, with worst-case rational upper
+  bounds between $33.8265$ and $35.9052$).
+\end{itemize}
+This leaves only the four saturated endpoints
+$(q,a,n)=(17,0,120)$, $(16,1,116)$, $(15,2,112)$, and $(14,3,108)$,
+together with the three nondivisible neighbours
+$(a,n)=(1,115)$, $(2,111)$, and $(3,107)$ at $B=34$.
+
+\subsection{Prefix saturation and pool-domination alteration}
+At the remaining seven $(a,h)$ pairs, removing one copy of degree~$7$
+from the packed list strictly satisfies~\eqref{eq:hyp} with $k=j$
+($j=20$ for $a\in\{0,1\}$, $j=19$ for $a\in\{2,3\}$). Hence, by
+\texttt{PrefixSat.gamma2\_lt\_or\_prefix\_sat}, either $\ga(G)<34$
+already holds, or every degree $d\in\{3,4,5,6,7\}$ is saturated:
+\begin{equation}\label{eq:sat}
+ n_3 = n_4 = n_5 = n_6 = n_7 = 2.
+\end{equation}
+Assuming~\eqref{eq:sat}, let $U_7=\{v\in H:\ddg v\le7\}$ be the
+$10$-vertex low-degree prefix, and pick an inclusion-maximal
+independent set $U\subseteq U_7$ of size $s=|U|\in\{1,\ldots,10\}$.
+Remove $U$ from the sampling pool, setting $P=H\setminus U$ of size
+$h-s$, and sample $A\in\tbinom{P}{k}$ with $k=j-1$ ($k=19$ for
+$a\in\{0,1\}$, $k=18$ for $a\in\{2,3\}$). Since $U$ is independent,
+no edge connects $U$ to $U$, and every vertex $v\in P$ has
+$e=|N(v)\cap U|\le s$.
+
+Instead of repairing all vertices of $B_0(A)\cup B_1(A)$ blindly, the
+modules \texttt{Bad1Alter}, \texttt{PoolExclude}, \texttt{PoolDom},
+and \texttt{M2B34Closed} apply a two-part alteration on $P$:
+\begin{enumerate}
+\item For any base set $T_0$, define $B_0(T_0)$ (respectively,
+  $B_1(T_0)$) as the vertices outside $T_0$ with $0$ (respectively,
+  $1$) neighbour in $T_0$. Any subset $K\subseteq B_1(T_0)$ such that
+  every $u\in K$ has a neighbour in $B_0(T_0)\cup(B_1(T_0)\setminus K)$
+  may be dropped from the repair set
+  (\texttt{gamma2\_le\_drop\_bad1\_subset} in \texttt{Bad1Alter}),
+  yielding $\ga(G)\le |T_0|+|B_0(T_0)|+|B_1(T_0)|-|K|$. Applied to
+  vertices with $e\ge1$ neighbours in $U$, this caps the joint
+  bad-event contribution (\texttt{PoolDom.gamma2\_lt\_of\_pool\_dom}).
+\item Each of the $10-s$ remaining vertices in $U_7\setminus U$
+  enjoys a fixed saving of $\lfloor\tbinom{h-s}{k}/17\rfloor$, the
+  $s$ vertices excluded in $U$ contribute the nonnegative excess
+  $g_{\mathrm{out}}-g_H$ (bounded by Abel summation in
+  \texttt{topDiffSum}), and the incidences from $P\setminus U_7$ into
+  $U$ (at most $7s$ in total since every $u\in U$ has $\ddg u\le7$)
+  each pay a loss allowance of $\lfloor\tbinom{h-s}{k}/2000\rfloor$.
+\end{enumerate}
+For every $s\in\{1,\ldots,10\}$ and all seven $(a,h)$ pairs, the
+exact integer test \texttt{checkM2B34} verifies both the local
+domination bound for all $(d,e)$ and the global sum bound strictly
+below $34\tbinom{h-s}{k}$ (independent transcription in
+\texttt{support/experiment.log} gives maximum ratio $\le33.9261<34$).
+This proves $\ga(G)<34$ unconditionally at all four endpoints
+(Table~\ref{tab:map}, module \texttt{M2B34Closed}) and all three
+ceiling neighbours (\texttt{Double.near1..3}).
+
+\subsection{Updated failure caps for \texorpdfstring{$a\ge2$}{a >= 2}}
+Combining Theorem~\ref{th:ends} and Theorem~\ref{th:mid} with
+$n\le4(m(q-2)+a)$ yields the sharp v2 failure caps in
+Table~\ref{tab:caps}, reducing the global $a=2$ order cap from $620$
+(v1) to $232$.
+
+\begin{table}[ht]
+\caption{Necessary upper bounds on $(m,n)$ for any failure of
+\eqref{eq:Q} with $a=2$: comparison of v1~\cite{FangV1} ($4\mid n$)
+and v2 (ceiling rank, all $n>2$). Also shown are the new v2 caps for
+$a=3$ ($n\le120$) and $a=4$ ($m=2$, $n\le104$); $a\ge5$ is closed.}\label{tab:caps}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.6pt}
 \begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
 \toprule
 $q$ &4&5&6&7&8&9&10&11&12&13&14&15&16&17\\
 \midrule
-$m$ &3&4&6&15&17&17&17&17&8&5&4&3&2&2\\
-$n$ &32&56&104&308&416&484&552&620&328&228&200&164&120&128\\
+v1 $m$ ($a{=}2$) &3&4&6&15&17&17&17&17&8&5&4&3&2&2\\
+v1 $n$ ($a{=}2$) &32&56&104&308&416&484&552&620&328&228&200&164&120&128\\
+\midrule
+v2 $m$ ($a{=}2$) &2&3&5&7&8&8&7&6&4&3&2&--&--&--\\
+v2 $n$ ($a{=}2$) &24&44&88&148&200&232&232&224&168&140&104&--&--&--\\
+\midrule
+v2 $m$ ($a{=}3$) &2&2&3&3&3&3&3&3&2&2&--&--&--&--\\
+v2 $n$ ($a{=}3$) &28&36&60&72&84&96&108&120&92&100&--&--&--&--\\
+\midrule
+v2 $n$ ($a{=}4,m{=}2$) &32&40&48&56&64&72&80&88&96&104&--&--&--&--\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For example, $k=4$ gives $A_4=64q-115$. The coefficient after
-eliminating $n$ is $13$ for every $q$, so $13m\le224$.
-This explains the uniform cap $17$ in the middle of the table.
+\section{Degreewise regular-graph comparison}\label{sec:comparison}
 
-In particular $n\le620$. At $q=16,17$ we have $m=2$. Taking $k=6$
-gives $2263m\le36n+360$ and $2479m\le36n+360$, respectively.
-Since $4\mid n$, the orders left are $116,120$ at $q=16$ and $128$
-at $q=17$. These are necessary conditions only.
-
-\subsection{Separating leaves from degree two}
-At $q=16$ the order $116$ is excluded by
+We retain the regular-graph benchmark from v1~\cite{FangV1} for
+comparison with Theorem~\ref{th:main}. For a $d$-regular graph, a
+single independent Bernoulli($p$) sample gives
+$\ga(H)/|H|\le\beta_d:=\min_{0\le p\le1}f_d(p)$, where
+$f_d(p)=p+(1+(d-1)p)(1-p)^d$. Let $J_3=J_4=J_5=1/2$ by
+Lemma~\ref{lem:cut}, and for $6\le d\le26$ let $J_d$ be the printed
+five-place decimal from the first results row of
+\cite[Table~1]{BJ}. Set
 \[
- U_{2/11}(116,2,\ell,2-\ell)\le U_{2/11}(116,2,2,0)
-     =47746/1331<36 .
+ M_q = \sum_{d=3}^{4q-6} \min\{J_d,\beta_d\}.
 \]
-At $q=17$ the threshold is $38$. With $p=4/23$, the three values
-of $U_p(128,2,\ell,2-\ell)$ for $\ell=0,1,2$ are
-\[
-             \frac{873}{23},\qquad
-             \frac{462121}{12167},\qquad
-             \frac{462425}{12167}.
-\]
-Only the last exceeds $38$, by $\delta=79/12167$. Both low-degree
-vertices must therefore be leaves.
-
-\subsection{Forcing the leaves}
-A leaf $u$ belongs to every two-dominating set. Replace $S$ by
-$S\cup\{u\}$ before repair. This does not increase the inclusion
-probability at any vertex. The leaf was always present after repair,
-and other vertices can only gain selected neighbours. For its
-support $w$, of degree $d$, the new inclusion probability is precisely
-$p+z^d$. Indeed, to be added in the repair, $w$ and all its neighbours
-except $u$ must be absent from $S$. The saving is
-\begin{equation}\label{eq:saving}
-                    L_p(d)=B_p(d)-z^d=p(d-1)z^d .
-\end{equation}
-If two forced leaves have a common support, it is selected with
-probability $p$, saving $B_p(d)$. For distinct supports of degrees
-$d,e$ the saving is at least $L_p(d)+L_p(e)$ by linearity of expectation.
-
-Keep $p=4/23$. A support has degree at least two by connectedness
-and $n>2$. Since $L_p(d+1)/L_p(d)=zd/(d-1)$ decreases for $d\ge2$, the sequence
-$L_p(d)$ is unimodal on $d\ge2$ and attains its minimum on $[2,D]$
-at an endpoint. Clearing denominators gives the rational comparisons
-\[
- \begin{aligned}
- \min\{L_p(2),L_p(35)\}&>0.007374,\\
- B_p(36)&>0.007301,\\
- 2\min\{L_p(2),L_p(40)\}&>0.006508,\qquad \delta<0.006493 .
- \end{aligned}
-\]
-Each saving exceeds the excess over $38$ in \eqref{eq:expect}.
-The first line excludes support degrees up to $35$. For a common
-support the second excludes degree $36$ as well. The last excludes
-two distinct supports both of degree at most $40$. This completes
-the proof of Theorem~\ref{th:bounds}.
-
-
-\section{What the degreewise estimates give}\label{sec:comparison}
-
-For comparison with Theorem~\ref{th:main}, consider the best expectation
-from a single independent sample on a $d$-regular graph,
-\[
-             \beta_d=\min_{0\le p\le1} f_d(p),\qquad
-             f_d(p)=p+(1+(d-1)p)(1-p)^d .
-\]
-The calculation in Section~\ref{sec:sample} gives $\ga(H)/|H|\le\beta_d$
-for every such graph. Let $J_3=J_4=J_5=1/2$ by Lemma~\ref{lem:cut}.
-For $6\le d\le26$ take $J_d$ from the first results row
-in \cite[Table~1]{BJ}, using the printed five-place decimals.
-We compare $S_q\le q$ with the numerical benchmark
-\[
-                    M_q=\sum_{d=3}^{4q-6}\min\{J_d,\beta_d\}.
-\]
-It uses $J_d$ through degree ten and $\beta_d$ thereafter in this
-range. The five active entries from \cite{BJ} are $0.49754$, $0.46682$,
-$0.44016$, $0.41702$ and $0.39679$.
+It uses $J_d$ through $d=10$ (the five active entries $0.49754$,
+$0.46682$, $0.44016$, $0.41702$, $0.39679$) and $\beta_d$ for
+$d\ge11$. Enclosing the unique root of $f'_d(p)=1-(1-p)^{d-1}(1+(d^2-1)p)$
+in $(1/(d+1),1)$ by $56$ exact rational bisections gives
+Table~\ref{tab:comparison}. Since $\beta_d<1/4$ for $d\ge21$ and
+$J_d>0.30$ throughout \cite[Table~1]{BJ}, $M_9<9$, so $M_q>q$ holds
+precisely on $5\le q\le8$.
 
 \begin{table}[ht]
-\caption{Comparison with the target $q$. Intervals enclose the
-benchmark at the printed input precision.}\label{tab:comparison}
-\centering
+\caption{Comparison of the degreewise benchmark $M_q$ with the target
+$q$ from Theorem~\ref{th:main}. Intervals enclose $M_q$ at the printed
+input precision of~\cite[Table~1]{BJ}.}\label{tab:comparison}
+\centering\small
 \begin{tabular}{@{}rrcr@{}}
 \toprule
 $q$ & Last degree & Enclosure for $M_q$ & $M_q-q$ (rounded)\\
 \midrule
-4&10&$3.718330000$&$-0.2817$\\
-5&14&$[5.121457239,5.121457240]$&$+0.1215$\\
-6&18&$[6.287623643,6.287623644]$&$+0.2876$\\
-7&22&$[7.290521047,7.290521048]$&$+0.2905$\\
-8&26&$[8.173321520,8.173321521]$&$+0.1733$\\
+4 & 10 & $3.718330000$ & $-0.2817$\\
+5 & 14 & $[5.121457239,\,5.121457240]$ & $+0.1215$\\
+6 & 18 & $[6.287623643,\,6.287623644]$ & $+0.2876$\\
+7 & 22 & $[7.290521047,\,7.290521048]$ & $+0.2905$\\
+8 & 26 & $[8.173321520,\,8.173321521]$ & $+0.1733$\\
+9 & 30 & $[8.963674573,\,8.963674574]$ & $-0.0363$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Here is a reproducible way to bound each minimum. Write
-$f'_d(p)=1-g_d(p)$, where
-\[
- g_d(p)=(1-p)^{d-1}\bigl(1+(d^2-1)p\bigr),\qquad
- g'_d(p)=d(d-1)(1-p)^{d-2}\bigl(1-(d+1)p\bigr).
-\]
-Since $g_d(0)=1$, the minimum occurs at the unique root of $g_d=1$
-in $(1/(d+1),1)$. Bisect this interval 56 times with exact rational
-comparisons. For a final bracket $[l,u]$,
-\[
-         l+(1+(d-1)l)(1-u)^d\le\beta_d\le f_d(l).
-\]
-The script sums the two endpoints separately after taking minima
-with $J_d$ and rounds outwards. Even changing each of the five active
-tabular inputs by $10^{-5}$ changes the sum by at most $5\cdot10^{-5}$.
+As noted in v1, Lemma~\ref{lem:cut} and cyclic rings of $r\ge2$
+copies of $K_4$ (respectively, $K_{4,4}$) show that the first two
+entries $\cs(3)=\cs(4)=1/2$ are exact. Whether $\cs(5)<1/2$ remains
+open; \cite{BJ} improves $1/2$ starting at minimum degree~$6$.
+In the opposite direction, taking $q=4$ and $m=12$ with circulant
+blocks of degrees $3\le d\le10$ (switching edge $01$ in each block)
+produces an order-$96$ admissible graph whose exact block minima are
+$6,4,4,3,3,3,3,2$, giving lower bound $28-8=20$ against failure
+threshold~$48$.
 
-At $q=5$ the first eight degrees already use $3.71833$ of the target
-$5$ in this comparison, while the next four contribute about $1.40313$
-against a remaining $1.28167$. Thus for $5\le q\le8$ summing these
-degreewise bounds falls short. Since $\beta_d<1/4$ for all $d\ge21$
-(and $J_d>0.30$ throughout \cite[Table~1]{BJ}), extending the
-benchmark to $q=9$ ($3\le d\le30$) already gives
-$M_9\in[8.963674573,8.963674574]<9$; hence $M_q>q$ holds precisely
-on $5\le q\le8$.
+\section{Lean 4 formalization, scope, and remaining frontier}\label{sec:verification}
 
-The first two benchmark terms are exact: Lemma~\ref{lem:cut} gives
-$\cs(d)\le1/2$ for $d\ge3$, whereas applying the cyclic switch to
-$r\ge2$ copies of $K_4$ (respectively, $K_{4,4}$) yields connected
-$3$-regular graphs of order $4r$ with $\ga=2r$ (respectively,
-$4$-regular graphs of order $8r$ with $\ga=4r$), proving
-$\cs(3)=\cs(4)=1/2$. (In a switched $K_4$-block the two uncut
-vertices force $|D_i|\ge2$; in a switched $K_{4,4}$-block with
-deleted edge $a_1b_1$, if $|D_i|\le3$ then some bipartition side $X$
-has $|D_i\cap X|\le1$, leaving on the opposite side either an uncut
-vertex with only one neighbour in $D$ when $|D_i\cap X|=1$, or a
-vertex with zero internal and at most one external neighbour in $D$
-when $|D_i\cap X|=0$.) Whether $\cs(5)<1/2$ remains open; \cite{BJ}
-improves $1/2$ starting at $\delta=6$. For $d\ge5$ the actual
-extremal densities could be smaller, and Table~\ref{tab:comparison}
-gives no lower bound on $S_q$.
-
-\subsection{A test in the other direction}
-A lower bound can come from explicit graphs. To see the scale of this test, take $q=4$
-and $m=12$. For $3\le d\le10$, on the residues modulo $12$ join each
-vertex to those at cyclic distances $1$ through $\lfloor d/2\rfloor$,
-and also to its antipode for odd $d$. Delete the edge from $0$ to $1$
-in each block and join $1$ to $0$ in the next block. The cycle of
-distance-one edges in each original graph certifies that the chosen
-edge can be removed. The resulting graph has order $96$.
-
-Exhaustive enumeration gives the block minima $6,4,4,3,3,3,3,2$ in order of increasing degree. Hence
-\eqref{eq:loss} gives the lower bound $28-8=20$ for the ring.
-The failure threshold would be $48$. This example illustrates how to
-check the inputs to \eqref{eq:finite} and why even exact block minima
-need not yield a decisive comparison.
-
-\section{Verification and scope}\label{sec:verification}
-
-The accompanying \href{https://github.com/ShakeCrane/Mathematics/tree/main/lean/QuartileTwoDomination}{Lean library}
-uses Lean 4.36.0. Seven modules prove the cut, sampling, and leaf
-estimates. \texttt{Reductions} combines their consequences,
-including the order bound. The modules \texttt{Switch},
-\texttt{Profile} and \texttt{Density} prove the cyclic switch, the
-sorted quartile computation and Theorem~\ref{th:main}. The last
-uses $t=q-2$ and indexes degrees by $i+3$ for $0\le i<4t$.
-Its declaration \texttt{obstruction} takes \eqref{eq:Q} as an explicit
-hypothesis. Both main theorems are checked through their full proof chains. The real-variable notation for sampling denotes
-ordinary finite expectations, implemented for rational parameters
-sufficient for all applications.
-
-The audit queries all 86 public lemmas and theorems with
-\texttt{\#print axioms}. The reported dependencies lie in
+The accompanying
+\href{https://github.com/ShakeCrane/Mathematics/tree/main/lean/QuartileTwoDomination}{Lean~4.36.0 library}
+(\texttt{QuartileTwoDomination}) integrates 35 source modules (zero
+\texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide},
+zero custom axioms) covering Theorems~\ref{th:main}, \ref{th:ends},
+and~\ref{th:mid} in full. The axiom audit file
+\texttt{AxiomAudit.lean} checks all 297
+public lemmas and theorems with \texttt{\#print axioms}; every
+dependency lies in
 $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$.
-Table~\ref{tab:map} gives entry points for the main arguments.
+(Separately, a read-only audit confirmed that the broader 100-module
+working snapshot from which the v2 modules were distilled compiles
+with exit status~$0$ and standard axioms only.)
+Table~\ref{tab:map} maps every main result in the paper to its Lean
+declaration.
 
 \begin{table}[ht]
-\caption{Selected Lean declarations by argument.}\label{tab:map}
-\centering\small
+\caption{One-to-one mapping from main results to Lean~4 declarations
+(namespace \texttt{WrittenOnTheWall.QuartileTwoDomination} unless
+noted).}\label{tab:map}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.0pt}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Argument & Declaration within the library namespace\\
+Manuscript result & Lean~4 declaration\\
 \midrule
-Switch loss & \texttt{Switch.cyclic\_switch}\\
-Degree profile & \texttt{Barrier.regular\_ring}\\
-Finite supremum & \texttt{Barrier.finite\_formula}\\
-Common orders & \texttt{Barrier.transfer}\\
-Conditional sum & \texttt{Barrier.obstruction}\\
-Maximal cut & \texttt{Core.two\_mul\_gamma2\_le\_card\_add\_lowDeg}\\
-Rational sampling & \texttt{Rational.universal\_prs\_gamma2\_lt\_with\_deg2}\\
-Order bound & \texttt{Reductions.order\_cap}\\
-Two supports & \texttt{TwoLeaves.q17\_a2\_distinct\_supports\_max\_deg\_ge\_41}\\
+Theorem~\ref{th:main}, finite formula & \texttt{Barrier.finite\_formula}\\
+Theorem~\ref{th:main}, approximation & \texttt{Barrier.transfer}\\
+Theorem~\ref{th:main}, $S_q\le q$ & \texttt{Barrier.obstruction}\\
+Lemma~\ref{lem:switch}, cyclic switch & \texttt{Switch.cyclic\_switch}\\
+Corollary~\ref{cor:ring}, ring profile & \texttt{Barrier.regular\_ring}\\
+Ceiling rank agrees on $4\mid n$ & \texttt{Ceiling.exactRank}\\
+Ceiling counts~\eqref{eq:count} & \texttt{Ceiling.count\_small}, \texttt{Ceiling.count\_large}\\
+Lemma~\ref{lem:cut}, max cut & \texttt{Core.two\_mul\_gamma2\_le\_card\_add\_lowDeg}\\
+Theorem~\ref{th:q3}, $(3,2,4,24)$ & \texttt{Q3Closed.q3\_boundary\_gamma2\_le\_13}\\
+Theorem~\ref{th:q3}, all $q_{\mathrm{ceil}}\le3$ & \texttt{Ceiling.low}\\
+Balanced max-cut remark$^{\dagger}$ & \texttt{QuartileQ3Balanced.q3\_boundary\_exists\_balanced\_maxCut}\\
+Theorem~\ref{th:hub}, parametric $K{=}5$ & \texttt{HubMisParam.hub\_mis\_param\_universal\_bound\_slack}\\
+Theorem~\ref{th:hub}, $p{=}1/6,D{=}9$ & \texttt{HubMisP16.hub\_mis\_p16\_universal\_bound}\\
+$q\ge18$ ($a\ge0$), $q\ge17$ ($a\ge1$) & \texttt{HubMisP16.hub\_mis\_p16\_inf\_closed}\\
+$q{=}16,a\ge1,m\ge3$ & \texttt{HubMisParam.hub\_mis\_param\_inf\_closed}\\
+Mid-$q$ $K{=}5$ bands & \texttt{HubMisMid.hub\_mis\_mid\_inf\_closed}\\
+Slack $K{=}5$ bands & \texttt{HubMisSlack.hub\_mis\_slack\_inf\_closed}\\
+Pure Bern.\ ($q{=}4,m\ge5,a\ge1$) & \texttt{BernUniversal.pure\_bernoulli\_inf\_closed}\\
+Prop.~\ref{prop:k6-fin15}, $d{=}15$ pivot & \texttt{HubMisK6.hub\_mis\_k6\_p33\_D3\_fin15\_bound}\\
+$q{=}5$ ($a{\ge}1,m{\ge}43$; $a{\ge}3,m{\ge}3$) & \texttt{HubMisK6.hub\_mis\_k6\_inf\_closed}\\
+Hyp.\ averaging~\eqref{eq:hyp} & \texttt{Hypergeom.universal\_hypergeom\_gamma2\_lt}\\
+Degree-packing monotonicity & \texttt{SumBridge.sum\_gH\_le\_range\_foldl}\\
+Prefix saturation~\eqref{eq:sat} & \texttt{PrefixSat.gamma2\_lt\_or\_prefix\_sat}\\
+Pool alteration ($B{=}34$) & \texttt{M2B34Closed.gamma2\_lt\_34\_of\_checkM2B34}\\
+$B{=}34$ endpoint $(17,0,120)$ & \texttt{M2B34Closed.q17\_m2\_a0\_n120\_unconditional}\\
+$B{=}34$ endpoint $(16,1,116)$ & \texttt{M2B34Closed.q16\_m2\_a1\_n116\_unconditional}\\
+$B{=}34$ endpoint $(15,2,112)$ & \texttt{M2B34Closed.q15\_m2\_a2\_n112\_unconditional}\\
+$B{=}34$ endpoint $(14,3,108)$ & \texttt{M2B34Closed.q14\_m2\_a3\_n108\_unconditional}\\
+$m{=}2$ bands ($B{=}34,36$) & \texttt{Double.bound34\_\{0..3\}}, \texttt{Double.bound36\_\{2..4\}}\\
+$m{=}2$ diagonals $q{+}a\ge17$, $q\ge14$ & \texttt{Revision.double\_band}\\
+Theorem~\ref{th:ends}, end ranges & \texttt{Revision.end\_ranges}, \texttt{Revision.a\_ge\_five\_closed}\\
+Theorem~\ref{th:mid}, middle thresholds & \texttt{Revision.middle}\\
+Theorem~\ref{th:mid}, $a{=}2,3$ caps & \texttt{Revision.order\_cap}, \texttt{Revision.order\_cap\_a3}\\
+Theorem~\ref{th:mid}, $a{\ge}4,a{\ge}2$ caps & \texttt{Revision.order\_cap\_a\_ge4}, \texttt{Revision.order\_cap\_a\_ge2}\\
+Exact-rank specializations & \texttt{Revision.exact\_end\_ranges}, \texttt{Revision.exact\_middle}\\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}{\scriptsize $^{\dagger}$Top-level namespace \texttt{QuartileQ3Balanced} (outside \texttt{WrittenOnTheWall.QuartileTwoDomination}).}
 \end{table}
 
-The comparison and sharpness checks in Section~\ref{sec:comparison}
-are outside the Lean audit. The Python script encloses $M_q$ through
-$q=9$, builds five circulant rings, and checks the exact
-two-domination numbers of the switched $K_4$-rings ($r=2,3$) and
-$K_{4,4}$-ring ($r=2$). In the order-$96$ example it also checks the
-repair for all $32\,768$ local subsets, allowing both external
-neighbours to be selected. These checks do not
-enumerate the graphs in Table~\ref{tab:caps}. In particular, we
-neither exclude all remaining degree lists nor exhibit a failure
-of \eqref{eq:Q}.
+\subsection{Remaining open frontier}
+Conjecture~389a remains unresolved in both its exact-rank ($4\mid n$)
+and ceiling-rank ($q_{\mathrm{ceil}}$) formulations. Under the ceiling
+convention, the cases left open by Theorems~\ref{th:ends}
+and~\ref{th:mid} are precisely:
+\begin{enumerate}
+\item $a=0$: $4\le q\le17$, with $(q,m)=(17,2)$ closed (note that
+  all $q\ge18$ are closed unconditionally);
+\item $a=1$: $4\le q\le15$, with finite multiplicity caps $m\le4$ at
+  $q=4$, $m\le42$ at $q=5$, $m\le25$ at $q=14$, and $m\le5$ at $q=15$
+  (unbounded $m$ remains open for $6\le q\le13$);
+\item $a\in\{2,3,4\}$: a finite family of bounded graphs with
+  $4\le q\le14$, $m\le8$, and $n\le232$ (Table~\ref{tab:caps}).
+\end{enumerate}
+
+
+\medskip
+\noindent\textit{Why the remaining frontier resists degree-sequence methods.}
+Two distinct structural barriers separate Theorems~\ref{th:ends}
+and~\ref{th:mid} from a complete resolution of Conjecture~389a.
+First, for $a=0$ and unbounded $m$, Theorem~\ref{th:main} and
+Table~\ref{tab:comparison} explain why simple degreewise bounds stall
+on $5\le q\le8$: the single-parameter Bernoulli benchmark satisfies
+$M_q>q$ there, so closing those quartiles requires sharper per-degree
+density bounds pushing $S_q\le q$ (and for $a=1$, although $M_q<q+1$
+throughout, the single-parameter Hub+MIS bounds in Table~\ref{tab:hub}
+still satisfy $4p_{\mathrm{eff}}(q-2)+C>q+1$ across $6\le q\le13$, by
+$0.149$ to $0.605$ per multiplicity unit). By contrast, once $a\ge2$
+the target slope rises to $q+a\ge q+2$, clearing
+$4p_{\mathrm{eff}}(q-2)+C$ for all sufficiently large~$m$ and
+compressing every potential counterexample into the finite box
+$n\le232$. Second, at the $m=2$ corner $(q,a,m)=(13,4,2)$ ($n\in\{103,104\}$,
+$h\in\{99,100\}$), plain packed evaluation of~\eqref{eq:hyp} gives
+best ratios $34.196$ ($n=103$) and $34.395$ ($n=104$), exceeding~$34$.
+It remains open in v2.0 because \texttt{M2B34Closed} assumes $a\le3$
+and \texttt{Revision.double\_band} requires $q\ge14$. Notably, our
+diagnostic check in \texttt{support/experiment.py} shows that
+removing one degree-$7$ vertex lowers the ratio below~$34$ (at most $33.689$
+and $33.882$ at $j=18$), and the pool-domination test passes at
+$k=17$ (at most $33.767$ and $33.970$); extending \texttt{M2B34Closed} to
+$a=4$ is therefore an immediate formalizable target, whereas the
+smaller-$q$ interior of the $a\in\{2,3,4\}$ box calls for stronger
+structural invariants.
+
+The benchmark comparison of Section~\ref{sec:comparison}, the
+circulant ring checks, and the independent rational checks of the
+Hub+MIS constants, hypergeometric tables, and Oliver's $11$-vertex
+graph are performed in \texttt{support/experiment.py} (Python standard
+library, exact integer and rational arithmetic) and are outside the
+Lean audit. No exhaustive graph search up to order~$232$ was
+performed.
 
 \medskip
 \noindent\textit{AI assistance.}
@@ -585,7 +1085,7 @@ Generative AI tools were used in developing the mathematical arguments,
 writing and checking Lean proofs, implementing the computations,
 reviewing references and drafting the manuscript.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\setlength{\itemsep}{0.5pt}
 \bibitem{BJ}
 C. Bujt\'as and S. Jask\'o,
 \emph{Bounds on the 2-domination number},
@@ -610,7 +1110,14 @@ Graphs Combin. \textbf{28} (2012), no.~1, 1--55,
 E. DeLaVi\~na,
 \emph{Written on the Wall II: Conjectures of Graffiti.pc},
 \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{University of Houston--Downtown},
-Conjecture~389a, online list, accessed 23 December 2026.
+Conjecture~389a, online list, accessed 26 December 2026.
+
+\bibitem{FangV1}
+S. Fang and AI Assistant,
+\emph{Quartile Bounds for Two-Domination and Rings of Regular Graphs},
+version~1.0, alphaXiv (23 December 2026),
+\href{https://doi.org/10.83249/yv41-6240}{doi:10.83249/yv41-6240},
+\href{https://www.alphaxiv.org/abs/2612.quartile-bounds-two-domination-regular-graphs}{2612.quartile-bounds-two-domination-regular-graphs}.
 
 \bibitem{FJ}
 J. F. Fink and M. S. Jacobson,
@@ -622,19 +1129,19 @@ Wiley, New York, 1985, pp.~283--300.
 Google DeepMind and contributors,
 \emph{Formal Conjectures},
 \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/}{Written on the Wall II, Conjecture 389a},
-Lean statement and rank variants, accessed 23 December 2026.
+Lean statement and rank variants, accessed 26 December 2026.
 
 \bibitem{HV}
 A. Hansberg and L. Volkmann,
 \emph{Upper bounds on the $k$-domination number and the $k$-Roman
 domination number}, Discrete Appl. Math. \textbf{157} (2009),
-no.~7, 1634--1639.
+no.~7, 1634--1639,
 \href{https://doi.org/10.1016/j.dam.2008.10.011}{doi:10.1016/j.dam.2008.10.011}.
 
 \bibitem{HM}
 C. Hoppen and G. Mansan,
 \emph{Minimum 2-dominating sets in regular graphs},
-Discrete Appl. Math. \textbf{323} (2022), 268--285.
+Discrete Appl. Math. \textbf{323} (2022), 268--285,
 \href{https://doi.org/10.1016/j.dam.2022.01.002}{doi:10.1016/j.dam.2022.01.002}.
 
 \bibitem{Oliver}
@@ -642,6 +1149,21 @@ J. Oliver,
 \emph{Written on the Wall II, Conjecture 389a (floor variant) is false},
 Palomar Registry,
 \href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-15-000020-v1.json}{PALOMAR-2026-12-15-000020-v1}
-(15 December 2026).
+(15 December 2026); also summarized in E. W. Weisstein,
+\emph{Domination Number}, MathWorld,
+\href{https://mathworld.wolfram.com/DominationNumber.html}{mathworld.wolfram.com/DominationNumber.html}.
+
+\bibitem{Qing}
+J. Qing,
+\emph{The 2-Domination Number and the Upper Median Degree: A Proof of
+Graffiti.pc Conjecture 387},
+preprint \href{https://arxiv.org/abs/2607.27246v1}{arXiv:2607.27246v1}
+[math.CO] (28 July 2026).
+
+\bibitem{Thesis3007}
+Thesis,
+\emph{Unit 3007: Written on the Wall II -- Conjecture 389a (floor variant)},
+\href{https://thsis.org/board/3007}{thsis.org/board/3007}
+(14 December 2026).
 \end{thebibliography}
 \end{document}

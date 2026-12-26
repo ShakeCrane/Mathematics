@@ -84,7 +84,7 @@ if args.lean and not args.forest_only:
         namespace = re.search(r"^namespace ([\w.]+)", src, re.M)[1]
         required.update(namespace + "." + x for x in re.findall(r"^(?:theorem|lemma) (\w+)", src, re.M))
     targets = re.findall(r"^#print axioms ([\w.]+)$", audit.read_text(encoding="utf-8"), re.M)
-    if len(targets) != 86 or set(targets) != required:
+    if len(targets) != 297 or set(targets) != required:
         raise SystemExit("QuartileTwoDomination audit inventory mismatch")
     subprocess.run(["lake", "build", "QuartileTwoDomination"], cwd=lib.parent, check=True, timeout=1200)
     result = subprocess.run(["lake", "env", "lean", "QuartileTwoDomination/AxiomAudit.lean"],
