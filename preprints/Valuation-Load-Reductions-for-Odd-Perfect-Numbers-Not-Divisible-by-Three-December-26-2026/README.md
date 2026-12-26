@@ -1,27 +1,19 @@
 # Valuation-Load Reductions for Odd Perfect Numbers Not Divisible by Three
 
-**Authors:** Shaoxun Fang and AI Assistant (Westlake University)  
-**Date:** 26 December 2026  
-**Family:** 009  
-**MSC (2020):** Primary 11A25; Secondary 11Y99, 68V20
+Shaoxun Fang and AI Assistant · Westlake University
 
-## Summary
+Family 009 · Version 1.1 · 26 December 2026 · Unreviewed repository preprint
 
-This preprint develops a modular, Lean 4.36.0 machine-checked reduction framework toward the linear prime-factor bound
+## Results
 
-$$11\,\omega(N) \le 4\,\Omega(N) + 8 \quad\Longleftrightarrow\quad \Omega(N) \ge \tfrac{11}{4}\omega(N) - 2$$
+For an odd perfect number $N$ with $3\nmid N$, four exact squares (at $5,11,2801,17351$) force $41\nmid N$ and $v_{21787}(N)\ge6$. The general bound $11\omega(N)\le4\Omega(N)+8$ remains open. Theorem 5.1(4) uses the abundance of a nine-prime divisor and needs no bound on any other exponent.
 
-for odd perfect numbers $N$ not divisible by $3$, strictly above the best published bound $\Omega(N) \ge \frac{51}{19}\omega(N) - \frac{46}{19}$ (Clayton and Hansen, 2023). The unconditional inequality and the existence of odd perfect numbers remain open; every numbered lemma, proposition, and theorem in this manuscript is completely verified in `lean/RedBValuationLoad/` with zero `sorry`, zero `native_decide`, and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Theorem 2.2 gives sufficient conditions for the target. Theorems 3.1 and 4.1 specify their additional counting hypotheses. In the zero branch the reduced size of at least 136 is assumed. The two lower bounds 53 and 85 are sharp for that integer model. Theorems 5.2 and 5.3 require a host identity and separate numerical assumptions. The [verification record](support/verification.md) details the relation to earlier factor chains and the limits of the formalization.
 
-## Files
+## Files and checks
 
-- `article.pdf` — Compiled 7-page A4 PDF (built with Tectonic 0.17.0).
-- `build/source/main.tex` — Complete LaTeX source (`amsart`).
-- `citation.bib` — BibTeX citation entry.
-- `support/experiment.py` & `support/experiment.log` — Independent Python verification of all factorizations, abundance ratios, congruences, exponential host bounds, and literature comparisons.
-- `support/lean.log` — Full `lake build RedBValuationLoad` and `RedBValuationLoad/AxiomAudit.lean` verification log.
-- `support/verification.md` — Concise verification checklist and scope boundary.
+- [Article](article.pdf) (8 A4 pages), [LaTeX](build/source/main.tex), [BibTeX](citation.bib) and [submission guide](../../submission/Valuation-Load-Reductions-for-Odd-Perfect-Numbers-Not-Divisible-by-Three/submission-guide.md).
+- [Lean library](../../lean/RedBValuationLoad.lean), [audit](../../lean/RedBValuationLoad/AxiomAudit.lean) and [build log](support/lean.log). Lean 4.36.0 checks all 8 numbered results under their stated hypotheses. The audit covers 43 public lemmas and theorems across 8 proof modules, using only standard axioms.
+- [Finite checks](support/experiment.py) and [output](support/experiment.log) for the factorizations, two abundance certificates, residue classes, counting examples and comparison tables.
 
-## License
-
-Dual-licensed under CC BY 4.0 (manuscript) and Apache-2.0 (Lean 4 and Python verification code); see the repository root `LICENSE*` files.
+The manuscript and documentation use [CC BY 4.0](../../LICENSE-CC-BY-4.0). The Lean and Python code use [Apache-2.0](../../LICENSE-APACHE).

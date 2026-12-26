@@ -1,130 +1,119 @@
 #!/usr/bin/env python3
-"""Numerical verification script for Family 009:
-Valuation-Load Reductions for Odd Perfect Numbers Not Divisible by Three.
+# SPDX-License-Identifier: Apache-2.0
+"""Exact finite checks for Family 009. Run from the manuscript directory."""
 
-Verifies every concrete arithmetic identity, abundance lower bound,
-congruence filter, exponential host bound, and comparison against
-published Ω(N) vs ω(N) bounds for 3 ∤ N odd perfect numbers.
-"""
-
-from fractions import Fraction
-import math
+from fractions import Fraction as F
+from math import ceil, isqrt, prod
+from platform import python_version
 
 
-def is_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    if n % 2 == 0:
-        return n == 2
-    d = 3
-    while d * d <= n:
-        if n % d == 0:
-            return False
-        d += 2
-    return True
+def prime(p: int) -> bool:
+    return p >= 2 and all(p % i for i in range(2, isqrt(p) + 1))
 
 
-def factorize(n: int) -> list[tuple[int, int]]:
-    out = []
-    d = 2
-    while d * d <= n:
-        if n % d == 0:
-            e = 0
-            while n % d == 0:
-                n //= d
-                e += 1
-            out.append((d, e))
-        d += 1 if d == 2 else 2
-    if n > 1:
-        out.append((n, 1))
-    return out
+def sigma(p: int, a: int) -> int:
+    return sum(p**i for i in range(a + 1))
 
 
-def sigma_pp(p: int, a: int) -> int:
-    return (p ** (a + 1) - 1) // (p - 1)
+def factor_checks() -> None:
+    factors = {
+        (5, 2): [31],
+        (11, 2): [7, 19],
+        (911, 2): [830833],
+        (2801, 2): [37, 43, 4933],
+        (17351, 2): [13, 1063, 21787],
+        (21787, 4): [41, 491, 67231, 166484861],
+    }
+    for (p, a), fs in factors.items():
+        assert prime(p) and all(map(prime, fs)) and sigma(p, a) == prod(fs)
+        print(f"sigma({p}^{a}) =", " * ".join(map(str, fs)))
+
+    u5 = {7, 19, 31, 151, 104670301}
+    s5 = {5, 11, 911, 2801, 17351}
+    u12 = u5.union(*(factors[p, 2] for p in s5))
+    assert u12 == u5 | {13, 37, 43, 1063, 4933, 21787, 830833}
+    assert len(u12) == 12 and all(prime(r) and r % 3 == 1 for r in u12)
+    assert all(prime(p) and p % 3 == 2 for p in s5 | {41})
+
+    def f(r, k):
+        return F(sigma(r, k), r**k)
+
+    def certificate(q):
+        return (prod(f(r, 1 if q == r else 4) for r in u12)
+                * prod(f(p, 2) for p in s5 | {41}))
+
+    value = certificate(13)
+    assert F(203334425185, 10**11) < value < F(203334425195, 10**11)
+    assert value < certificate(None)
+    assert all(value < certificate(r) for r in u12 if r > 13)
+    print(f"A_13(U12, S5 + 41) = {float(value):.10f} (rounded), exact comparison > 2")
+
+    # The second certificate uses only four prescribed valuations.
+    required = set().union(*(factors[p, 2] for p in [5, 11, 2801, 17351]))
+    assert {7, 19, 31, 13, 37, 43, 21787} <= required
+    assert all(p % 4 == 3 for p in (7, 19, 31, 21787))
+    exponents = {5: 2, 7: 2, 11: 2, 19: 2, 31: 2, 13: 1, 37: 1, 41: 1, 43: 1}
+    m = prod(p**k for p, k in exponents.items())
+    sm = prod(sigma(p, k) for p, k in exponents.items())
+    assert (m, sm) == (43606319977895675, 87412997668395168)
+    assert sm > 2*m
+    assert all(sigma(21787, k) % r == 0 for k, r in enumerate([4, 3, 4, 41, 4], 1))
+    print(f"Nine-prime divisor M = {m}, sigma(M) = {sm}, excess = {sm - 2*m}")
 
 
-def main() -> None:
-    print("=== 1. Exact σ(p^a) Factorizations ===")
-    assert sigma_pp(911, 2) == 830833 and is_prime(830833)
-    assert sigma_pp(2801, 2) == 37 * 43 * 4933 and all(is_prime(p) for p in [37, 43, 4933])
-    assert sigma_pp(17351, 2) == 13 * 1063 * 21787 and all(is_prime(p) for p in [13, 1063, 21787])
-    assert sigma_pp(21787, 4) == 41 * 491 * 67231 * 166484861
-    assert all(is_prime(p) for p in [41, 491, 67231, 166484861])
-    print(f"sigma(911^2)   = {sigma_pp(911, 2)} = 830833 (prime)")
-    print(f"sigma(2801^2)  = {sigma_pp(2801, 2)} = 37 * 43 * 4933")
-    print(f"sigma(17351^2) = {sigma_pp(17351, 2)} = 13 * 1063 * 21787")
-    print(f"sigma(21787^4) = {sigma_pp(21787, 4)} = 41 * 491 * 67231 * 166484861")
+def count_checks() -> None:
+    # Maxima for the projected inequality alone, not realizability by an integer N.
+    for t, vmax, hmax in [(10, 1, 1), (20, 5, 3), (30, 9, 5), (39, 9, 7),
+                           (40, 13, 7), (50, 13, 9)]:
+        pairs = [(v, h) for v in range(1, t, 4) for h in range(t) if 3*v + 5*h < t]
+        assert (max(v for v, h in pairs), max(h for v, h in pairs)) == (vmax, hmax)
+        print(f"t = {t}, separate maxima v = {vmax}, h = {hmax}")
 
-    print("\n=== 2. Forced {U_12, S_5 ∪ {41}} Abundance Check ===")
-    S5 = [5, 11, 911, 2801, 17351]
-    S5_41 = S5 + [41]
-    U5 = [7, 19, 31, 151, 104670301]
-    U12 = U5 + [13, 37, 43, 1063, 4933, 21787, 830833]
-    assert len(U12) == 12 and len(S5_41) == 6
-    assert len(set(U12)) == 12 and len(set(S5_41)) == 6
-    assert set(U12).isdisjoint(set(S5_41))
+    def passes(t, v, a, b, c):
+        s = a + b + c
+        return (a + 2*b + 3*c <= 4*t + v and
+                4*(v + 4*t + 2*s) + 8 < 11*(1 + t + s))
 
-    ab = Fraction(14, 13)  # q = 13 contributes (q+1)/q = 14/13
-    for r in U12:
-        if r != 13:
-            ab *= Fraction(r**5 - 1, (r - 1) * r**4)
-    for p in S5_41:
-        ab *= Fraction(p**2 + p + 1, p**2)
+    assert passes(39, 13, 40, 0, 43) and 40 == 39 + 1 and 3*13 == 39
+    assert passes(1, 1, 2, 0, 1) and 1 + 1 + 3 < 136
+    for x, a, b, c, D, s in [(51, 26, 1, 59, 53, 86), (50, 27, 0, 58, 54, 85)]:
+        assert passes(x, 1, a, b, c) and 1 + x + s >= 136
+        assert (2*a + b, a + b + c) == (D, s)
+        print(f"Zero-branch witness (x,a,b,c) = {(x,a,b,c)}, D = {D}, s = {s}")
 
-    assert ab > 2
-    print(f"|U12| = {len(U12)}, |S5_41| = {len(S5_41)}")
-    print(f"Abundance lower bound (q=13) = {float(ab):.10f} > 2")
-    print(f"Excess above 2 = {float(ab - 2):.10f}")
-
-    # Verify q=13 gives the minimal swap factor among all r in U12 with r >= 13
-    for r in U12:
-        if r < 13:
-            continue
-        f_q = Fraction(r + 1, r)
-        f_t4 = Fraction(r**5 - 1, (r - 1) * r**4)
-        assert Fraction(14, 13) * f_t4 <= Fraction(13**5 - 1, 12 * 13**4) * f_q
-    print("Verified: assigning Euler prime q = 13 minimizes the abundance factor over all r in U12 with r >= 13.")
-
-    print("\n=== 3. Euler Prime Congruence (v_q = 9, 5 ∤ σ(q)) ===")
-    residues = [r for r in range(120) if r % 24 == 1 and r % 5 in (2, 3)]
+    residues = [q for q in range(120) if q % 24 == 1 and q % 5 in (2, 3)]
     assert residues == [73, 97]
-    print(f"Allowed q mod 120 = {residues}")
-
-    print("\n=== 4. t_{4,7} = 0 Exponential Host Bound ===")
+    assert prime(241) and 241 % 24 == 1 and 241 % 5 == 1
+    assert sigma(241, 1) % 5 and sigma(241, 9) % 5 == 0
+    print("CRT residues with q = 1 mod 24 and q = 2 or 3 mod 5:", residues)
+    assert sigma(21, 4) == 204205 < 71**2 * 41
+    assert all(sigma(r, 4) % 60 == 41 for r in range(60)
+               if r % 2 and r % 3 == 1 and r % 5 != 1)
     assert 2 * 71**4 == 50823362
-    for k in range(1, 6):
-        b_card = 2 * k
-        r0_min = 2 * 71**k
-        print(f"|B| = {b_card}: r_0 >= 2 * 71^{k} = {r0_min:,}")
+    print("Conditional host bound for |B| = 8:", 2 * 71**4)
 
-    print("\n=== 5. Universal Region Bound Summary (t_4 <= 50) ===")
-    for t4 in [10, 20, 30, 39, 40, 50]:
-        vqs = [v for v in range(1, t4, 4) if 3 * v < t4]
-        tge6_max = (t4 - 1 - 3 * 1) // 5
-        print(f"t_4 = {t4:2d}: max v_q = {max(vqs):2d}, allowed v_q = {vqs}, max t_{{>=6}} = {tge6_max}")
 
-    print("\n=== 6. Comparison of Ω(N) Lower Bounds for 3 ∤ N ===")
-    bounds = [
-        ("Zelinsky (2017/2018)", Fraction(8, 3), Fraction(-7, 3)),
-        ("Zelinsky (2018)", Fraction(302, 113), Fraction(-286, 113)),
-        ("Clayton-Hansen (2023)", Fraction(51, 19), Fraction(-46, 19)),
-        ("Target (this paper)", Fraction(11, 4), Fraction(-2, 1)),
+def table_checks() -> None:
+    estimates = [
+        ("Ochem-Rao 2014", F(2), F(51), [151, 251, 323]),
+        ("Zelinsky 2018", F(8, 3), F(-7, 3), [131, 265, 361]),
+        ("Zelinsky 2021", F(302, 113), F(-286, 113), [132, 265, 361]),
+        ("Clayton-Hansen 2023", F(51, 19), F(-46, 19), [132, 266, 363]),
+        ("Target", F(11, 4), F(-2), [136, 273, 372]),
     ]
-    target_m, target_c = bounds[-1][1], bounds[-1][2]
-    for name, m, c in bounds[:-1]:
-        x_cross = (c - target_c) / (target_m - m)
-        print(f"{name:24s}: {m}*ω + ({c})  | slope gap = {float(target_m - m):.6f} | strictly exceeds at ω > {float(x_cross):.2f}")
-
-    print("\nValue table for ω ∈ {12, 20, 30, 50, 100, 136}:")
-    header = "  ω  | " + " | ".join(f"{n[:12]:>12s}" for n, _, _ in bounds)
-    print(header)
-    for w in [12, 20, 30, 50, 100, 136]:
-        vals = [math.ceil(m * w + c) for _, m, c in bounds]
-        print(f"{w:4d} | " + " | ".join(f"{v:12d}" for v in vals))
-
-    print("\nALL CHECKS PASSED.")
+    print("Ceilings for w = 50, 100, 136")
+    for name, m, c, expected in estimates:
+        assert [ceil(m*w + c) for w in (50, 100, 136)] == expected
+        print(name, m, c, expected)
+    assert F(11, 4) - F(51, 19) == F(5, 76) and -2 + F(46, 19) == F(32, 76)
+    assert F(53) / (F(11, 4) - 2) == F(212, 3)
 
 
 if __name__ == "__main__":
-    main()
+    if not __debug__:
+        raise SystemExit("Run without -O so that assertions are checked.")
+    print("python3 support/experiment.py | Python", python_version(), "| exact integer and rational checks")
+    factor_checks()
+    count_checks()
+    table_checks()
+    print("ALL CHECKS PASSED.")

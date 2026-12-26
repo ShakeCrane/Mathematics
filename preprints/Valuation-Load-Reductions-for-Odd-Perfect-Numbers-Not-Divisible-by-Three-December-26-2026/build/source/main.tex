@@ -1,407 +1,665 @@
 \documentclass[11pt,a4paper]{amsart}
-
 \usepackage[margin=28mm,footskip=14mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array}
-\usepackage{enumitem}
-\usepackage{xcolor}
-\usepackage{hyperref}
-
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz}
+\usepackage{array,enumitem}
 \definecolor{ink}{HTML}{184866}
 \definecolor{ochre}{HTML}{A54A20}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=ink,
-  citecolor=ink,
-  urlcolor=ink
-}
-
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Valuation-Load Reductions for Odd Perfect Numbers Not Divisible by Three},pdfauthor={Shaoxun Fang and AI Assistant}}
 \pagestyle{plain}
-\setlist[enumerate]{leftmargin=2em,itemsep=3pt}
-\setlist[itemize]{leftmargin=1.6em,itemsep=2pt}
-
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{leftmargin=2em,itemsep=3pt,label=(\arabic*)}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
-
-\newcommand{\decl}[1]{{\ttfamily\small\detokenize{#1}}}
-\newcommand{\ZZ}{\mathbb{Z}}
-\newcommand{\NN}{\mathbb{N}}
-\newcommand{\sig}{\sigma}
-\newcommand{\vp}{v_p}
-\emergencystretch=2em
-\sloppy
-
-\title[Valuation-Load Reductions for Odd Perfect Numbers with $3 \nmid N$]{Valuation-Load Reductions for Odd Perfect Numbers Not Divisible by Three}
-
-\author{Shaoxun Fang and AI Assistant}
-\address{Westlake University, Hangzhou, China}
-\email{fangshaoxun@westlake.edu.cn}
-\date{26 December 2026}
-
-\subjclass[2020]{Primary 11A25; Secondary 11Y99, 68V20}
-\keywords{odd perfect numbers, valuation load, Euler prime, reverse closure, abundance ratio, Lean 4}
-
+\newcommand{\decl}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hi}{S_{\mathrm{hi}}}
+\newcommand{\load}{\Delta}
+\numberwithin{equation}{section}
 \begin{document}
+\begin{center}
+{\fontsize{20}{24}\selectfont Valuation-Load Reductions for Odd Perfect Numbers Not Divisible by Three\par}
+\vspace{12pt}
+{\fontsize{15}{18}\selectfont Shaoxun Fang and AI Assistant\par}
+\vspace{3pt}
+{\fontsize{13}{16}\selectfont Westlake University\par}
+\vspace{2pt}
+{\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
+\vspace{9pt}
+{\small 26 December 2026\par}
+\end{center}
 
-\begin{abstract}
-For an odd perfect number $N = q^{e} \prod_{i=1}^{k} p_i^{2a_i}$ with Euler prime $q \equiv e \equiv 1 \pmod 4$ and $3 \nmid N$, published linear lower bounds relating total prime factors $\Omega(N)$ to distinct prime factors $\omega(N)$ currently reach $\Omega(N) \ge \frac{51}{19}\omega(N) - \frac{46}{19}$ (Clayton and Hansen, 2023). Toward the strictly stronger threshold
+\begin{quotation}\small
+\noindent\textsc{Abstract.}
+Let $N$ be an odd perfect number with $3\nmid N$. We give sufficient conditions for $11\omega(N)\le 4\Omega(N)+8$ in terms of the prime factors of $\sigma(p^2)$ for $p^2\parallel N$. We retain the contributions from high exponents separately in the two nonzero residue classes modulo three. We also prove a local obstruction. If $5,11,2801,17351$ all occur to exponent two, then $41\nmid N$ and $21787^6\mid N$, with no restriction on the other exponents. The proof uses an abundant divisor supported on nine primes. For a separate counting model we quantify the extra hypotheses needed to bound the Euler exponent and give two sharp integer bounds in one branch. The reductions and local obstruction are formalized in Lean 4. The general inequality remains open.
+\end{quotation}
+
+\section{The target and its relation to earlier bounds}
+
+Write $\sigma(n)$ for the sum of the positive divisors of $n$, and $\omega(n)$ and
+$\Omega(n)$ for the number of prime factors counted without and with multiplicity,
+respectively. Throughout, $N$ denotes an odd positive integer with $\sigma(N)=2N$
+and $3\nmid N$. Put $S=\{p\text{ prime}:p\mid N\}$ and $v_p=v_p(N)$.
+In Euler's decomposition
 \[
-  11\,\omega(N) \le 4\,\Omega(N) + 8
-  \qquad\Longleftrightarrow\qquad
-  \Omega(N) \ge \tfrac{11}{4}\omega(N) - 2,
+ N=q^v\prod_{p\in S\setminus\{q\}}p^{v_p},
+ \qquad q\equiv v\equiv1\pmod4,\qquad v=v_q,
 \]
-we develop a modular, machine-checked reduction framework in Lean~4.36.0. Specifically, we prove: (i) a \emph{valuation-load reduction} isolating the deficit strictly onto primes $p \equiv 2 \pmod 3$ with $v_p(N) = 2$ (whose cyclotomic factors $\sigma(p^2) = p^2+p+1$ contribute only primes $r \equiv 1 \pmod 3$ with $v_r(N) \neq 2$); (ii) a \emph{universal parameterized region bound} showing that any counterexample with $t_4 \le 50$ primes of valuation~$4$ forces $v_q(N) \in \{1,5,9,13\}$ and at most $9$ primes of valuation at least~$6$ (and $v_q(N) \in \{1,5,9\}$ for $t_4 \le 39$); (iii) a \emph{master $t_{4,7}$ dichotomy} splitting any pure $\{2,4\}$ counterexample into a rigid $t_{4,7}=0$ branch (with $\omega(N) \ge 136$ and $v_q=1 \implies t_{4,1} \ge 27$) and a $t_{4,7} \ge 1$ branch, together with the Euler congruence $v_q = 9,\, 5 \nmid \sigma(q) \implies q \equiv 73, 97 \pmod{120}$; (iv) a \emph{reverse-closure elimination} of the $\{U_5, S_5\}$ core that rules out $t_4 \le 10$ and globally eliminates $\{U_5, S_5\}$ in the pure $\{2,4\}$ regime via the forced prime $41 \mid \sigma(21787^4)$, pushing the abundance ratio strictly above $2.0333$; and (v) an \emph{exponential $p_0^2$-host collapse} forcing $r_0 \ge 2\cdot 71^4 = 50{,}823{,}362$ when $|B|=8$ in the $t_{4,7}=0$ branch. Every numbered theorem is formally verified in Lean~4.36.0 with zero \decl{sorry}, zero \decl{native_decide}, and only the three standard axioms (\decl{propext}, \decl{Classical.choice}, \decl{Quot.sound}). The unconditional inequality $11\,\omega(N) \le 4\,\Omega(N)+8$ and the existence of odd perfect numbers remain open.
-\end{abstract}
+all exponents other than $v$ are even. Indeed, $2N$ has exactly one factor of
+two. Among the factors $\sigma(p^{v_p})$, precisely those with $v_p$ odd are
+even. For the unique such factor, pairing consecutive powers shows that
+both $q+1$ and $v+1$ must be $2$ modulo $4$. Also $q+1\mid 2N$, so
+$q\equiv1\pmod3$. In particular $q\ge13$ and $q\ne41$.
 
-\maketitle
-
-\section{Introduction and Prior Work}
-
-An integer $N \ge 1$ is \emph{perfect} if $\sigma(N) = 2N$, where $\sigma$ denotes the sum-of-divisors function. By Euler's theorem, every odd perfect number has the canonical factorization
-\[
-  N = q^{v_q} \prod_{p \in S} p^{v_p},
-\]
-where $q$ is the \emph{Euler prime} satisfying $q \equiv v_q \equiv 1 \pmod 4$, and every non-Euler prime $p \in S$ carries an even exponent $v_p \ge 2$. Let $\omega(N) = 1 + |S|$ denote the number of distinct prime divisors of $N$, and let $\Omega(N) = v_q + \sum_{p \in S} v_p$ denote the total number of prime divisors counted with multiplicity.
-
-A central line of work on odd perfect numbers—especially in the $3 \nmid N$ case, which already carries stringent modular obstructions—bounds $\Omega(N)$ from below as an affine function of $\omega(N)$. Kishore~\cite{kishore1983} established $\omega(N) \ge 11$ for $3 \nmid N$, and Nielsen~\cite{nielsen2007} raised this to $\omega(N) \ge 12$ (and $\omega(N) \ge 9$ unconditionally, later improved to $\omega(N) \ge 10$ in~\cite{nielsen2015}). Ochem and Rao~\cite{ochemrao2012,ochemrao2014} established $N > 10^{1500}$ and $\Omega(N) \ge 101$. For linear $\Omega$-versus-$\omega$ bounds under $3 \nmid N$:
-\begin{itemize}
-  \item Zelinsky~\cite{zelinsky2018a} proved $\Omega(N) \ge \frac{8}{3}\omega(N) - \frac{7}{3}$ (slope $2.6667$).
-  \item Zelinsky~\cite{zelinsky2018b} sharpened this to $\Omega(N) \ge \frac{302}{113}\omega(N) - \frac{286}{113}$ (slope $2.6726$).
-  \item Clayton and Hansen~\cite{claytonhansen2023} achieved the best published bound $\Omega(N) \ge \frac{51}{19}\omega(N) - \frac{46}{19}$ (slope $2.6842$), alongside an unconditional bound $\Omega(N) \ge \frac{99}{37}\omega(N) - \frac{187}{37}$.
-\end{itemize}
-Table~\ref{tab:bounds-comparison} compares these published bounds against the target inequality of the present paper,
+Our question is how the exponents would have to be distributed if
 \begin{equation}\label{eq:target}
-  11\,\omega(N) \le 4\,\Omega(N) + 8
-  \qquad\Longleftrightarrow\qquad
-  \Omega(N) \ge \tfrac{11}{4}\omega(N) - 2
-  \quad (\text{slope } 2.7500).
+  11\omega(N)\le 4\Omega(N)+8
+  \quad\Longleftrightarrow\quad
+  \Omega(N)\ge \tfrac{11}{4}\omega(N)-2
 \end{equation}
-Because both its slope ($\frac{11}{4} = 2.75$) and intercept ($-2$) exceed the Clayton--Hansen bound ($\frac{51}{19} \approx 2.6842$, intercept $-\frac{46}{19} \approx -2.4211$), inequality~\eqref{eq:target} strictly dominates all three published bounds for every $\omega(N) \ge 1$.
+failed. We give conditional reductions toward \eqref{eq:target}. We do not
+establish a new general affine lower bound.
 
-\begin{table}[ht]
-  \centering
-  \caption{Comparison of affine lower bounds $\Omega(N) \ge m\,\omega(N) + c$ for odd perfect numbers with $3 \nmid N$.}
-  \label{tab:bounds-comparison}
-  \small
-  \setlength{\tabcolsep}{4.5pt}
-  \begin{tabular}{@{}lccccccc@{}}
-    \toprule
-    Reference & $(m,c)$ & Gap & $\omega=12$ & $\omega=20$ & $\omega=50$ & $\omega=100$ & $\omega=136$ \\
-    \midrule
-    Zelinsky~\cite{zelinsky2018a} & $(\tfrac{8}{3},\,-\tfrac{7}{3})$ & $0.0833$ & $30$ & $51$ & $131$ & $265$ & $361$ \\
-    Zelinsky~\cite{zelinsky2018b} & $(\tfrac{302}{113},\,-\tfrac{286}{113})$ & $0.0774$ & $30$ & $51$ & $132$ & $265$ & $361$ \\
-    Clayton--Hansen~\cite{claytonhansen2023} & $(\tfrac{51}{19},\,-\tfrac{46}{19})$ & $0.0658$ & $30$ & $52$ & $132$ & $266$ & $363$ \\
-    Target~\eqref{eq:target} (this paper) & $(\tfrac{11}{4},\,-2)$ & $0$ & $31$ & $53$ & $136$ & $273$ & $372$ \\
-    \bottomrule
-  \end{tabular}
+\subsection*{Numerical context}
+Hagis and Kishore independently obtained $\omega(N)\ge11$ under $3\nmid N$
+\cite{hagis,kishore}. Nielsen obtained $12$ in this case and $9$ without the
+restriction on $3$ \cite{nielsen07}, later raising the unrestricted bound
+to $10$ \cite{nielsen15}. Ochem and Rao proved $N>10^{1500}$ and
+$\Omega(N)\ge101$ in \cite[Theorems 1 and 2]{or12}. Their subsequent
+bounds \cite[Theorems 1 and 2]{or14} include
+\[
+ \Omega(N)\ge \max\{(18\omega(N)-31)/7,\ 2\omega(N)+51\}.
+\]
+In particular the second term already implies \eqref{eq:target} for
+$\omega(N)\le70$. Comparing slopes alone would obscure this range.
+
+\begin{table}[htbp]
+\centering
+\caption{Affine estimates for $3\nmid N$. The last three columns give
+$\lceil m w+c\rceil$ at the indicated $w=\omega(N)$, before parity
+or other bounds. The last row is the proposed threshold.}\label{tab:bounds}
+\small
+\begin{tabular}{@{}lrr@{\hspace{2em}}ccc@{}}
+\toprule
+Source & $m$ & $c$ & $w=50$ & $w=100$ & $w=136$\\
+\midrule
+Ochem--Rao \cite{or14} & $2$ & $51$ & $151$ & $251$ & $323$\\
+Zelinsky \cite{z18} & $8/3$ & $-7/3$ & $131$ & $265$ & $361$\\
+Zelinsky \cite{z21} & $302/113$ & $-286/113$ & $132$ & $265$ & $361$\\
+Clayton--Hansen \cite{ch} & $51/19$ & $-46/19$ & $132$ & $266$ & $363$\\
+\midrule
+Target \eqref{eq:target} & $11/4$ & $-2$ & $136$ & $273$ & $372$\\
+\bottomrule
+\end{tabular}
 \end{table}
 
-\subsection*{Scope and Contributions}
-This paper does \emph{not} prove~\eqref{eq:target} unconditionally. Instead, it establishes a self-contained, formally verified reduction architecture that isolates any hypothetical counterexample to~\eqref{eq:target} into sharply constrained Diophantine and abundance regimes. All proofs are packaged in the standalone Lean~4.36.0 library \decl{RedBValuationLoad} with zero \decl{sorry}, zero \decl{native_decide}, and zero custom axioms. Our main results are:
-\begin{enumerate}
-  \item \textbf{Valuation-load reduction (Section~\ref{sec:load}):} Reformulates~\eqref{eq:target} via a signed valuation load $4v_p - 11$, proving that $3 \nmid N$ forces every $p \in S_2$ to satisfy $p \equiv 2 \pmod 3$ and every prime $r \mid p^2+p+1$ to satisfy $r \equiv 1 \pmod 3$ with $v_r(N) \neq 2$.
-  \item \textbf{Universal parameterized region bounds (Section~\ref{sec:region}):} Eliminates all high-valuation configurations outside $v_q \in \{1,5,9,13\}$ and $t_{\ge 6} \le 9$ whenever $t_4 \le 50$ (and $v_q \in \{1,5,9\}$ whenever $t_4 \le 39$).
-  \item \textbf{Master $t_{4,7}$ dichotomy and Euler congruence (Section~\ref{sec:dichotomy}):} Splits any pure $\{2,4\}$ failure of~\eqref{eq:target} into $t_{4,7}=0$ (forcing $\omega(N) \ge 136$) versus $t_{4,7} \ge 1$, and establishes $q \equiv 73, 97 \pmod{120}$ when $v_q=9$ and $5 \nmid \sigma(q)$.
-  \item \textbf{Reverse-closure elimination and exponential host collapse (Section~\ref{sec:elimination}):} Proves that the $\{U_5, S_5\}$ core forces $U_{12}$ and $|U| \ge 12$, eliminates $t_4 \le 10$, globally eliminates $\{U_5, S_5\}$ in the pure $\{2,4\}$ regime via the forced factor $41 \mid \sigma(21787^4)$ (yielding abundance $> 2.0333$), and proves exponential lower bounds $r_0 \ge 2 \cdot 71^k$ for the composite $p_0^2$-host prime.
-\end{enumerate}
+Zelinsky's two estimates in Table~\ref{tab:bounds} appeared in 2018 and
+2021 \cite{z18,z21}. Clayton and Hansen \cite[Theorems 1.3 and 1.4]{ch}
+give $(99\omega-187)/37$ without the restriction on $3$ and
+$(51\omega-46)/19$ with it. The proposed right side of \eqref{eq:target}
+exceeds the latter by $(5\omega+32)/76$. Their proof links sources
+$p^2\parallel N$ to prime divisors of $\sigma(p^2)$ and combines the
+resulting inequalities. We keep track of the part of the available
+valuation that these sources do not use. This gives an explicit test for
+an individual exponent distribution in Theorem~\ref{thm:load} and
+isolates the additional counting assumptions in Theorem~\ref{thm:region}.
 
-\section{Valuation-Load Reductions}\label{sec:load}
+\subsection*{What the local argument adds}
+Fletcher, Nielsen and Ochem \cite[\S\S5--6]{fno} already exclude $5\mid N$
+when each non-Euler exponent $a$ satisfies $3\mid a+1$ or $5\mid a+1$.
+This includes all non-Euler exponents in $\{2,4\}$. Their factor chains explicitly use
+$17351^2\to21787$ and $21787^4\to41$, where the prime on the right divides the divisor sum
+on the left. Jenkins \cite[p.~33]{jenkins} had already tabulated both factorizations.
+Theorem~\ref{thm:core}(4) needs only four prescribed exponents and leaves
+all others free. It identifies a specific prime that must occur to high
+exponent. The finite-set calculation in parts (1)--(3) records a separate
+certificate for a more restrictive configuration. Ochem and Zelinsky
+\cite[Theorem 1]{oz} treat a different restriction. Exactly one even
+exponent greater than two forces $3^{23\,000\,000\,000}\mid N$, which
+excludes that case here.
 
-Let $S$ be the finite set of prime factors of $N$ (including the Euler prime $q$), and assign to each $p \in S$ its exponent $w(p) = v_p(N) \ge 1$. Partition $S = S_2 \sqcup S_{\mathrm{hi}} \sqcup S_e$, where:
-\begin{itemize}
-  \item $S_2$ consists of non-Euler primes with $w(p) = 2$;
-  \item $S_{\mathrm{hi}}$ consists of non-Euler primes with even $w(p) \ge 4$;
-  \item $S_e$ consists of the Euler prime $q$ (with $w(q) \equiv 1 \pmod 4$) and any odd-exponent factors in the abstract weight model.
-\end{itemize}
-Writing $\Lambda(p) = 4w(p) - 11$, target inequality~\eqref{eq:target} is equivalent to $\sum_{p \in S} \Lambda(p) \ge -8$. Notice that $p \in S_2$ contributes $\Lambda(p) = -3$, primes with $w(p)=4$ contribute $\Lambda(p) = +5$, and primes with $w(p) \ge 6$ contribute $\Lambda(p) \ge +13$.
+\section{Valuation supply}\label{sec:load}
+Write $F(x)=x^2+x+1$ and $G(x)=x^4+x^3+x^2+x+1$. For primes $p$ these
+are $\sigma(p^2)$ and $\sigma(p^4)$. Define
+\[
+ S_2=\{p\in S:v_p=2\},\quad U=\{r\in S:r\equiv1\pmod3\},\quad
+ C=\sum_{p\in S_2}\Omega(F(p)).
+\]
+Write $S_e=\{q\}$ and let $\hi$ consist of the primes with even exponent
+at least four. Put $H=\hi\cap U$ and $R=\hi\setminus U$.
 
-\begin{lemma}[Modular obstruction for $S_2$]\label{lem:mod3}
-For every prime $p$ and prime $r \mid p^2 + p + 1$, either $r = 3$ or $r \equiv 1 \pmod 3$. Consequently, if $N$ is an odd perfect number with $3 \nmid N$ and $p \in S_2$, then:
-\begin{enumerate}
-  \item $p \equiv 2 \pmod 3$;
-  \item every prime $r \mid p^2 + p + 1$ divides $N$, satisfies $r \equiv 1 \pmod 3$, and has $v_r(N) \neq 2$.
-\end{enumerate}
+\begin{lemma}\label{lem:mod}
+For $x\in\mathbb N$, each prime $r\ne3$ dividing $F(x)$ is $1$ modulo $3$.
+If $p\in S_2$, then $p\equiv2\pmod3$, and each prime $r\mid F(p)$
+belongs to $U$ and satisfies $v_r\ne2$.
 \end{lemma}
-\noindent\emph{Lean formalization:} \decl{prime_dvd_sq_add_self_add_one_mod_three} and \decl{no_three_s2_mod_three} in \decl{RedBValuationLoad.ValuationLoadReduction}.
-
 \begin{proof}
-If $r \mid p^2+p+1$ and $r \neq 3$, then $p^3 \equiv 1 \pmod r$ with $p \not\equiv 1 \pmod r$ (since $p \equiv 1$ would give $r \mid 3$). Hence the multiplicative order of $p$ modulo $r$ is $3$, so $3 \mid r-1$. When $3 \nmid N$ and $p \in S_2$, $\sigma(p^2) = p^2+p+1 \mid \sigma(N) = 2N$ is odd and coprime to $3$, forcing every prime $r \mid p^2+p+1$ to divide $N$ with $r \equiv 1 \pmod 3$. Since $p \equiv 1 \pmod 3$ would force $3 \mid p^2+p+1 \mid 2N$, we must have $p \equiv 2 \pmod 3$. Finally, if $v_r(N) = 2$, then $r \equiv 2 \pmod 3$ by the same argument, contradicting $r \equiv 1 \pmod 3$.
+Since $(x-1)F(x)=x^3-1$, the order of $x$ modulo $r$ is three unless
+$x\equiv1\pmod r$, which would give $r\mid3$. Thus $3\mid r-1$.
+For $p\in S_2$, the odd number $F(p)$ divides $2N$, so it divides $N$.
+The residue $p\equiv1\pmod3$ would imply $3\mid F(p)$, and $p=3$ is
+excluded. Hence $p\equiv2\pmod3$. Applying this to any $r\in S_2$
+excludes $r\mid F(p)$.
 \end{proof}
 
-\begin{theorem}[Valuation-load reductions]\label{thm:load}
-Let $S = S_2 \sqcup S_{\mathrm{hi}} \sqcup S_e$ be the prime-factor partition of $N$ with weights $w(p) = v_p(N)$ satisfying $w(p) = 2$ on $S_2$, $w(p) \ge 4$ on $S_{\mathrm{hi}}$, and $w(p) \ge 1$ on $S_e$.
+\begin{theorem}\label{thm:load}
+In parts (1) and (2), let $S=S_2\sqcup\hi\sqcup S_e$ be any disjoint
+partition of a finite subset of the natural numbers. Let $w$ be natural-valued, equal to $2$
+on $S_2$, at least $4$ on $\hi$ and at least $1$ on $S_e$.
+Assume $|S_e|\le1$. Write $W(A)=\sum_{p\in A}w(p)$ and $s=|S_2|$.
 \begin{enumerate}
-  \item If $S_2 = \emptyset$, then $11\,|S| \le 4\sum_{p \in S} w(p) + 8$ holds unconditionally (provided $|S_e| \le 1$ and $w(p) \ge 4$ on $S_{\mathrm{hi}}$).
-  \item If $12\,|S_2| + 1 \le 5 \sum_{p \in S_{\mathrm{hi}} \cup S_e} w(p)$, then $11\,|S| \le 4\sum_{p \in S} w(p) + 8$.
-  \item In terms of the cyclotomic multiplicity sum $\sum_{p \in S_2} \Omega(p^2+p+1)$, the inequality
-  \[
-    12\,|S_2| + 1 \le 5 \sum_{p \in S_2} \Omega(p^2+p+1)
-  \]
-  implies $11\,\omega(N) \le 4\,\Omega(N) + 8$.
-  \item Partitioning $S_{\mathrm{hi}} = S_{\mathrm{hi},t} \sqcup S_{\mathrm{hi},2}$ into primes congruent to $1$ and $2 \pmod 3$, the refined excess bound
-  \[
-    12\,|S_2| + 44\,|S_{\mathrm{hi},2}| + 1
-    \le 5 \sum_{p \in S_2} \Omega(p^2+p+1)
-      + 11 \sum_{r \in S_{\mathrm{hi},t}} (v_r(N) - 4)
-      + 16 \sum_{r \in S_{\mathrm{hi},2}} v_r(N)
-  \]
-  implies $11\,\omega(N) \le 4\,\Omega(N) + 8$.
-\end{enumerate}
-\end{theorem}
-\noindent\emph{Lean formalization:} \decl{load_ineq_of_s2_empty}, \decl{load_ineq_of_supply_bound}, \decl{s2_omega_sum_le_t_valuation_sum}, \decl{load_ineq_of_s2_omega_bound}, and \decl{load_ineq_of_s2_omega_and_excess_bound} in \decl{RedBValuationLoad.ValuationLoadReduction}.
-
-The key supply inequality behind parts~(3)--(4) is \decl{s2_omega_sum_le_t_valuation_sum}: each prime factor $r$ of $p^2+p+1$ (counted with multiplicity across $p \in S_2$) must be absorbed by the valuation of $r$ in $\sigma(N) = 2N$. Because every such $r$ satisfies $r \equiv 1 \pmod 3$ and $v_r(N) \neq 2$ by Lemma~\ref{lem:mod3}, the entire cyclotomic supply $\sum_{p \in S_2}\Omega(p^2+p+1)$ lands inside the $r \equiv 1 \pmod 3$ component of $S_{\mathrm{hi}} \cup S_e$.
-
-\section{Universal Parameterized Region Bounds}\label{sec:region}
-
-Assume for contradiction that~\eqref{eq:target} fails for an odd perfect number $N = q^{v_q} \prod_{p \in S} p^{v_p}$ with $3 \nmid N$. Let:
-\begin{itemize}
-  \item $t_4$ be the number of non-Euler primes $r \equiv 1 \pmod 3$ with $v_r(N) = 4$;
-  \item $t_{\ge 6}$ be the number of non-Euler primes $r \equiv 1 \pmod 3$ with even $v_r(N) \ge 6$;
-  \item $\Sigma_v = \sum_{r:\, v_r \ge 6} v_r(N)$ and $e$ be the excess term from the $r \equiv 2 \pmod 3$ component with $v_r(N) \ge 4$.
-\end{itemize}
-Rewriting the negation of Theorem~\ref{thm:load}(4) purely in terms of $(t_4, t_{\ge 6}, v_q, \Sigma_v, e)$ yields a sharp linear budget that tightly caps both $v_q$ and $t_{\ge 6}$ as functions of $t_4$.
-
-\begin{theorem}[Universal region bounds]\label{thm:region}
-Suppose the valuation-load inequality~\eqref{eq:target} fails in the parameterized $(t_4, t_{\ge 6}, v_q, \Sigma_v, e)$ model with $v_q \equiv 1 \pmod 4$. Then:
-\begin{equation}\label{eq:universal-tge6}
-  3 v_q + 3 \Sigma_v + e < 13\,t_{\ge 6} + t_4 + 1
-  \qquad\text{and}\qquad
-  5\,t_{\ge 6} + 3 v_q + e < t_4 + 1.
+\item If $S_2=\varnothing$, then $11|S|\le4W(S)+8$. More generally,
+positive weights with at most one weight below four suffice.
+\item The same inequality holds if $12s+1\le5W(\hi\cup S_e)$.
+\item For $N$ as in Section~1 and $w(p)=v_p$, we have
+$S_2\cap U=\varnothing$ and $C\le W(U)$. Thus $12s+1\le5C$
+implies \eqref{eq:target}.
+\item With the same arithmetic assumptions, \eqref{eq:target} follows if
+\begin{equation}\label{eq:excess}
+ 12s+44|R|+1\le 5C+11\sum_{r\in H}(v_r-4)+16W(R).
 \end{equation}
-In particular, $3 v_q + 5 t_{\ge 6} < t_4$, which implies:
-\begin{enumerate}
-  \item If $t_4 \le 39$, then $v_q \in \{1, 5, 9\}$.
-  \item If $t_4 \le 50$, then $v_q \in \{1, 5, 9, 13\}$ and $t_{\ge 6} \le 9$.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Lean formalization:} \decl{universal_tge6_sum_bound} and \decl{universal_vq_bound_le50} in \decl{RedBValuationLoad.UniversalRegionReduction}.
+\begin{proof}
+Set $\load=4W(S)+8-11|S|$. Each weight at least four contributes at
+least $5$ to the sum of $4w(p)-11$, and a single positive weight
+contributes at worst $-7$. This proves (1).
 
-Table~\ref{tab:region-bounds} illustrates how sharply~\eqref{eq:universal-tge6} compresses the admissible $(v_q, t_{\ge 6})$ search space for small and moderate values of $t_4$.
+For (2), put $E=W(S_e)$. Expanding $4\load$ gives the identity
+\begin{align*}
+ 4\load={}&5(W(\hi)+E)-12s-1\\
+          &+11\bigl(W(\hi)-4|\hi|\bigr)+11E-44|S_e|+33.
+\end{align*}
+The expression $11E-44|S_e|+33$ is nonnegative because
+$E\ge |S_e|$ and $|S_e|\le1$. All remaining terms group into two
+nonnegative quantities by the hypotheses.
 
-\begin{table}[ht]
-  \centering
-  \caption{Admissible Euler-prime exponents $v_q$ and maximum $t_{\ge 6}$ forced by $3v_q + 5t_{\ge 6} < t_4$.}
-  \label{tab:region-bounds}
-  \begin{tabular}{@{}cccl@{}}
-    \toprule
-    $t_4$ & $\max v_q$ & $\max t_{\ge 6}$ & Allowed $v_q \equiv 1 \pmod 4$ \\
-    \midrule
-    $10$ & $1$ & $1$ & $\{1\}$ \\
-    $20$ & $5$ & $3$ & $\{1, 5\}$ \\
-    $30$ & $9$ & $5$ & $\{1, 5, 9\}$ \\
-    $39$ & $9$ & $7$ & $\{1, 5, 9\}$ \\
-    $40$ & $13$ & $7$ & $\{1, 5, 9, 13\}$ \\
-    $50$ & $13$ & $9$ & $\{1, 5, 9, 13\}$ \\
-    \bottomrule
-  \end{tabular}
+For (3), multiplicativity gives the simultaneous divisibility
+$\prod_{p\in S_2} F(p)\mid 2N$. The product is odd. Lemma~\ref{lem:mod}
+places its entire support in $U$, disjoint from $S_2$. Taking each
+$r$-adic valuation before summing over $U$ counts repeated factors even
+when several sources share $r$. This proves $C\le W(U)$, and (2) applies.
+Finally $U=H\sqcup S_e$. In the identity above replace $5(W(H)+E)$
+by its lower bound $5C$, but retain the full term $16W(R)-44|R|$.
+The resulting lower bound for $4\load$ is nonnegative by
+\eqref{eq:excess}.
+\end{proof}
+
+\section{Which counts constrain the Euler exponent?}\label{sec:region}
+Use $t=t_4$ and $h=t_{\ge6}$ for the numbers of primes in $H$ with
+exponent four and at least six, respectively. Let $V$ be the sum of
+the latter $h$ exponents. Write
+\[
+ (a,b,c)=(s_{2,1},s_{2,2},s_{2,\ge3}),\qquad s=a+b+c,
+\]
+where the three counts classify $p\in S_2$ according as $\Omega(F(p))$
+is one, two or at least three. Then $a+2b+3c\le C\le v+4t+V$.
+If \eqref{eq:target} fails, omitting $R$ removes only positive terms
+$4v_r-11$ from the load. We obtain the necessary inequality
+\begin{equation}\label{eq:fail}
+ 4(v+4t+V+2s)+8<11(1+t+h+s).
+\end{equation}
+The converse would require accounting for $R$ as well.
+
+In the next theorem the variables are counts, with no implicit prime
+sets. The parameters $d,e$ measure how much room one can leave in two
+inequalities. For the arithmetic interpretation, the injection of
+Clayton and Hansen \cite[Lemma 3.10]{ch} assigns distinct prime divisors
+of $F(p)$ to the $a+b$ sources. Lemma~\ref{lem:mod} puts these in $U$,
+so $a+b\le1+t+h$. This explains the choice $d=0$. That injection is an
+external result and gives no automatic allowance of two unused places.
+
+\begin{theorem}\label{thm:region}
+Let $t,h,V,v,a,b,c,d,e$ be nonnegative integers. Suppose
+\eqref{eq:fail} holds with $s=a+b+c$ and
+\begin{equation}\label{eq:input}
+ V\ge6h,\quad a+b+d\le1+t+h,\quad a+2b+3c+e\le v+4t+V .
+\end{equation}
+Then
+\begin{align}
+ 3v+3V+e+b+2d &< 13h+t+5,\label{eq:region}\\
+ 3v+5h+e+b+2d &< t+5.\label{eq:short}
+\end{align}
+In particular, if $d=2$ and $e\ge1$, then
+\[
+ 3v+3V+e<13h+t+1,\qquad 5h+3v+e<t+1,\qquad 3v+5h<t .
+\]
+Under these last hypotheses, assume also $v\equiv1\pmod4$.
+For $t\le39$ we have $v\in\{1,5,9\}$. For $t\le50$ we have
+$v\in\{1,5,9,13\}$ and $h\le9$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:fail}, $4v+5t+4V<3s+11h+3$. Now
+\[
+ 3s=(a+2b+3c)+2(a+b)-b
+ \le v+4t+V-e+2(1+t+h-d)-b.
+\]
+Substitution gives \eqref{eq:region}. Using $3V\ge18h$ gives
+\eqref{eq:short}. With $d=2$ and $e\ge1$, discard $b$ and use
+$3v+5h<t$. For $t\le39$ this excludes $v\ge13$, and for $t\le50$ it excludes $v\ge17$. Since
+$v\ge1$, we also have $5h\le46$ for $t\le50$.
+\end{proof}
+
+\noindent\emph{Why the extra hypotheses matter.}
+The tuple $(t,h,V,v,a,b,c)=(39,0,0,13,40,0,43)$ satisfies
+\eqref{eq:fail} and \eqref{eq:input} with $d=e=0$ but gives $3v=t$.
+It is an integer example only. More generally, \eqref{eq:short} shows
+how a large $b$ can compensate for smaller $d$ or $e$.
+
+\begin{table}[htbp]
+\centering
+\caption{Separate maxima under $3v+5h<t$, $h\ge0$ and $v\equiv1\pmod4$,
+$v>0$. The two maxima need not occur together.}\label{tab:counts}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$t$ & 10 & 20 & 30 & 39 & 40 & 50\\
+\midrule
+Largest $v$ & 1 & 5 & 9 & 9 & 13 & 13\\
+Largest $h$ & 1 & 3 & 5 & 7 & 7 & 9\\
+\bottomrule
+\end{tabular}
 \end{table}
 
-\section{Master $t_{4,7}$ Dichotomy and Euler Congruence}\label{sec:dichotomy}
+\section{A conditional split of the fourth powers}\label{sec:split}
+When all non-Euler exponents lie in $\{2,4\}$, one has $h=V=0$.
+Retain the reduced counts from Section~\ref{sec:region} and put
+$D=2a+b$. Write $t=x+y$ with $x=t_{4,1}$ and $y=t_{4,7}$, and let
+$z=s_{2,5}$. In the formal statement $x,y$ are any two nonnegative
+counts and $z$ is an auxiliary nonnegative integer. One possible interpretation is to split
+the primes counted by $t$ into residues $1,7$ modulo $12$
+and take $z$ to be the indicator of $5\in S_2$. Such a choice requires separate
+justification of \eqref{eq:size}. No congruence
+modulo seven is attached to the label $7$.
 
-In the pure $\{2,4\}$ regime (every non-Euler prime has $v_p(N) \in \{2,4\}$), partition the $t_4$ primes of valuation~$4$ and the $S_2$ primes of valuation~$2$ by their $\pmod 3$ and cyclotomic factor counts:
-\begin{itemize}
-  \item $t_{4,1}$: primes $r \equiv 1 \pmod 3$ with $v_r = 4$ and $r \not\equiv 1 \pmod 7$ (or outside the $7$-forcing subset);
-  \item $t_{4,7}$: primes $r \equiv 1 \pmod 3$ with $v_r = 4$ contributing to the $7$-forcing channel;
-  \item $s_{2,1}, s_{2,2}, s_{2,\ge 3}$: counts of $p \in S_2$ whose factor $\sigma(p^2) = p^2+p+1$ has exactly $1$, $2$, or at least $3$ prime factors counted with multiplicity;
-  \item $s_{2,5}$: count of $p \in S_2$ with $p = 5$ (at most $1$, and excluded whenever $t_{4,7}=0$ in the $v_q$-constrained regime).
-\end{itemize}
-
-\begin{theorem}[Master $t_{4,7}$ dichotomy]\label{thm:dichotomy}
-Any failure of $11\,\omega(N) \le 4\,\Omega(N) + 8$ in the pure $\{2,4\}$ regime falls into exactly one of the following two branches:
+\begin{theorem}\label{thm:split}
+Let $v,x,y,a,b,c,z$ be nonnegative integers, $v\ge1$, $s=a+b+c$
+and $t=x+y$. Suppose
+\begin{align}
+ a+2b+3c&\le4t+v,\qquad 4(v+4t+2s)+8<11(1+t+s),\label{eq:flow}\\
+ z&\le4y,\qquad y=0\ \Longrightarrow\ 136\le1+x+s.\label{eq:size}
+\end{align}
+Exactly one of the following alternatives holds.
 \begin{enumerate}
-  \item \textbf{Branch A ($t_{4,7} = 0$):} $s_{2,5} = 0$, the total distinct prime count satisfies
-  \[
-    136 \le 1 + t_{4,1} + |S_2|,
-  \]
-  if $v_q = 1$ then $t_{4,1} \ge 27$, the cyclotomic multiplicity counts satisfy
-  \[
-    46 \le 2 s_{2,1} + s_{2,2}
-    \qquad\text{and}\qquad
-    46 \le s_{2,1} + s_{2,2} + s_{2,\ge 3},
-  \]
-  and $v_q < 7 t_{4,1} + 3$.
-  \item \textbf{Branch B ($t_{4,7} \ge 1$):} The counts satisfy
-  \[
-    t_{4,1} + t_{4,7} + 3 v_q \le 2 s_{2,1} + s_{2,2} + 2,
-    \qquad
-    1 \le s_{2,1} + s_{2,2},
-    \qquad
-    v_q < 7(t_{4,1} + t_{4,7}) + 3.
-  \]
-\end{enumerate}
-\end{theorem}
-\noindent\emph{Lean formalization:} \decl{master_dichotomy_of_target_failure} in \decl{RedBValuationLoad.MasterDichotomy}.
-
-Notice how sharply Branch~A compresses the problem: once $t_{4,7}=0$, any counterexample is forced above $\omega(N) \ge 136$, more than $11$ times Nielsen's~\cite{nielsen2007} lower bound $\omega(N) \ge 12$ for $3 \nmid N$.
-
-For the $v_q = 9$ slice permitted by Theorem~\ref{thm:region}, the Euler factor $\sigma(q^9) = \frac{q^{10}-1}{q-1}$ carries a strong mod-$120$ filter when $5 \nmid \sigma(q)$.
-
-\begin{proposition}[Euler prime congruence for $v_q = 9$]\label{prop:mod120}
-If $q$ is a prime satisfying $q \equiv 1 \pmod{24}$ with $q \not\equiv 1 \pmod 5$ and $q \not\equiv 4 \pmod 5$, then
+\item $y=0$, $z=0$, $1+x+s\ge136$, $v<7x+3$, and
 \[
-  q \equiv 73 \pmod{120}
-  \qquad\text{or}\qquad
-  q \equiv 97 \pmod{120}.
+ v=1\ \Longrightarrow\ x\ge27,\qquad D\ge53,\qquad s\ge85.
 \]
+\item $y\ge1$, $z\le4y$, $t+3v\le D+2$, $a+b\ge1$
+and $v<7t+3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:flow}, $4v+5t-2\le3s\le4t+v+D$. Hence
+\begin{equation}\label{eq:cheap}
+ D\ge t+3v-2,\qquad D\ge3s-4t-v .
+\end{equation}
+The first inequality in \eqref{eq:cheap} forces $a+b\ge1$. Also $s\le4t+v$, so
+$v\le7t+2$. This proves the positive branch.
+
+If $y=0$, \eqref{eq:size} gives $z=0$ and $t+s\ge135$.
+For $v=1$ we get $135\le5t+1$. In general
+$3s\ge 5(135-s)+2$, giving $s\ge85$.
+If $D\le52$, then $t+3v\le54$, so $t\le51$.
+For $t\le50$ we have $4t+v\le(11t+54)/3\le604/3$,
+contradicting $3s\le4t+v+52$.
+For $t=51$ we get $v=1$ and $3s\ge257$, so $s\ge86$,
+again contradicting the upper bound $3s\le257$.
+\end{proof}
+
+The two improved bounds are individually sharp for this integer model.
+With $v=1$ and $y=z=0$, take $(x,a,b,c)=(51,26,1,59)$ for $D=53$
+or $(50,27,0,58)$ for $s=85$. The size condition in \eqref{eq:size}
+is an input. The counted size $1+x+s$ at $y=0$ equals $\omega(N)$
+only if $R$ is empty. To see that the size bound requires more than the first two
+inequalities, note that $v=x=1$, $a=2$, $y=z=b=0$, $c=1$ gives $s=3$ and
+satisfies \eqref{eq:flow} but fails the size condition.
+
+\begin{proposition}\label{prop:crt}
+Let $q$ be prime with $q\equiv1\pmod{24}$ and
+$q\bmod 5\notin\{1,4\}$. Then $q\equiv73$ or $97\pmod{120}$.
 \end{proposition}
-\noindent\emph{Lean formalization:} \decl{euler_mod_120_of_vq_nine} in \decl{RedBValuationLoad.MasterDichotomy}.
+\begin{proof}
+Primality and $q\equiv1\pmod{24}$ exclude $5\mid q$. The classes
+$1,25,49,73,97$ modulo $120$ reduce modulo $5$ to $1,0,4,3,2$.
+\end{proof}
 
-\section{Reverse-Closure Elimination and Exponential Host Collapse}\label{sec:elimination}
+For an application with $v=9$, the condition $5\nmid\sigma(q^9)$
+would exclude both $1$ and $-1$ modulo $5$ by summing ten powers.
+The weaker $5\nmid\sigma(q)$ excludes only $-1$ among these two.
+For example, $q=241$ satisfies the latter condition and is $1$ modulo
+$24$ and modulo $5$. The proposition assumes the residue modulo $24$
+separately.
 
-\subsection{Elimination of the $\{U_5, S_5\}$ Core}
-Define the finite prime sets
+\section{Local divisibility and size estimates}\label{sec:local}
+
+\subsection*{Two certificates involving the prime 41}
+For the finite calculation define
 \begin{align*}
-  S_5 &= \{5,\, 11,\, 911,\, 2801,\, 17351\}, \\
-  U_5 &= \{7,\, 19,\, 31,\, 151,\, 104670301\}, \\
-  U_{12} &= U_5 \cup \{13,\, 37,\, 43,\, 1063,\, 4933,\, 21787,\, 830833\}, \\
-  S_{5,41} &= S_5 \cup \{41\}.
+ S_5&=\{5,11,911,2801,17351\}, & U_5&=\{7,19,31,151,104670301\},\\
+ S_{5,41}&= S_5\cup\{41\}. &&
 \end{align*}
-Direct computation (formalized via \decl{norm_num} in Lean) verifies the exact prime factorizations:
+Put $U_{12}=U_5\cup\{13,37,43,1063,4933,21787,830833\}$.
+Write $f_j(r)=1+r^{-1}+\cdots+r^{-j}$ for $r>0$, and for finite
+sets $U,S_2$ define
+\[
+ A_q(U,S_2)=
+ \prod_{r\in U\setminus\{q\}} f_4(r)
+ \prod_{r\in U\cap\{q\}} f_1(r)
+ \prod_{p\in S_2} f_2(p).
+\]
+For the arithmetic sets of Section~\ref{sec:load}, each factor is
+bounded by the corresponding factor of $\sigma(N)/N$, so $A_q\le2$.
+In a finite-set model this bound must be imposed.
+
+\begin{theorem}\label{thm:core}
+In (1)--(3), let $U,S_2$ be finite sets of natural numbers with
+$U_5\subseteq U$, $S_5\subseteq S_2$. Assume that for every $p\in S_2$,
+each prime divisor of $F(p)$ belongs to $U$.
+\begin{enumerate}
+\item Then $U_{12}\subseteq U$ and $|U|\ge12$.
+\item For any integer $0\le t_4\le10$, the additional assumption $|U|\le t_4+1$ is impossible.
+\item Let $q\ge13$ be an integer other than $41$. Assume $r\ge2$ for $r\in U$,
+$p>0$ for $p\in S_2$ and
+\[
+ 21787\in U\ \text{ and }\ 41\mid G(21787)
+ \quad\Longrightarrow\quad 41\in S_2\cup U.
+\]
+Then $A_q(U,S_2)\le2$ is impossible.
+The numerical certificate is $A_{13}(U_{12},S_{5,41})>2$.
+\item For $N$ as in Section~1, assume $v_5=v_{11}=v_{2801}=v_{17351}=2$.
+Then
+\[
+ 41\nmid N \qquad\text{and}\qquad v_{21787}\ge6 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The factorizations needed for (1) are
+\[
+ F(911)=830833,\quad F(2801)=37\cdot43\cdot4933,\quad
+ F(17351)=13\cdot1063\cdot21787.
+\]
+The seven displayed factors are distinct primes outside $U_5$.
+This proves (1), and (2) follows since $t_4+1\le11$.
+
+For (3), we have
+$G(21787)=41\cdot491\cdot67231\cdot166484861$.
+The membership assumption supplies a factor of at least $f_2(41)$
+because $41\ne q$ and $41\notin U_{12}\cup S_5$.
+Extra factors are at least one. If $q\in U_{12}$, replacing $f_4(q)$
+by $f_1(q)$ reduces the product by a factor $f_1(q)/f_4(q)$, smallest at $13$.
+Indeed
+\[
+ \frac{f_4(r)}{f_1(r)}=1+\frac1{r^2}+\frac1{r^3(r+1)}
+\]
+decreases for $r>0$. If $q\notin U_{12}$, no replacement is needed.
+Thus $A_q(U,S_2)\ge A_{13}(U_{12},S_{5,41})$. Clearing denominators
+in the latter product gives the strict comparison
+\[
+ 14\prod_{r\in U_{12}\setminus\{13\}}G(r)\prod_{p\in S_{5,41}}F(p)
+ >
+ 26\prod_{r\in U_{12}\setminus\{13\}}r^4\prod_{p\in S_{5,41}}p^2.
+\]
+The ratio $A_{13}$ is approximately $2.0333442519$.
+
+For (4), use $F(5)=31$, $F(11)=7\cdot19$ and the factorizations
+for $2801$ and $17351$. Thus $7,19,31,13,37,43,21787$ divide $N$.
+The first three primes and $21787$ are $3$ modulo $4$, so none
+can have exponent one. If $41\mid N$, then $M\mid N$, where
 \begin{align*}
-  \sigma(911^2) &= 830833 \quad (\text{prime}), \\
-  \sigma(2801^2) &= 37 \cdot 43 \cdot 4933, \\
-  \sigma(17351^2) &= 13 \cdot 1063 \cdot 21787, \\
-  \sigma(21787^4) &= 41 \cdot 491 \cdot 67231 \cdot 166484861.
+ M &= (5\cdot7\cdot11\cdot19\cdot31)^2\cdot13\cdot37\cdot41\cdot43\\
+   &=43\,606\,319\,977\,895\,675,\\
+ \sigma(M)&=87\,412\,997\,668\,395\,168>2M.
 \end{align*}
+This is impossible since $\sigma(M)/M=\sum_{d\mid M}1/d\le\sigma(N)/N$.
+Now $21787\equiv1\pmod3$, so Lemma~\ref{lem:mod} excludes exponent
+two. Exponent four would force $41\mid N$. The exponent is even since
+$21787\equiv3\pmod4$, proving (4).
+\end{proof}
 
-\begin{theorem}[Reverse-closure elimination of $\{U_5, S_5\}$]\label{thm:t4-6-10}
-Let $U$ be the set of prime factors of $N$ with $r \equiv 1 \pmod 3$, and $S_2$ the set of non-Euler primes with $v_p(N) = 2$. Assume $U_5 \subseteq U$, $S_5 \subseteq S_2$, and every prime divisor of $p^2+p+1$ for $p \in S_2$ lies in $U$.
+For Theorem~\ref{thm:core}(2), the arithmetic identity is $|U|=1+t_4+h$, so the count cap
+requires $h=0$. If every non-Euler exponent is two or four,
+$21787\in U$ forces $v_{21787}=4$. Hence $41\mid N$.
+Since $41\equiv2\pmod3$, it lies outside the original $U$. The exponent restriction alone
+allows $v_{41}=4$. For part (3) one can take the larger set $U=S\setminus S_2$,
+including all fourth powers and the Euler prime, which makes the
+membership implication valid. All factors of the enlarged product are still bounded by their
+contributions to $\sigma(N)/N$. Part (4) bypasses this choice.
+It excludes the prescribed four squares from the pure $\{2,4\}$ case
+without either seed set as a separate hypothesis.
+
+\subsection*{When a single prime supplies the square}
+Call $r_0$ a host of $p_0^2$ if $p_0^2\mid\sigma(r_0^4)$. A square
+dividing a product can be split between two factors. The next theorem
+assumes it occurs in a single factor. We take $\sigma(0)=0$ for
+consistency with the finite-set statements in Lean.
+
+\begin{theorem}\label{thm:host}
+Let $T,P$ be finite sets of natural numbers and let $p_0,r_0$ be
+primes with $p_0\equiv11\pmod{60}$, $p_0\ge71$, $r_0\in T$, $r_0$ odd,
+$r_0\equiv1\pmod3$ and $r_0\not\equiv1\pmod5$.
+Suppose $\sigma(r^4)$ is prime for all $r\in P$. For nonnegative
+integers $m,M,g$ assume
+\[
+ \sigma(r_0^4)=p_0^2m,\qquad
+ \prod_{r\in T}\sigma(r^4)\mid M,\qquad p_0^3\nmid M,\qquad 5^g<p_0 .
+\]
+Then $r_0\in T\setminus P$, $m\equiv41\pmod{60}$, $m\ge41$,
+$p_0\nmid m$, $r_0\ge37$ and $6\cdot5^g<(r_0+1)^2$.
+For each $r\in T\setminus\{r_0\}$ one has $p_0\nmid\sigma(r^4)$.
+There is a prime $p_m\mid m$ with $p_m\equiv2\pmod3$, $p_m\ne p_0$
+and $p_m\ge11$.
+\end{theorem}
+\begin{proof}
+The host divisor sum is composite, excluding $r_0$ from $P$.
+Modulo $3,4,5$, respectively, $G(r_0)$ is $2,1,1$. For the last
+residue use $(r_0-1)G(r_0)=r_0^5-1$.
+Since $p_0^2\equiv1\pmod{60}$, this gives $m\equiv41\pmod{60}$.
+Any further factor $p_0$ in $m$ or in a different factor indexed by
+$T$ would give $p_0^3\mid M$. Since $m\equiv2\pmod3$, it has a prime
+divisor $2$ modulo $3$. Neither $2$ nor $5$ divides $m$, giving the
+claimed lower bound on $p_m$.
+
+Now $G(21)=204205<71^2\cdot41\le G(r_0)$, so $r_0\ge22$.
+Below $37$ the only remaining prime $1$ modulo $3$ is $31$, excluded
+modulo $5$. Finally
+\[
+ (6p_0)^2<41p_0^2\le p_0^2m=G(r_0)<(r_0+1)^4.
+\]
+Taking square roots and using $5^g<p_0$ completes the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:block}
+Let $B$ be a finite set of natural numbers, $n=|B|$, and $p_0$ a
+natural number. Assume $p\ge71$ for each $p\in B$ and
+$\prod_{p\in B}p<p_0$.
 \begin{enumerate}
-  \item \textbf{Forced closure:} $U_{12} \subseteq U$ and $|U| \ge 12$.
-  \item \textbf{Small-$t_4$ elimination:} No configuration with $t_4 \le 10$ satisfies $U_5 \subseteq U$ and $S_5 \subseteq S_2$.
-  \item \textbf{Global pure-$\{2,4\}$ elimination:} If $v_p(N) \in \{2,4\}$ for all $p \neq q$, $q \ge 13$, $q \neq 41$, and $21787 \in U$ forces $41 \in S_2 \cup U$ (since $41 \mid \sigma(21787^4)$), then no such odd perfect number exists: the abundance ratio is strictly bounded below by the $\{U_{12}, S_{5,41}\}$ configuration with $q = 13$, which satisfies
-  \[
-    \frac{14}{13}
-    \prod_{r \in U_{12} \setminus \{13\}} \frac{r^5 - 1}{(r-1)r^4}
-    \prod_{p \in S_{5,41}} \frac{p^2 + p + 1}{p^2}
-    \approx 2.0333442519 > 2.
-  \]
+\item For $q=p_0^2+p_0+1$ we have $71^n<p_0$ and $5041^n<q$.
+\item Independently of $q$, if $r_0$ is prime and
+$\sigma(r_0^4)=p_0^2m$ with $m\ge41$, then $6\cdot71^n<(r_0+1)^2$.
+\item Under the hypotheses of (2), $n=2k$ implies $2\cdot71^k\le r_0$.
+In particular $n=8$ gives $r_0\ge50\,823\,362$.
 \end{enumerate}
 \end{theorem}
-\noindent\emph{Lean formalization:} \decl{S5_forces_U12_and_card_ge_12}, \decl{t4_le_ten_impossible_of_U5_S5}, \decl{U12_S5_41_abundance_gt_two}, and \decl{global_impossible_of_U5_S5_no_tge6} in \decl{RedBValuationLoad.T4SixToTenElimination}.
+\begin{proof}
+We have $71^n\le\prod_{p\in B}p<p_0$. Squaring gives (1).
+The final estimate in the proof of Theorem~\ref{thm:host} uses only the host identity,
+primality of $r_0$ and $m\ge41$, giving (2).
+For $n=2k$, $(2\cdot71^k)^2<6\cdot71^n<(r_0+1)^2$.
+Since $2\cdot71^k<r_0+1$ and both sides are integers, (3) follows.
+\end{proof}
 
-Note the strength of part~(3): assigning the Euler prime to $q = 13$ uniquely minimizes the abundance factor $\frac{q+1}{q} \cdot \frac{(r-1)r^4}{r^5-1}$ over all $r \in U_{12}$ with $r \ge 13$, so the contradiction $\frac{\sigma(N)}{N} > 2.0333 > 2$ holds with \emph{no upper bound on $t_4$ whatsoever}.
+\newpage
+\subsection*{What the extremal case supplies}
+The separate module \decl{ExtremalMasterTheorem} explains one possible
+source of a product bound. Here is the precise scope. Let $S_2,T$ be
+finite sets of primes and $A\subseteq S_2$ consist of odd primes $p$
+with $p\equiv2\pmod3$ for which $F(p)$ is prime. Suppose $q$ is prime,
+$q\equiv1\pmod4$, $q\notin T$, $F(A)\subseteq T\cup\{q\}$ and
+$|A|=|T|+1$. Let $P\subseteq T$ with $G(r)$ prime on $P$.
+For a finite set $J$ of natural numbers assume
+\[
+ p^2\mid(q+1)\prod_{u\in S_2}F(u)\prod_{r\in T}G(r)\quad(p\in A),
+ \qquad p^2\mid(q+1)/2\quad(p\in A\setminus J).
+\]
+Strict increase makes $F$ a bijection onto $T\cup\{q\}$. The unique
+$p_0$ mapping to $q$ is $11$ modulo $12$ by reduction modulo four and
+three, and $F(A\setminus\{p_0\})=T$. Also $A\cap G(P)=\varnothing$,
+since for $r\ge2$ the identity
+\[
+ F(G(r))=(r^2-r+1)(r^6+3r^5+5r^4+6r^3+7r^2+6r+3)
+\]
+precludes primality. Neither $q+1$ nor any $F(u)$ is divisible by $p_0$,
+by reduction modulo $p_0$ and Lemma~\ref{lem:mod}, respectively. Thus
+$p_0^2\mid\prod_{r\in T\setminus P}G(r)$ and $|P|<|T|$.
+For $g=\max\{|A|-|J|,0\}$, coprimality gives
+\[
+ 5^{2g}\le\prod_{p\in A\setminus J}p^2\le(q+1)/2<p_0^2,
+\]
+so $5^g<p_0$ and $25^g<q$. This argument gives neither a single host
+nor the lower bound $71$ for each member of a block in
+Theorem~\ref{thm:block}. In particular $y=0$ alone supplies neither
+hypothesis.
 
-\subsection{Composite $p_0^2$-Host Collapse and Exponential $t_{4,7}=0$ Lower Bounds}
-The remaining structural engine controls a composite host prime $r_0 \in t_4 \setminus t_{4,\mathrm{prime}}$ carrying a prime square factor $p_0^2 \mid \sigma(r_0^4)$ with $p_0$ absent from the cofactor $m$.
+\section{Scope of the reduction}
+For an actual counterexample, Theorem~\ref{thm:load} requires the
+failure of \eqref{eq:excess}. Theorem~\ref{thm:core}(4) constrains one
+specific support pattern, irrespective of \eqref{eq:target}. There is
+no proof here that a counterexample contains those four exact squares.
+Theorems~\ref{thm:region} and \ref{thm:split} describe integer counts
+under explicit hypotheses. In particular, the strengthened choices $d=2$, $e\ge1$ in
+\eqref{eq:input}, the size assumption in \eqref{eq:size} and the host
+and product conditions in Section~\ref{sec:local} remain separate
+requirements. Neither \eqref{eq:target} in general nor the existence
+of odd perfect numbers is settled.
 
-\begin{theorem}[Composite $p_0^2$-host collapse]\label{thm:composite}
-Under the structural hypotheses of the composite $p_0^2$-host configuration with cofactor $m$ (for a prime $p_0$ and host $r_0 \in t_4 \setminus t_{4,\mathrm{prime}}$), we have:
-\begin{enumerate}
-  \item $m \equiv 41 \pmod{60}$, $m \ge 41$, and $p_0 \nmid m$;
-  \item $r_0 \ge 37$ and $6 \cdot 5^{\mathrm{gap}} < (r_0 + 1)^2$;
-  \item $p_0 \nmid \sigma(r^4)$ for every $r \neq r_0$;
-  \item there exists a prime $p_m \mid m$ with $p_m \equiv 2 \pmod 3$, $p_m \neq p_0$, and $p_m \ge 11$.
-\end{enumerate}
-\end{theorem}
-\noindent\emph{Lean formalization:} \decl{master_p0_sq_host_collapse} in\\ \decl{RedBValuationLoad.T4CompositeMasterCollapse}.
-
-In Branch~A ($t_{4,7}=0$) of Theorem~\ref{thm:dichotomy}, replacing the base $5$ by the larger cyclotomic barrier $71$ produces an exponential growth law in the cardinality $|B|$ of the active prime block.
-
-\begin{theorem}[Exponential host collapse for $t_{4,7}=0$]\label{thm:t47-zero}
-In the $t_{4,7}=0$ configuration with active block $B$, host prime $r_0$, pivot prime $p_0$, and Euler prime $q$:
-\begin{enumerate}
-  \item $71^{|B|} < p_0$ and $5041^{|B|} < q$;
-  \item $6 \cdot 71^{|B|} < (r_0 + 1)^2$;
-  \item if $|B| = 2k$ is even, then $2 \cdot 71^k \le r_0$;
-  \item in particular, when $|B| = 8$, we have $r_0 \ge 2 \cdot 71^4 = 50{,}823{,}362$.
-\end{enumerate}
-\end{theorem}
-\noindent\emph{Lean formalization:} \decl{pow_seventyone_lt_p0_and_q}, \decl{six_mul_pow_seventyone_lt_succ_sq}, \decl{two_mul_pow_seventyone_le_r_of_even_card}, and \decl{r0_ge_fifty_million_of_card_eight} in \decl{RedBValuationLoad.T47ZeroMasterCollapse}.
-
-\section{Open Frontier and Verification Boundary}\label{sec:open}
-
-We emphasize the exact boundary between what is machine-checked here and what remains open:
-\begin{itemize}
-  \item \textbf{Formally proved in this paper:} Every lemma, proposition, and theorem in Sections~\ref{sec:load}--\ref{sec:elimination} is completely verified in Lean~4.36.0 inside \decl{lean/RedBValuationLoad/}, with zero \decl{sorry}, zero \decl{admit}, zero \decl{native_decide}, and only the standard axioms \decl{propext}, \decl{Classical.choice}, and \decl{Quot.sound}.
-  \item \textbf{Verified computationally:} Every exact factorization, abundance ratio ($\approx 2.0333442519 > 2$), mod-$120$ residue class, exponential host bound, and comparison against~\cite{zelinsky2018a,zelinsky2018b,claytonhansen2023} is independently reproduced by \decl{support/experiment.py}.
-  \item \textbf{Open:} Closing the unconditional inequality $11\,\omega(N) \le 4\,\Omega(N) + 8$ across all remaining cases of Branch~A ($t_{4,7}=0$, $\omega(N) \ge 136$) and Branch~B ($t_{4,7} \ge 1$), eliminating the $t_{\ge 6} \ge 1$ high-valuation tail for $t_4 > 50$, and settling the existence of odd perfect numbers remain open problems.
-\end{itemize}
+\subsection*{Reproducibility and disclosure}
+The \href{https://github.com/ShakeCrane/Mathematics}{companion repository}
+contains the Lean proofs and an independent Python check of the numerical
+examples. AI assistance was used in proof development, formalization,
+writing, reference checks and preparation of the reproducibility materials.
 
 \appendix
-\section{Lean 4.36.0 Formalization Mapping}\label{app:lean}
+\section{Formal statements}\label{app:lean}
+The library \decl{RedBValuationLoad} uses Lean 4.36.0. The pinned Mathlib
+revision is
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\decl{fc4f59e577fe}}.
+Its \decl{AxiomAudit.lean} checks all 43 public lemmas and theorems
+in eight proof modules. Their dependencies are confined to
+\decl{propext}, \decl{Classical.choice} and \decl{Quot.sound}.
+Table~\ref{tab:map} lists the principal declarations by file stem. Additional
+audited declarations include the numerical certificates, a second
+residue computation and specializations of the count inequalities.
+The original split gives lower bounds of $46$ for both $D$ and $s$.
+The separate zero-branch calculation improves them to $53$ and $85$, respectively.
 
-The standalone Lean library \decl{RedBValuationLoad} builds under \decl{leanprover/lean4:v4.36.0} with Mathlib commit \decl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. Table~\ref{tab:lean-map} gives the exact 1-to-1 correspondence between the results in this paper and the formal declarations audited by \decl{RedBValuationLoad/AxiomAudit.lean}.
+For a check starting from the definition of a perfect number, see
+\decl{LocalObstruction}. Its proof of Theorem~\ref{thm:core}(4) uses
+multiplicativity for each exact prime power, tests the nine-prime
+divisor by integer arithmetic, then rules out exponents $2,3,4,5$
+at $21787$ using divisibility of the associated sums by $3,4,41,4$,
+respectively. The finite-set certificate is independent of this proof.
 
-\begin{table}[ht]
-  \centering
-  \caption{One-to-one mapping between paper statements and Lean~4.36.0 declarations in \decl{RedBValuationLoad}.}
-  \label{tab:lean-map}
-  \footnotesize
-  \begin{tabular}{@{}
-    >{\raggedright\arraybackslash}p{0.18\textwidth}
-    >{\raggedright\arraybackslash}p{0.27\textwidth}
-    >{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
-    \toprule
-    Paper result & Lean module & Declaration name(s) \\
-    \midrule
-    Lemma~\ref{lem:mod3} & {\ttfamily ValuationLoadReduction} & {\ttfamily\scriptsize prime\_dvd\_sq\_add\_self\_add\_one\_mod\_three}, {\ttfamily\scriptsize no\_three\_s2\_mod\_three} \\
-    Theorem~\ref{thm:load} & {\ttfamily ValuationLoadReduction} & {\ttfamily\scriptsize load\_ineq\_of\_s2\_empty}, {\ttfamily\scriptsize load\_ineq\_of\_supply\_bound}, {\ttfamily\scriptsize s2\_omega\_sum\_le\_t\_valuation\_sum}, {\ttfamily\scriptsize load\_ineq\_of\_s2\_omega\_bound}, {\ttfamily\scriptsize load\_ineq\_of\_s2\_omega\_and\_excess\_bound} \\
-    Theorem~\ref{thm:region} & {\ttfamily UniversalRegionReduction} & {\ttfamily\scriptsize universal\_tge6\_sum\_bound}, {\ttfamily\scriptsize universal\_vq\_bound\_le50} \\
-    Theorem~\ref{thm:dichotomy} & {\ttfamily MasterDichotomy} & {\ttfamily\scriptsize master\_dichotomy\_of\_target\_failure} \\
-    Proposition~\ref{prop:mod120} & {\ttfamily MasterDichotomy} & {\ttfamily\scriptsize euler\_mod\_120\_of\_vq\_nine} \\
-    Theorem~\ref{thm:t4-6-10} & {\ttfamily T4SixToTenElimination} & {\ttfamily\scriptsize S5\_forces\_U12\_and\_card\_ge\_12}, {\ttfamily\scriptsize t4\_le\_ten\_impossible\_of\_U5\_S5}, {\ttfamily\scriptsize U12\_S5\_41\_abundance\_gt\_two}, {\ttfamily\scriptsize global\_impossible\_of\_U5\_S5\_no\_tge6} \\
-    Theorem~\ref{thm:composite} & {\ttfamily T4CompositeMasterCollapse} & {\ttfamily\scriptsize master\_p0\_sq\_host\_collapse} \\
-    Theorem~\ref{thm:t47-zero} & {\ttfamily T47ZeroMasterCollapse} & {\ttfamily\scriptsize pow\_seventyone\_lt\_p0\_and\_q}, {\ttfamily\scriptsize six\_mul\_pow\_seventyone\_lt\_succ\_sq}, {\ttfamily\scriptsize two\_mul\_pow\_seventyone\_le\_r\_of\_even\_card}, {\ttfamily\scriptsize r0\_ge\_fifty\_million\_of\_card\_eight} \\
-    \bottomrule
-  \end{tabular}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\theHtable}{appendix.\arabic{table}}
+\newcommand{\maprow}[3]{#1 & \decl{#2} & \decl{#3}\\}
+\clearpage
+\begin{table}[!ht]
+\centering
+\caption{Paper statements and principal Lean declarations.
+The last row is a separate result on products.}\label{tab:map}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Result & Module & Declaration\\
+\midrule
+\maprow{Lemma~\ref{lem:mod}}{ValuationLoadReduction}{prime_dvd_sq_add_self_add_one_mod_three}
+\maprow{}{}{no_three_s2_mod_three}
+\maprow{Thm.~\ref{thm:load}(1)}{}{load_ineq_of_s2_empty}
+\maprow{(2)}{}{load_ineq_of_supply_bound}
+\maprow{(3)}{}{s2_omega_sum_le_t_valuation_sum}
+\maprow{}{}{load_ineq_of_s2_omega_bound}
+\maprow{(4)}{}{load_ineq_of_s2_omega_and_excess_bound}
+\addlinespace
+\maprow{Thm.~\ref{thm:region}}{UniversalRegionReduction}{region_with_slack}
+\maprow{}{}{universal_tge6_sum_bound}
+\maprow{}{}{universal_vq_bound_le50}
+\maprow{Thm.~\ref{thm:split}}{MasterDichotomy}{master_dichotomy_of_target_failure}
+\maprow{}{}{zero_branch_bounds}
+\maprow{Prop.~\ref{prop:crt}}{}{euler_mod_120_of_vq_nine}
+\addlinespace
+\maprow{Thm.~\ref{thm:core}(1)}{T4SixToTenElimination}{S5_forces_U12_and_card_ge_12}
+\maprow{(2)}{}{t4_le_ten_impossible_of_U5_S5}
+\maprow{(3)}{}{U12_S5_41_abundance_gt_two}
+\maprow{}{}{global_impossible_of_U5_S5_no_tge6}
+\maprow{(4)}{LocalObstruction}{four_squares_force_high}
+\maprow{Thm.~\ref{thm:host}}{T4CompositeMasterCollapse}{master_p0_sq_host_collapse}
+\maprow{Thm.~\ref{thm:block}(1)}{T47ZeroMasterCollapse}{pow_seventyone_lt_p0_and_q}
+\maprow{(2)}{}{six_mul_pow_seventyone_lt_succ_sq}
+\maprow{(3)}{}{two_mul_pow_seventyone_le_r_of_even_card}
+\maprow{}{}{r0_ge_fifty_million_of_card_eight}
+\addlinespace
+\maprow{End of \S\ref{sec:local}}{ExtremalMasterTheorem}{extremal_s21_master_collapse}
+\bottomrule
+\end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{ch} G.~Clayton and C.~Hansen,
+\href{https://math.colgate.edu/~integers/x79/x79.pdf}{\emph{On inequalities involving counts of the prime factors of an odd perfect number}},
+Integers \textbf{23} (2023), A79. \arxiv{2303.11974}.
 
-\bibitem{kishore1983}
-M.~Kishore,
-\emph{Odd perfect numbers not divisible by $3$. II},
-Math.\ Comp.\ \textbf{40} (1983), no.~161, 405--411.
+\bibitem{fno} S.~A.~Fletcher, P.~P.~Nielsen and P.~Ochem,
+\href{https://doi.org/10.1090/S0025-5718-2011-02576-7}{\emph{Sieve methods for odd perfect numbers}},
+Math. Comp. \textbf{81} (2012), no.~279, 1753--1776.
 
-\bibitem{nielsen2007}
-P.~P.~Nielsen,
-\emph{Odd perfect numbers have at least nine distinct prime factors},
-Math.\ Comp.\ \textbf{76} (2007), no.~260, 2109--2126.
+\bibitem{hagis} P.~Hagis, Jr.,
+\href{https://doi.org/10.1090/S0025-5718-1983-0679455-1}{\emph{Sketch of a proof that an odd perfect number relatively prime to $3$ has at least eleven prime factors}},
+Math. Comp. \textbf{40} (1983), no.~161, 399--404.
 
-\bibitem{nielsen2015}
-P.~P.~Nielsen,
-\emph{Odd perfect numbers, Diophantine equations, and upper bounds},
-Math.\ Comp.\ \textbf{84} (2015), no.~295, 2549--2567.
+\bibitem{jenkins} P.~M.~Jenkins,
+\href{https://mathdept.byu.edu/~jenkins/JenkinsHonorsThesis.pdf}{\emph{Odd perfect numbers have a prime factor exceeding $10^7$}},
+honors thesis, Brigham Young University, 2000.
 
-\bibitem{ochemrao2012}
-P.~Ochem and M.~Rao,
-\emph{Odd perfect numbers are greater than $10^{1500}$},
-Math.\ Comp.\ \textbf{81} (2012), no.~279, 1869--1877.
+\bibitem{kishore} M.~Kishore,
+\href{https://doi.org/10.1090/S0025-5718-1983-0679456-3}{\emph{Odd perfect numbers not divisible by $3$. II}},
+Math. Comp. \textbf{40} (1983), no.~161, 405--411.
 
-\bibitem{ochemrao2014}
-P.~Ochem and M.~Rao,
-\emph{On the number of prime factors of an odd perfect number},
-Math.\ Comp.\ \textbf{83} (2014), no.~289, 2435--2439.
+\bibitem{nielsen07} P.~P.~Nielsen,
+\href{https://doi.org/10.1090/S0025-5718-07-01990-4}{\emph{Odd perfect numbers have at least nine distinct prime factors}},
+Math. Comp. \textbf{76} (2007), no.~260, 2109--2126. \arxiv{math/0602485}.
 
-\bibitem{zelinsky2018a}
-J.~Zelinsky,
-\emph{An improvement of an inequality of Ochem and Rao concerning odd perfect numbers},
-Integers \textbf{18} (2018), Paper No.~A48; arXiv:1706.07009.
+\bibitem{nielsen15} P.~P.~Nielsen,
+\href{https://doi.org/10.1090/S0025-5718-2015-02941-X}{\emph{Odd perfect numbers, Diophantine equations, and upper bounds}},
+Math. Comp. \textbf{84} (2015), no.~295, 2549--2567.
 
-\bibitem{zelinsky2018b}
-J.~Zelinsky,
-\emph{On the total number of prime factors of an odd perfect number},
-arXiv:1810.13063 (2018).
+\bibitem{or12} P.~Ochem and M.~Rao,
+\href{https://doi.org/10.1090/S0025-5718-2012-02563-4}{\emph{Odd perfect numbers are greater than $10^{1500}$}},
+Math. Comp. \textbf{81} (2012), no.~279, 1869--1877.
 
-\bibitem{claytonhansen2023}
-G.~G.~Clayton and C.~Hansen,
-\emph{New lower bounds on the total number of prime factors of an odd perfect number},
-Integers \textbf{23} (2023), Paper No.~A79; arXiv:2303.11974.
+\bibitem{or14} P.~Ochem and M.~Rao,
+\href{https://doi.org/10.1090/S0025-5718-2013-02776-7}{\emph{On the number of prime factors of an odd perfect number}},
+Math. Comp. \textbf{83} (2014), no.~289, 2435--2439.
 
-\bibitem{ochemzelinsky2026}
-P.~Ochem and J.~Zelinsky,
-\emph{On odd perfect numbers and prime power divisors},
-Integers \textbf{26} (2026), Paper No.~A1; arXiv:2607.19746.
+\bibitem{oz} P.~Ochem and J.~Zelinsky,
+\emph{On odd perfect numbers with exactly one even exponent greater than $2$},
+preprint (2026), \arxiv{2607.19746}.
 
+\bibitem{z18} J.~Zelinsky,
+\href{https://math.colgate.edu/~integers/s48/s48.pdf}{\emph{An improvement of an inequality of Ochem and Rao concerning odd perfect numbers}},
+Integers \textbf{18} (2018), A48. \arxiv{1706.07009}.
+
+\bibitem{z21} J.~Zelinsky,
+\href{https://math.colgate.edu/~integers/v76/v76.pdf}{\emph{On the total number of prime factors of an odd perfect number}},
+Integers \textbf{21} (2021), A76. Preprint (2018), \arxiv{1810.13063}.
 \end{thebibliography}
-
 \end{document}

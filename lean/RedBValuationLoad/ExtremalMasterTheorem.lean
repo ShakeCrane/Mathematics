@@ -1,5 +1,8 @@
-import Mathlib
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib
 
+@[expose] public section
 namespace RedBExtremalMasterTheorem
 
 private def d1N (r : ℕ) : ℕ := r ^ 2 + 1 - r

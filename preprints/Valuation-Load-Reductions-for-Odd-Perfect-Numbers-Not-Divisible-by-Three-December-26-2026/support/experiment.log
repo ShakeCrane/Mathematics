@@ -1,45 +1,26 @@
-=== 1. Exact σ(p^a) Factorizations ===
-sigma(911^2)   = 830833 = 830833 (prime)
-sigma(2801^2)  = 7848403 = 37 * 43 * 4933
-sigma(17351^2) = 301074553 = 13 * 1063 * 21787
-sigma(21787^4) = 225325149421195721 = 41 * 491 * 67231 * 166484861
-
-=== 2. Forced {U_12, S_5 ∪ {41}} Abundance Check ===
-|U12| = 12, |S5_41| = 6
-Abundance lower bound (q=13) = 2.0333442519 > 2
-Excess above 2 = 0.0333442519
-Verified: assigning Euler prime q = 13 minimizes the abundance factor over all r in U12 with r >= 13.
-
-=== 3. Euler Prime Congruence (v_q = 9, 5 ∤ σ(q)) ===
-Allowed q mod 120 = [73, 97]
-
-=== 4. t_{4,7} = 0 Exponential Host Bound ===
-|B| = 2: r_0 >= 2 * 71^1 = 142
-|B| = 4: r_0 >= 2 * 71^2 = 10,082
-|B| = 6: r_0 >= 2 * 71^3 = 715,822
-|B| = 8: r_0 >= 2 * 71^4 = 50,823,362
-|B| = 10: r_0 >= 2 * 71^5 = 3,608,458,702
-
-=== 5. Universal Region Bound Summary (t_4 <= 50) ===
-t_4 = 10: max v_q =  1, allowed v_q = [1], max t_{>=6} = 1
-t_4 = 20: max v_q =  5, allowed v_q = [1, 5], max t_{>=6} = 3
-t_4 = 30: max v_q =  9, allowed v_q = [1, 5, 9], max t_{>=6} = 5
-t_4 = 39: max v_q =  9, allowed v_q = [1, 5, 9], max t_{>=6} = 7
-t_4 = 40: max v_q = 13, allowed v_q = [1, 5, 9, 13], max t_{>=6} = 7
-t_4 = 50: max v_q = 13, allowed v_q = [1, 5, 9, 13], max t_{>=6} = 9
-
-=== 6. Comparison of Ω(N) Lower Bounds for 3 ∤ N ===
-Zelinsky (2017/2018)    : 8/3*ω + (-7/3)  | slope gap = 0.083333 | strictly exceeds at ω > -4.00
-Zelinsky (2018)         : 302/113*ω + (-286/113)  | slope gap = 0.077434 | strictly exceeds at ω > -6.86
-Clayton-Hansen (2023)   : 51/19*ω + (-46/19)  | slope gap = 0.065789 | strictly exceeds at ω > -6.40
-
-Value table for ω ∈ {12, 20, 30, 50, 100, 136}:
-  ω  | Zelinsky (20 | Zelinsky (20 | Clayton-Hans | Target (this
-  12 |           30 |           30 |           30 |           31
-  20 |           51 |           51 |           52 |           53
-  30 |           78 |           78 |           79 |           81
-  50 |          131 |          132 |          132 |          136
- 100 |          265 |          265 |          266 |          273
- 136 |          361 |          361 |          363 |          372
-
+python3 support/experiment.py | Python 3.12.3 | exact integer and rational checks
+sigma(5^2) = 31
+sigma(11^2) = 7 * 19
+sigma(911^2) = 830833
+sigma(2801^2) = 37 * 43 * 4933
+sigma(17351^2) = 13 * 1063 * 21787
+sigma(21787^4) = 41 * 491 * 67231 * 166484861
+A_13(U12, S5 + 41) = 2.0333442519 (rounded), exact comparison > 2
+Nine-prime divisor M = 43606319977895675, sigma(M) = 87412997668395168, excess = 200357712603818
+t = 10, separate maxima v = 1, h = 1
+t = 20, separate maxima v = 5, h = 3
+t = 30, separate maxima v = 9, h = 5
+t = 39, separate maxima v = 9, h = 7
+t = 40, separate maxima v = 13, h = 7
+t = 50, separate maxima v = 13, h = 9
+Zero-branch witness (x,a,b,c) = (51, 26, 1, 59), D = 53, s = 86
+Zero-branch witness (x,a,b,c) = (50, 27, 0, 58), D = 54, s = 85
+CRT residues with q = 1 mod 24 and q = 2 or 3 mod 5: [73, 97]
+Conditional host bound for |B| = 8: 50823362
+Ceilings for w = 50, 100, 136
+Ochem-Rao 2014 2 51 [151, 251, 323]
+Zelinsky 2018 8/3 -7/3 [131, 265, 361]
+Zelinsky 2021 302/113 -286/113 [132, 265, 361]
+Clayton-Hansen 2023 51/19 -46/19 [132, 266, 363]
+Target 11/4 -2 [136, 273, 372]
 ALL CHECKS PASSED.

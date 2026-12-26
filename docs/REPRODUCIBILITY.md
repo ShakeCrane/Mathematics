@@ -35,7 +35,7 @@ cd ..
 python tools/verify.py --lean
 ```
 
-The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy, PureKleeneFrege, QuartileTwoDomination and ForestCover. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
+The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy, PureKleeneFrege, QuartileTwoDomination, ForestCover and RedBValuationLoad. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
 
 ## PDF sources
 
@@ -63,3 +63,15 @@ python3 tools/verify.py --experiments --lean --forest-only
 ```
 
 The [guide](../submission/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40/submission-guide.md) documents the byline change in the arXiv source archive. The repository PDF and the PDF copy in the submission folder use the same author line.
+
+## Family 009
+
+The [verification record](../preprints/Valuation-Load-Reductions-for-Odd-Perfect-Numbers-Not-Divisible-by-Three-December-26-2026/support/verification.md) separates the four-square theorem from the counting and host assumptions. The repository check with `--lean` validates the declaration inventory, appendix mapping and axiom reports. For the focused checks run the following from the root.
+
+```sh
+(cd lean && lake build RedBValuationLoad && lake env lean RedBValuationLoad/AxiomAudit.lean)
+python3 preprints/Valuation-Load-Reductions-for-Odd-Perfect-Numbers-Not-Divisible-by-Three-December-26-2026/support/experiment.py
+(cd submission/Valuation-Load-Reductions-for-Odd-Perfect-Numbers-Not-Divisible-by-Three && sha256sum -c SHA256SUMS)
+```
+
+The [submission guide](../submission/Valuation-Load-Reductions-for-Odd-Perfect-Numbers-Not-Divisible-by-Three/submission-guide.md) explains the two author fields in the upload source. Both PDF copies use the repository byline.

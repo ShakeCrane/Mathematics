@@ -1,7 +1,9 @@
-import Mathlib
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib
 
 /-!
-# Structural Reduction for `L-odd-perfect-red-b-valuation-load-no-three`
+# Valuation-load reductions for odd perfect numbers coprime to three
 
 Target:
   `∀ n : ℕ, Odd n → n.Perfect → ¬ 3 ∣ n →`
@@ -16,6 +18,7 @@ Key decomposition:
    the Euler prime with `v_q(n) ≥ 1`), then `11 * ω(n) ≤ 4 * Ω(n) + 8` holds unconditionally.
 -/
 
+@[expose] public section
 namespace RedBValuationLoadNoThreeReduction
 
 /-- If `p % 3 = 1`, then `3 ∣ p^2 + p + 1`. -/
@@ -182,7 +185,7 @@ theorem no_three_s2_mod_three {n p : ℕ}
     omega
   exact ⟨hr_in_n, hr_mod1, hr_fac_ne2⟩
 
-/-- Master bipartite supply reduction for `L-odd-perfect-red-b-valuation-load-no-three`:
+/-- Master bipartite supply reduction:
     If `s` is partitioned into `s2` (weight `2`), `s_hi` (weight `≥ 4`), and at most one
     Euler prime `s_e` (weight `≥ 1`), and the total valuation supply on `s_hi ∪ s_e`
     satisfies `12 * s2.card + 1 ≤ 5 * (∑ r ∈ s_hi ∪ s_e, w r)`, then the full target
@@ -339,11 +342,11 @@ theorem s2_omega_sum_le_t_valuation_sum {n : ℕ}
     _ = ∑ r ∈ t, ∑ p ∈ s2, (p ^ 2 + p + 1).factorization r := Finset.sum_comm
     _ ≤ ∑ r ∈ t, n.factorization r := Finset.sum_le_sum hfac_sum
 
-/-- End-to-end reduction for `L-odd-perfect-red-b-valuation-load-no-three`:
+/-- End-to-end reduction:
     For any odd perfect `n` with `3 ∤ n`, if the total prime-power multiplicity
     of `p^2 + p + 1` over `s2 = {p ∣ n : v_p(n) = 2}` satisfies
     `12 * s2.card + 1 ≤ 5 * ∑_{p ∈ s2} Ω(p^2 + p + 1)`,
-    then the full official target inequality holds:
+    then the target inequality holds:
     `11 * n.primeFactors.card ≤ 4 * (∑ p ∈ n.primeFactors, n.factorization p) + 8`. -/
 theorem load_ineq_of_s2_omega_bound {n : ℕ}
     (hodd : Odd n) (hperf : n.Perfect) (hno3 : ¬ 3 ∣ n)

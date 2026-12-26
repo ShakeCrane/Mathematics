@@ -1,5 +1,8 @@
-import Mathlib
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib
 
+@[expose] public section
 namespace RedBT47ZeroMasterCollapse
 
 private lemma sigma_four_eq (r : ℕ) (hr : r.Prime) :
@@ -16,7 +19,7 @@ private lemma sigma_four_lt_succ_pow_four {r : ℕ} (hr : r.Prime) :
   rw [hexp]
   nlinarith [sq_nonneg r]
 
-/-- If `B` is a finite set of primes each `≥ 71` satisfying `∏_{p ∈ B} p < p₀`,
+/-- If `B` is a finite set of natural numbers each `≥ 71` satisfying `∏_{p ∈ B} p < p₀`,
 then **`71 ^ B.card < p₀`** and **`5041 ^ B.card < p₀² + p₀ + 1`**. -/
 theorem pow_seventyone_lt_p0_and_q {B : Finset ℕ} {p₀ q : ℕ}
     (hge : ∀ p ∈ B, 71 ≤ p)
@@ -34,7 +37,7 @@ theorem pow_seventyone_lt_p0_and_q {B : Finset ℕ} {p₀ q : ℕ}
   rw [h5041, hq]
   omega
 
-/-- Combined `t₄₇ = ∅` exponential lower bound on a `p₀²`-host `r₀`:
+/-- Conditional exponential lower bound on a `p₀²`-host `r₀`:
 if `∀ p ∈ B, 71 ≤ p`, `∏_{p ∈ B} p < p₀`, `σ(r₀⁴) = p₀² * m` with `m ≥ 41`,
 then **`6 * 71 ^ B.card < (r₀ + 1)²`**. -/
 theorem six_mul_pow_seventyone_lt_succ_sq {B : Finset ℕ} {p₀ r₀ m : ℕ}
@@ -60,7 +63,7 @@ theorem six_mul_pow_seventyone_lt_succ_sq {B : Finset ℕ} {p₀ r₀ m : ℕ}
     omega
   omega
 
-/-- For even `B.card = 2 * k` under the `t₄₇ = ∅` hypotheses,
+/-- For even `B.card = 2 * k` under the product and host hypotheses,
 the host prime satisfies **`2 * 71 ^ k ≤ r₀`**. -/
 theorem two_mul_pow_seventyone_le_r_of_even_card {B : Finset ℕ} {p₀ r₀ m k : ℕ}
     (hge : ∀ p ∈ B, 71 ≤ p)

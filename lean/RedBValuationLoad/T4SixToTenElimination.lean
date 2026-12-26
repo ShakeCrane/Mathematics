@@ -1,33 +1,17 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic
 
 /-!
-# Red-B (`3 ∤ n`): `S₅` Reverse Closure Forces `U₁₂ ⊆ U`, Killing `t₄ ∈ {6..10}` & the `{U₅, S₅}` Core
-
-Starting from the locked core of Module #86 (`RedBT4FiveCompleteElimination.lean`),
-`U₅ = {7, 19, 31, 151, 104670301} ⊆ U` and `S₅ = {5, 11, 911, 2801, 17351} ⊆ S₂`.
-
-Every prime `p ∈ S₂` satisfies `p² + p + 1 ∣ σ(n) = 2n`, and since `p² + p + 1` is odd
-and `3 ∤ n`, every prime factor `r` of `p² + p + 1` satisfies `r ≡ 1 (mod 6)` and hence
-lies in `U` (not in `S₂`, since `r ∈ S₂` would force `3 ∣ r² + r + 1 ∣ n`).
-
-Applying this reverse closure directly to `S₅` itself yields 7 new distinct primes in `U`:
-- `σ(911²) = 830833` (prime `≡ 1 mod 12`)
-- `σ(2801²) = 37 · 43 · 4933` (all prime `≡ 1 mod 6`)
-- `σ(17351²) = 13 · 1063 · 21787` (all prime `≡ 1 mod 6`)
-
-Thus `U₁₂ = U₅ ∪ {13, 37, 43, 1063, 4933, 21787, 830833} ⊆ U`, giving **`|U| ≥ 12`**,
-which **immediately eliminates all `t₄ ∈ {6, 7, 8, 9, 10}`** whenever `U.card ≤ t₄ + 1`.
-
-Furthermore, `21787 ≡ 7 (mod 12)` cannot be the Euler prime `q ≡ 1 (mod 12)`, so when
-`v_p ∈ {2, 4}` for all `p ≠ q`, we have `v_{21787} = 4`, forcing
-`41 ∣ σ(21787⁴) = 41 · 491 · 67231 · 166484861` and hence `41 ∈ S₂ ∪ U`.
-Even at the worst case `q = 13` (`v_q = 1`, all other `r ∈ U₁₂` with `v_r = 4`, and
-`S₅ ∪ {41}` with `v_p = 2`), the abundance satisfies:
-`f_q(13) · ∏_{r ∈ U₁₂ \ {13}} f_t4(r) · ∏_{p ∈ S₅ ∪ {41}} f_s2(p) ≈ 2.033344 > 2`.
+# Finite closure and abundancy certificates
+The two seed inclusions, the capacity bound for the small-count result, and
+the membership implication and product bound for the global result are inputs.
+See LocalObstruction for a separate proof about actual odd perfect numbers.
 -/
 
+@[expose] public section
 namespace RedBT4SixToTenElimination
 
 /-! ### Exact `σ(p²)` and `σ(21787⁴)` factorizations & primality certificates -/
@@ -201,10 +185,7 @@ private lemma combine_le_mul {a b c d e f g h : ℕ}
   linarith
 
 set_option maxHeartbeats 800000 in
-/-- Global elimination of the `{U₅, S₅}` core when `v_p ∈ {2, 4}` for all `p ≠ q`
-    (no upper bound on `t₄` needed!):
-    `21787 ∈ U` forces `41 ∈ S₂ ∪ U` (since `41 ∣ σ(21787⁴)`), pushing the abundance
-    strictly above `2` for every Euler prime `q ≥ 13` (and even when `q ∉ U₁₂`). -/
+/-- Conditional product contradiction for the specified sets, with no count cap. -/
 theorem global_impossible_of_U5_S5_no_tge6 {U S2 : Finset ℕ} {q : ℕ}
     (hq_ge : 13 ≤ q)
     (hU_ge : ∀ r ∈ U, 2 ≤ r)

@@ -1,9 +1,28 @@
-import Mathlib
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib
 
+@[expose] public section
 namespace RedBMasterDichotomyAndVqNine
 
-/-- Master `t₄₇ = 0` vs `t₄₇ ≥ 1` dichotomy for any failure of `11ω ≤ 4Ω + 8`
-in the pure `{2, 4}` regime with `T₁`-flow conservation and `s₂_5 ≤ 4 * t₄₇`. -/
+/-- Stronger projections in the zero branch, with the size premise explicit. -/
+theorem zero_branch_bounds {vq t41 s21 s22 s2ge3 : ℕ}
+    (hvq : 1 ≤ vq)
+    (hflow : s21 + 2 * s22 + 3 * s2ge3 ≤ 4 * t41 + vq)
+    (hsize : 136 ≤ 1 + t41 + (s21 + s22 + s2ge3))
+    (hfail : 4 * (vq + 4 * t41 + 2 * (s21 + s22 + s2ge3)) + 8 <
+             11 * (1 + t41 + (s21 + s22 + s2ge3))) :
+    53 ≤ 2 * s21 + s22 ∧ 85 ≤ s21 + s22 + s2ge3 := by
+  have hs : 85 ≤ s21 + s22 + s2ge3 := by omega
+  refine ⟨?_, hs⟩
+  by_cases h : t41 ≤ 50
+  · omega
+  by_cases h' : t41 = 51
+  · have : 86 ≤ s21 + s22 + s2ge3 := by omega
+    omega
+  omega
+
+/-- The split and the auxiliary count are abstract. The bound 136 is an input. -/
 theorem master_dichotomy_of_target_failure {vq t41 t47 s21 s22 s2ge3 s2_5 : ℕ}
     (hvq : 1 ≤ vq)
     (hflow : s21 + 2 * s22 + 3 * s2ge3 ≤ 4 * (t41 + t47) + vq)
@@ -28,9 +47,7 @@ theorem master_dichotomy_of_target_failure {vq t41 t47 s21 s22 s2ge3 s2_5 : ℕ}
   · right
     refine ⟨by omega, hs5, by omega, by omega, by omega⟩
 
-/-- For `v_q ≡ 9 (mod 20)` (in particular `v_q = 9`) in `t₄₇ = ∅` (`5 ∉ S₂`),
-combining `q % 24 = 1`, `q % 5 ≠ 1`, `q % 5 ≠ 4`, and `q.Prime` collapses
-`q % 120` to just two residue classes: **`{73, 97}`**. -/
+/-- A CRT calculation. No exponent or nondivisibility condition alone is used. -/
 theorem euler_mod_120_of_vq_nine {q : ℕ}
     (hq : q.Prime) (hq24 : q % 24 = 1)
     (hne1 : q % 5 ≠ 1) (hne4 : q % 5 ≠ 4) :
@@ -43,8 +60,7 @@ theorem euler_mod_120_of_vq_nine {q : ℕ}
   have h5 : q % 5 = 2 ∨ q % 5 = 3 := by omega
   rcases h5 with h2 | h3 <;> omega
 
-/-- For `v_q ≡ 5 (mod 8)` in `t₄₇ = ∅` (`q % 8 = 5`, `q % 3 = 1`, `q % 5 ≠ 4`),
-`q % 120` is restricted to `{13, 37, 61}`. -/
+/-- A second CRT calculation with explicit residue assumptions. -/
 theorem euler_mod_120_of_vq_five_mod_eight {q : ℕ}
     (hq : q.Prime) (hq8 : q % 8 = 5) (hq3 : q % 3 = 1) (hne4 : q % 5 ≠ 4) :
     q % 120 = 13 ∨ q % 120 = 37 ∨ q % 120 = 61 := by

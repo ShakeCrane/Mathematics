@@ -141,3 +141,51 @@ if args.lean:
         if deps and set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
             raise SystemExit("Unexpected axioms for " + name)
     print(f"Lean PASS: ForestCover ({len(seen)} public declarations, {len(rows)} paper entries)", flush=True)
+
+if args.lean and not args.forest_only:
+    lib = ROOT / "lean" / "RedBValuationLoad"
+    audit = lib / "AxiomAudit.lean"
+    paper, = (ROOT / "preprints").glob("Valuation-Load-Reductions-*")
+    modules = {}
+    inventory = set()
+    for source in [lib.with_suffix(".lean"), *sorted(lib.glob("*.lean"))]:
+        src = source.read_text(encoding="utf-8")
+        if re.search(r"\b(sorry|admit|sorryAx|native_decide|axiom|opaque|unsafe)\b", src):
+            raise SystemExit("Forbidden proof shortcut in " + source.name)
+        if source in (lib.with_suffix(".lean"), audit):
+            continue
+        ns = re.search(r"^namespace (\w+)", src, re.M)[1]
+        modules[source.stem] = ns
+        inventory.update(ns + "." + n for n in re.findall(r"^(?:lemma|theorem) (\w+)", src, re.M))
+    imports = re.findall(r"^public import RedBValuationLoad\.(\w+)$",
+                         lib.with_suffix(".lean").read_text(encoding="utf-8"), re.M)
+    targets = re.findall(r"^#print axioms (\S+)$", audit.read_text(encoding="utf-8"), re.M)
+    if (len(modules) != 8 or set(imports) != modules.keys() or len(targets) != 43
+            or len(inventory) != len(targets) or set(targets) != inventory):
+        raise SystemExit("RedBValuationLoad audit inventory mismatch")
+    tex = (paper / "build" / "source" / "main.tex").read_text(encoding="utf-8")
+    rows = re.findall(r"^\\maprow\{(.*)\}\{(\w*)\}\{(\w+)\}$", tex, re.M)
+    labels = re.findall(r"\\begin\{(?:lemma|theorem|proposition)\}\\label\{([^}]+)\}", tex)
+    mapped = set()
+    stem = ""
+    for _, module, name in rows:
+        stem = module or stem
+        mapped.add(modules[stem] + "." + name)
+    if (len(labels) != 8 or len(mapped) != len(rows) or len(rows) != 24 or not mapped <= inventory
+            or [m for label, _, _ in rows for m in re.findall(r"\\ref\{((?:lem|thm|prop):[^}]+)\}", label)] != labels):
+        raise SystemExit("RedBValuationLoad paper-to-module mapping mismatch")
+    subprocess.run(["lake", "build", lib.name], cwd=lib.parent, check=True, timeout=1200)
+    result = subprocess.run(["lake", "env", "lean", "RedBValuationLoad/AxiomAudit.lean"],
+                            cwd=lib.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, encoding="utf-8", timeout=300)
+    print(result.stdout, end="")
+    result.check_returncode()
+    seen = re.findall(r"^'(\S+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+                      result.stdout, re.M)
+    if len(seen) != len(inventory) or {name for name, _ in seen} != inventory:
+        raise SystemExit("Missing RedBValuationLoad audit output")
+    for name, deps in seen:
+        if deps and set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
+            raise SystemExit("Unexpected axioms for " + name)
+    print(f"Lean PASS: {lib.name} ({len(seen)} public lemmas and theorems, {len(labels)} paper results)",
+          flush=True)

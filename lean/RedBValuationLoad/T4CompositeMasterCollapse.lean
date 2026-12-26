@@ -1,5 +1,8 @@
-import Mathlib
+-- SPDX-License-Identifier: Apache-2.0
+module
+public import Mathlib
 
+@[expose] public section
 namespace RedBT4CompositeMasterCollapse
 
 private lemma sigma_four_eq (r : ℕ) (hr : r.Prime) :
@@ -33,8 +36,8 @@ private lemma exists_prime_mod_three_two :
       obtain ⟨q, hq, hqk, hq2⟩ := ih k hk_lt hk2
       exact ⟨q, hq, hqk.trans ⟨p, by linarith⟩, hq2⟩
 
-/-- Unified master collapse for the `v_q = 1, p₀ ∈ S₂₁, v_{p₀}(n) = 2` extremal branch
-when `r₀ ∈ t₄` (`r₀ ≡ 1 mod 3, r₀ ≢ 1 mod 5`) hosts `σ(r₀⁴) = p₀² · m`. -/
+/-- A local host with a common multiple M of the divisor-sum product and a
+strict bound on its p₀-adic valuation. The host identity is a hypothesis. -/
 theorem master_p0_sq_host_collapse
     {t4 t4_prime : Finset ℕ} {p₀ r₀ m M gap : ℕ}
     (hp₀ : p₀.Prime) (hp₀_mod : p₀ % 60 = 11) (hp₀_ge : 71 ≤ p₀)
@@ -146,7 +149,7 @@ theorem master_p0_sq_host_collapse
       rw [show p₀ ^ 3 = p₀ ^ 2 * p₀ by ring]
       exact Nat.mul_dvd_mul hdvd hpr
     exact (h3ab.trans hpair).trans hprod
-  -- 6. Distinct S₂ prime pm ∣ m, pm ≠ p₀, pm ≥ 11
+  -- 6. Distinct prime pm ∣ m, pm ≠ p₀, pm ≥ 11
   obtain ⟨pm, hpm, hpm_dvd, hpm_3⟩ := exists_prime_mod_three_two m (by omega)
   have hpm_ne : pm ≠ p₀ := fun h => hnotp0 (h ▸ hpm_dvd)
   have hpm_odd : Odd pm := hpm.odd_of_ne_two (by
