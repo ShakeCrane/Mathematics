@@ -170,7 +170,8 @@ def hub_mis_checks():
                 require(ub_s1(p, D, d, e) + (1 - p) / K <= rhs, (label, "s1_lo", d, e))
         const = sum(h_val(p, D, d) + (s if d == D else 0) for d in range(3, D + 1)) + tail_hub(p, D + 1)
         require(const <= claimed, (label, "const", const, claimed))
-        print(f"{label:24s} p={float(p):.2f} D={D} K={K} s={float(s):.5f} exact_C<={decimals(const, 6, up=True)} <= {decimals(claimed, 6, up=True)}")
+        p_str = "1/6" if p == Q(1, 6) else f"{float(p):.2f}"
+        print(f"{label:24s} p={p_str:4s} D={D} K={K} s={float(s):.5f} exact_C<={decimals(const, 6, up=True)} <= {decimals(claimed, 6, up=True)}")
 
     # K=6 infinite tail vs finite-pivot d=15 at q=5, a=1
     p, D = Q(33, 100), 3
@@ -195,6 +196,36 @@ def hub_mis_checks():
     require(m_fin == 43, ("m_fin", m_fin, m_fin_req))
     print(f"HubMisK6 p=0.33 D=3 K=6 inf:  C<={decimals(C_inf,6,up=True)} (claimed 2.039477) -> q=5,a=1 needs m>{decimals(m_inf_req,4)} => m>={m_inf}")
     print(f"HubMisK6 p=0.33 D=3 K=6 d=15: slope=0.344276 a_coef=0.655724 C<={decimals(C_fin,6,up=True)} (claimed 1.821260) -> q=5,a=1 needs m>{decimals(m_fin_req,4)} => m>={m_fin}")
+    # Verify every Table 2 Hub+MIS region claim and BernUniversal p=37/100 at (q=4, a>=1, m>=5)
+    def closes(p_val, c_up, q, m, a):
+        n_max = 4 * (m * (q - 2) + a)
+        return p_val * n_max + (1 - p_val) * a + c_up * m < m * (q + a)
+
+    region_checks = [
+        (Q(1, 6), Q(72151, 10000), [(18, 2, 0), (17, 2, 1)]),
+        (Q(9, 50), Q(639713, 100000), [(16, 3, 1), (17, 2, 1)]),
+        (Q(19, 100), Q(589409, 100000), [(15, 7, 1)]),
+        (Q(1, 5), Q(536892, 100000), [(13, 4, 2), (12, 3, 3), (13, 3, 3), (14, 52, 1), (19, 2, 0), (15, 2, 4)]),
+        (Q(19, 100), Q(581838, 100000), [(14, 26, 1), (15, 6, 1), (14, 3, 2), (15, 3, 2)]),
+        (Q(11, 50), Q(456120, 100000), [(11, 7, 2), (11, 4, 3)]),
+        (Q(6, 25), Q(392042, 100000), [(8, 4, 3), (9, 4, 3), (8, 11, 2), (9, 10, 2), (10, 9, 2)]),
+        (Q(21, 100), Q(490907, 100000), [(12, 5, 2)]),
+        (Q(23, 100), Q(418263, 100000), [(10, 8, 2)]),
+        (Q(1, 4), Q(360519, 100000), [(8, 9, 2), (9, 9, 2), (4, 3, 4), (10, 3, 4)]),
+        (Q(27, 100), Q(314232, 100000), [(7, 8, 2), (6, 4, 3), (7, 4, 3)]),
+        (Q(17, 50), Q(191547, 100000), [(4, 3, 2)]),
+        (Q(33, 100), Q(2039477, 1000000), [(6, 6, 2), (5, 3805, 1)]),
+        (p_fin, C_fin_up, [(5, 43, 1), (5, 4, 2), (5, 3, 3)]),
+    ]
+    for p_val, c_up, tuples in region_checks:
+        for q, m, a in tuples:
+            require(closes(p_val, c_up, q, m, a), ("tab2_region", p_val, q, m, a))
+    p_bern = Q(37, 100)
+    c_bern = (1 - p_bern) ** 3 * (2 + p_bern) / p_bern
+    require(closes(p_bern, c_bern, 4, 5, 1), "bern_q4_m5_a1")
+    print(f"BernUniversal p=0.37: C={decimals(c_bern, 6, up=True)} -> q=4,a>=1,m>=5 closes (slope={decimals(8*p_bern+c_bern, 6, up=True)} < 5)")
+    print("All Table 2 Hub+MIS region claims verified.")
+
 
 
 def C_bin(n, k):
@@ -301,6 +332,17 @@ def without_replacement():
         require(cost < 34, ("prefix", a, h))
         p_up = pool_check(a, h, k)
         print(f"Saturated a={a} h={h} k={k} j={j} prefix_up={decimals(cost, up=True)} pool_up={decimals(p_up, up=True)}")
+    # Diagnostic for open v2 corner (q,a,m)=(13,4,2) at n=103,104 (not yet formalized in Lean)
+    for n in (103, 104):
+        h = n - 4
+        best_packed = min(4 + k + Q(sum(miss(h, k, 3 + i // 2) for i in range(h)), C_bin(h, k)) for k in range(15, 23))
+        degs_p = [3 + i // 2 for i in range(h + 1)]
+        degs_p.remove(7)
+        prefix_18 = 4 + 18 + Q(sum(miss(h, 18, d) for d in degs_p), C_bin(h, 18))
+        pool_17 = pool_check(4, h, 17)
+        require(best_packed > 34 and prefix_18 < 34 and pool_17 < 34, ("13_4_2_diag", n, best_packed, prefix_18, pool_17))
+        print(f"Diagnostic (13,4,2) n={n} h={h}: packed={decimals(best_packed, 6)} prefix18={decimals(prefix_18, 6, up=True)} pool17={decimals(pool_17, 6, up=True)}")
+
 
 
 def v2_failure_caps():
@@ -310,11 +352,7 @@ def v2_failure_caps():
     require(max(a2_m) == 8 and max(a2_n) == 232, ("a2 caps", a2_m, a2_n))
     print("a=2 q=4..14 max_m:", list(zip(range(4, 15), a2_m)))
     print("a=2 q=4..14 max_n:", list(zip(range(4, 15), a2_n)), "global max_n =", max(a2_n))
-    a3_m = [3 if q in (4, 12, 13) else 2 if q == 5 else 3 for q in range(4, 14)]
-    # Check exact open m from Revision.Middle: q=4 (unbounded? wait a3 has q=4 closed? No, q=4 m>=3 closed by (4<=q, 3<=m, 4<=a)? No, only a>=4!)
-    # From Revision.lean:
-    # a=3: Middle closes q=5 (m>=3), q=6..11 (m>=4), q=12..13 (m>=3), and a=3 q=4 is NOT closed for m>=3 in Middle, WAIT: check order_cap_a3!
-    # In Revision.lean: Middle has (q=4, 3<=m, 2<=a) -> covers a=3, m>=3! So q=4 forces m<=2!
+    # From Revision.order_cap_a3 (q=4, m>=3, a>=2 closes a=3 as well)
     a3_m = [2, 2, 3, 3, 3, 3, 3, 3, 2, 2]
     a3_n = [4 * (m * (q - 2) + 3) for q, m in zip(range(4, 14), a3_m)]
     require(max(a3_m) == 3 and max(a3_n) == 120, ("a3 caps", a3_m, a3_n))

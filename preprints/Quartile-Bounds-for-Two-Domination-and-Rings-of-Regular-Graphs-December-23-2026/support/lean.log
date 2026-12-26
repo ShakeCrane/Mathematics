@@ -4,36 +4,11 @@ Toolchain: leanprover/lean4:v4.36.0
 Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 Library: QuartileTwoDomination (35 source modules, 297 audited declarations)
 
-## lake build QuartileTwoDomination
-All 35 modules built with 0 errors and 0 warnings (18322/18322 jobs).
-✔ [18254/18322] Built QuartileTwoDomination.Bad1Alter (349s)
-✔ [18255/18322] Built QuartileTwoDomination.Q3Boundary (351s)
-✔ [18262/18322] Built QuartileTwoDomination.Q3Closed (352s)
-✔ [18264/18322] Built QuartileTwoDomination.Hypergeom (352s)
-✔ [18268/18322] Built QuartileTwoDomination.Q3Balanced (7.2s)
-✔ [18269/18322] Built QuartileTwoDomination.P16Band (9.5s)
-✔ [18270/18322] Built QuartileTwoDomination.HypergeomRat (7.3s)
-✔ [18271/18322] Built QuartileTwoDomination.SumBridge (8.0s)
-✔ [18277/18322] Built QuartileTwoDomination.Q18A0InfClosed (23s)
-✔ [18282/18322] Built QuartileTwoDomination.BernUniversalClosed (25s)
-✔ [18283/18322] Built QuartileTwoDomination.PoolExclude (10s)
-✔ [18284/18322] Built QuartileTwoDomination.Ceiling (8.3s)
-✔ [18292/18322] Built QuartileTwoDomination.Q17Q18Closed (7.0s)
-✔ [18294/18322] Built QuartileTwoDomination.PrefixSat (17s)
-✔ [18299/18322] Built QuartileTwoDomination.PoolDom (20s)
-✔ [18302/18322] Built QuartileTwoDomination.HubMisP16Closed (23s)
-✔ [18304/18322] Built QuartileTwoDomination.Q16Q17Closed (7.1s)
-✔ [18306/18322] Built QuartileTwoDomination.HubMisParamClosed (29s)
-✔ [18308/18322] Built QuartileTwoDomination.HubMisSlackClosed (28s)
-✔ [18310/18322] Built QuartileTwoDomination.HubMisMidClosed (30s)
-✔ [18312/18322] Built QuartileTwoDomination.HubMisK6Closed (46s)
-✔ [18314/18322] Built QuartileTwoDomination.M2B34Closed (151s)
-✔ [18316/18322] Built QuartileTwoDomination.Double (115s)
-✔ [18318/18322] Built QuartileTwoDomination.Revision (7.3s)
-✔ [18320/18322] Built QuartileTwoDomination (4.8s)
+=== lake build QuartileTwoDomination ===
 Build completed successfully (18322 jobs).
+BUILD_EXIT=0
 
-## lake env lean QuartileTwoDomination/AxiomAudit.lean
+=== lake env lean QuartileTwoDomination/AxiomAudit.lean ===
 'WrittenOnTheWall.QuartileTwoDomination.Bad1Alter.gamma2_le_drop_bad1_subset' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -757,13 +732,20 @@ Build completed successfully (18322 jobs).
 'WrittenOnTheWall.QuartileTwoDomination.TwoLeaves.q17_a2_distinct_supports_max_deg_ge_41' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+AUDIT_EXIT=0
 
-$ python3 tools/verify.py --lean (repository root, selected result lines)
+=== python3 tools/verify.py --lean (summary) ===
+SHA256 PASS: 184 files
+Publication registry PASS: 7 records, 7 unique alphaXiv IDs, 7 unique BibTeX keys
 Lean PASS: Cutoff-for-Directed-Dyadic-Random-Walks-on-Mersenne-Cycles-December-4-2026 (3 printed declarations)
 Lean PASS: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026 (5 printed declarations)
 Lean PASS: Sharp-Localization-Thresholds-for-Four-Term-Cubic-Collisions-December-4-2026 (18 printed declarations)
 Lean PASS: Sharp-Window-Variance-of-the-Goldbach-Singular-Series-December-4-2026 (17 printed declarations)
 Lean PASS: Two-Point-Autocorrelation-and-Extremal-Shift-Set-Variance-December-10-2026 (22 printed declarations)
+Build completed successfully (18268 jobs).
 Lean PASS: Critical-Scale-Additive-Energy-of-Squares-December-8-2026 (13 printed declarations, full paper formalized)
+Build completed successfully (18282 jobs).
 Lean audit passed for 17 declarations.
+Build completed successfully (18322 jobs).
 Lean PASS: QuartileTwoDomination (297 public lemmas and theorems)
+VERIFY_LEAN_EXIT=0

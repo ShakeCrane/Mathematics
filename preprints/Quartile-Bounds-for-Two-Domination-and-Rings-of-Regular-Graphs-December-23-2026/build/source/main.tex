@@ -55,8 +55,8 @@ $4\mid n$ across all upper and middle-quartile bounds so that every
 new result covers the ceiling rank directly. A general
 Hub+MIS+Bernoulli coupling closes $q\ge18$ for all $m\ge2$ and
 $a\ge0$, closes $q\ge16$ whenever $a\ge1$ (together with $q=17,m=2,
-a=0$ and the diagonals $q+a\ge17$ at $m=2$ via hypergeometric
-alteration), and closes all graphs with $a\ge5$. At $q=5$, a
+a=0$ and the diagonals $q+a\ge17$ with $q\ge14$ at $m=2$ via
+hypergeometric alteration), and closes all graphs with $a\ge5$. At $q=5$, a
 finite-pivot truncation at $d=15$ cuts the $a\ge1$ multiplicity
 threshold from $m\ge3805$ (infinite tail) to $m\ge43$ (an 88-fold
 reduction) and proves $q=5,a\ge3,m\ge3$. Any ceiling-rank failure
@@ -163,7 +163,7 @@ $15$ & $a\ge2$ & $m\ge4$ ($a=2$) & \textbf{all $m\ge2$} & \texttt{Double} + \tex
 $16$ & $a=1$ & $m\ge10$ & \textbf{all $m\ge2$}$^{\dagger}$ & \texttt{HubMisP16/Param} + \texttt{Double}\\
 $16$ & $a\ge2$ & $m\ge3$ ($a=2$) & \textbf{all $m\ge2$} & \texttt{Double} + \texttt{HubMisParam}\\
 $17$ & $a=0$ & --- & $m=2$ closed & \texttt{Double} + \texttt{M2B34Closed}\\
-$17$ & $a\ge1$ & $m\ge4$ ($a=1$)$^{\ddagger}$ & \textbf{all $m\ge2$} & \texttt{HubMisP16} + \texttt{Double}\\
+$17$ & $a\ge1$ & $m\ge4$ ($a=1$)$^{\ddagger}$ & \textbf{all $m\ge2$} & \texttt{HubMisP16}\\
 $18$ & $a\ge0$ & $a\ge1$ only & \textbf{all $m\ge2,a\ge0$} & \texttt{HubMisP16} ($p=1/6,D=9$)\\
 $\ge19$ & $a\ge0$ & all $m\ge2$ & \textbf{all $m\ge2,a\ge0$} & Bern.\ / \texttt{HubMisP16}\\
 any & $a\ge5$ & --- & \textbf{all $q,m\ge2$} & \texttt{Ceiling} + \texttt{HubMisSlack}\\
@@ -233,7 +233,8 @@ $\ga(G)<m(q+a)$ holds in every upward-closed region below:
 \item For $a\ge1$: $(q,m)\in\{(4,\ge5),\,(5,\ge43),\,(14,\ge26),\,(15,\ge6)\}$.
 \item For $a\ge2$ and $4\le q\le14$: $m\ge m_2(q)$, where\\
   $(m_2(4),\ldots,m_2(14))=(3,4,6,8,9,9,8,7,5,4,3)$.
-\item For $a\ge3$ and $5\le q\le13$: $m\ge m_3(q)$, where\\
+\item For $a\ge3$ and $5\le q\le13$ (with $q=4$, $m\ge3$ covered by
+  item~2): $m\ge m_3(q)$, where\\
   $(m_3(5),\ldots,m_3(13))=(3,4,4,4,4,4,4,3,3)$.
 \item For $a\ge4$ and $q\ge4$: $m\ge3$.
 \end{enumerate}
@@ -548,9 +549,9 @@ each $v\in R(S)\setminus S$, and assign $0$ elsewhere. Because
 $5|S|\le|R(S)|=|R(S)\setminus S|+|R(S)\cap S|$ and
 $|R(S)\cap S|=|S\cap U_0|$, we have
 $5|S\setminus U_0|+4|S\cap U_0|\le|R(S)\setminus S|$, so the total
-charge is nonpositive (and analogously with $K=6$ in
-\texttt{HubMisK6Closed}). Adding this charge to the inclusion
-probabilities yields the universal certificate below.
+charge is nonnegative (and analogously with $K=6$ in
+\texttt{HubMisK6Closed}). Adding this charge to the expected
+contributions yields the universal certificate below.
 
 \begin{theorem}[Parametric Hub+MIS+Bernoulli bound]\label{th:hub}
 Let $p\in(0,1)$ be rational, $D\ge3$, $K=5$, $M\ge0$, and $s\ge0$ be
@@ -562,7 +563,7 @@ rational numbers such that:
   $d\ge3$ and $1\le e\le\min(4,d)$;
 \item $U_1(p,D;d,e)+\frac{1-p}{5}\mathbf 1_{d\le D}\le
   h_{p,D}(d)+s\mathbf 1_{d=D}$ for all $d\ge3$ and $0\le e\le4$
-  (with $1+e\le d$ when $d\le D$).
+  with $1+e\le d$.
 \end{enumerate}
 Then every finite simple graph $G$ satisfies
 \begin{equation}\label{eq:hub-linear}
@@ -577,6 +578,80 @@ The exact rational inequality $\sum_{d=3}^{9}h_{1/6,9}(d)+T_{1/6}(10)\le
 \end{equation}
 \end{theorem}
 
+\begin{proof}
+Let $D(A)=S_{\mathrm{full}}\cup A\cup B_U(A)\cup B_P(A)$ with $A\subseteq P$
+sampled independently at probability $p$. By construction, $D(A)$
+two-dominates $G$: vertices in $S_{\mathrm{full}}\cup A\cup B_U(A)$
+belong to $D(A)$, while every $v\in P\setminus(A\cup B_P(A))$ has at
+least two neighbours in $S_{\mathrm{full}}\cup A\cup B_U(A)$. Let
+$\chi(v)$ denote the hub charge assigned to $v$. Because
+$\sum_{v\in V}\chi(v)\ge0$, linearity of expectation gives
+\[
+ \ga(G) \le \mathbb E[|D(A)|] + \sum_{v\in V}\chi(v)
+ = p\,n + (1-p)\,a + \sum_{v\in V\setminus L}\bigl(\Pr[v\in D(A)] - p + \chi(v)\bigr).
+\]
+We verify that every $v\in V\setminus L$ of degree $d=\ddg v\ge3$
+contributes at most $h_{p,D}(d)+s\mathbf 1_{d=D}$:
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+\item If $v\in U$, then $3\le d\le D$, $\chi(v)=0$, and
+  $N(v)\subseteq P$, so $\Pr[v\in D(A)]=\Pr[v\in B_U(A)]=g_p(d)$ and
+  the contribution is $g_p(d)-p=h_{p,D}(d)$.
+\item If $v\in S\cap U_0$, then $3\le d\le D$ and
+  $\Pr[v\in D(A)]-p+\chi(v)=(1-p)-4(1-p)/5=(1-p)/5\le g_p(d)-p$ by
+  condition~(2). If $v\in S\setminus U_0$, then
+  $(1-p)+\chi(v)=0\le h_{p,D}(d)$ (since $g_p(d)-p\ge(1-p)/5>0$ for
+  $d\le D$ and $(1-p)g_p(d)>0$ for $d>D$).
+\item If $v\in P$, write $N_p=N(v)\cap P$, $N_u=N(v)\cap U$,
+  $e=|N_u|\le4$, and $s_0=|N(v)\cap S_{\mathrm{full}}|$, so
+  $d=s_0+e+|N_p|$. Note that $v\in R(S)\setminus S$ implies $s_0\ge1$
+  and $v\in U_0$ ($d\le D$), and is the only case in $P$ with nonzero
+  charge $\chi(v)=(1-p)/5$.
+  \begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}
+  \item For $s_0\ge2$, $v\notin B_P(A)$ always; if
+    $v\in R(S)\setminus S$, condition~(2) bounds $\chi(v)\le g_p(d)-p$,
+    and otherwise $\chi(v)=0\le h_{p,D}(d)$.
+  \item For $s_0=1$ (so $1+e\le d$ and $|N_p|=d-1-e$), $v\in B_P(A)$
+    requires $v\notin A$, $A\cap N_p=\emptyset$, and (if $e\ge1$)
+    $N(v)\cap B_U(A)=\emptyset$. Fixing any $u_0\in N_u$, since
+    $u_0\in U$ has $\ddg u_0\le D$ and $v\in N(u_0)\subseteq P$, the
+    set $N(u_0)\setminus(\{v\}\cup N_p)$ has size at most $D-1$ and is
+    independent of $\{v\}\cup N_p$; hence
+    $\Pr[u_0\notin B_U(A)\mid v\notin A,\,A\cap N_p=\emptyset]\le
+    q_2(p,D-1)$. Thus $\Pr[v\in B_P(A)]\le U_1(p,D;d,e)$, and
+    condition~(4) handles both $d\le D$ (including $\chi(v)=(1-p)/5$)
+    and $d>D$ (where $\chi(v)=0$).
+  \item For $s_0=0$, we have $\chi(v)=0$ and $r=|N_p|=d-e$. If $e=0$,
+    then $v\notin U_0$ by maximality of $U$ in $U_0\setminus R(S)$,
+    and $N(v)\cap L=\emptyset$ since $s_0=0$; hence $d>D$ and
+    $\Pr[v\in B_P(A)]=(1-p)g_p(d)=h_{p,D}(d)$. If $e\ge1$, split the
+    event $v\in B_P(A)$ by $|A\cap N_p|\in\{0,1\}$. On $v\notin A$ and
+    $A\cap N_p=\emptyset$ (probability $(1-p)^{r+1}$), we need
+    $|N_u\setminus B_U(A)|\ge e-1$. For $e=1$ the conditional
+    probability is at most $1$; for $e\ge2$, each $u\in N_u$ satisfies
+    $\Pr[u\notin B_U(A)\mid v\notin A,\,A\cap N_p=\emptyset]\le
+    q_2(p,D-1)$, so Markov's inequality bounds the conditional
+    probability by $\frac{e}{e-1}q_2(p,D-1)=c_1(p,D,e)$. On $v\notin A$
+    and $A\cap N_p=\{w\}$ for a fixed $w\in N_p$ (probability
+    $(1-p)p(1-p)^{r-1}$ when $r\ge1$), we need $N_u\cap B_U(A)=\emptyset$.
+    Picking one $u_0\in N_u$ and letting $T=N(u_0)\cap N_p$ of size
+    $t=|T|\le D-1$, the set $N(u_0)\setminus(\{v\}\cup N_p)$ has size
+    at most $D-1-t$. Hence the conditional probability of
+    $u_0\notin B_U(A)$ is at most $q_1(p,D-1-t)$ for $w\in T$ and at
+    most $q_2(p,D-1)$ for $w\in N_p\setminus T$. Summing over
+    $w\in N_p$ yields
+    $r\,q_2(p,D-1)+t\bigl(q_1(p,D-1-t)-q_2(p,D-1)\bigr)\le
+    r\,q_2(p,D-1)+M$ by condition~(1). Therefore
+    $\Pr[v\in B_P(A)]\le U_0(p,D,M;d,e)$, bounded by condition~(3).
+  \end{itemize}
+\end{itemize}
+Grouping $V\setminus L$ by degree, bounding each degree class by $m$,
+and telescoping $\sum_{d>D}(1-p)g_p(d)\le T_p(D+1)$ yields
+\eqref{eq:hub-linear}. The rational bound \eqref{eq:p16} follows by
+checking conditions~(1)--(4) and $\sum_{d=3}^{9}(g_{1/6}(d)-1/6)+
+T_{1/6}(10)\le 7.2151$ directly (see \texttt{HubMisP16Closed}).
+\end{proof}
+
+
 For any weakly admissible graph with $q=q_{\mathrm{ceil}}\ge4$,
 substituting~\eqref{eq:count} ($n\le4m(q-2)+4a$) into~\eqref{eq:p16}
 gives
@@ -584,20 +659,29 @@ gives
  \ga(G) \le \Bigl(\frac{2}{3}(q-2)+7.2151\Bigr)m + \frac{3}{2}a.
 \]
 Comparing with $m(q+a)$ requires
-$(7.2151 - 4/3)m < (q/3)m + (m - 3/2)a$, i.e.,
-$(5.8818 - q/3)m < (m-3/2)a$.
-At $q\ge18$ and $m\ge2$, $q/3\ge6>5.8818$, so \emph{every} $a\ge0$
-and $m\ge2$ is closed immediately (resolving the v1 open case
-$q=18,a=0$). At $(q,a)=(17,1)$ this closes all $m\ge2$ (since
-$5.8818-17/3=0.2151\ldots$, and $0.2151m<m-1.5$ holds for all
-$m\ge2$), and at $(q,a)=(16,1)$ it closes all $m\ge4$.
+$\bigl(7.2151-(q+4)/3\bigr)m < (m-3/2)a$.
+For $q\ge18$, $7.2151-(q+4)/3\le 7.2151-22/3=-0.1182\ldots<0$, so
+\emph{every} $a\ge0$ and $m\ge2$ is closed immediately (resolving
+the v1 open case $q=18,a=0$). At $(q,a)=(17,1)$, the coefficient is
+exact: $7.2151-7=0.2151$, and $0.2151\,m<m-3/2$ holds for all
+$m\ge2$. At $(q,a)=(16,1)$, $7.2151-20/3<0.5485$, closing all
+$m\ge4$.
 
 Table~\ref{tab:hub} records all twelve $K=5$ configurations and the
 $K=6$ configuration verified in Lean and independently checked by
-exact rational arithmetic in \texttt{support/experiment.py}. Also used
-in Theorem~\ref{th:mid} is pure Bernoulli sampling at $p=37/100$
-(Table~\ref{tab:map}, module \texttt{BernUniversalClosed}), which
-closes $q=4,m\ge5,a\ge1$.
+exact rational arithmetic in \texttt{support/experiment.py}.
+
+At $q=4$, Theorem~\ref{th:mid} invokes \texttt{BernUniversalClosed},
+which adds $L$ and repairs $V\setminus(L\cup A)$ under one-sample
+Bernoulli($p$) sampling without hubs. For every finite simple graph
+$G$ and rational $p\in(0,1)$, this yields
+\[
+ \ga(G) \le p\,n + (1-p)\,a + \frac{(1-p)^3(2+p)}{p}\,m.
+\]
+At $p=37/100$ and $q=4$ ($n\le8m+4a$), since $4p+(1-p)=2.11$ and
+$8p+0.63^3\cdot2.37/0.37<4.5617$, we obtain
+$\ga(G)<4.5617\,m+2.11\,a<m(4+a)$ for all $a\ge1$ and $m\ge5$
+(at $m=5,a=1$: $24.9185<25$).
 
 \begin{table}[ht]
 \caption{Verified Hub+MIS+Bernoulli linear bounds
@@ -611,19 +695,19 @@ $p_{\mathrm{eff}}=p+H$.}\label{tab:hub}
 \toprule
 Module & $p$ & $D$ & $K$ & $M$ & $s$ & $C$ upper & Key new region\\
 \midrule
-\texttt{HubMisP16} & $1/6$ & $9$ & $5$ & $2/3$ & $0$ & $7.215100$ & $q{\ge}18$, all $a{\ge}0$\\
-\texttt{HubMisParam} & $0.18$ & $8$ & $5$ & $0.55$ & $0$ & $6.397130$ & $q{=}17,a{\ge}1,m{\ge}2$\\
-\texttt{HubMisParam} & $0.19$ & $7$ & $5$ & $0.50$ & $0$ & $5.894090$ & $q{=}16,a{\ge}1,m{\ge}3$\\
-\texttt{HubMisParam} & $0.20$ & $7$ & $5$ & $0.50$ & $0$ & $5.368920$ & $q{=}15,a{\ge}1,m{\ge}7$\\
-\texttt{HubMisMid} & $0.19$ & $8$ & $5$ & $0.522$ & $0.01301$ & $5.818380$ & $q{=}15,a{\ge}1,m{\ge}6$\\
-\texttt{HubMisMid} & $0.22$ & $6$ & $5$ & $0.45$ & $0$ & $4.561200$ & $q{=}14,a{\ge}1,m{\ge}26$\\
-\texttt{HubMisMid} & $0.24$ & $5$ & $5$ & $0.36$ & $0$ & $3.920420$ & $q{=}11,a{\ge}2,m{\ge}7$\\
+\texttt{HubMisP16} & $1/6$ & $9$ & $5$ & $2/3$ & $0$ & $7.215100$ & $q{\ge}18$; $q{\ge}17,a{\ge}1,m{\ge}2$\\
+\texttt{HubMisParam} & $0.18$ & $8$ & $5$ & $0.55$ & $0$ & $6.397130$ & $q{\ge}16,a{\ge}1,m{\ge}3$; $17,m{\ge}2$\\
+\texttt{HubMisParam} & $0.19$ & $7$ & $5$ & $0.50$ & $0$ & $5.894090$ & $q{\ge}15,a{\ge}1,m{\ge}7$\\
+\texttt{HubMisParam} & $0.20$ & $7$ & $5$ & $0.50$ & $0$ & $5.368920$ & $q{=}13,a{\ge}2,m{\ge}4$; $q{+}a{\ge}19$\\
+\texttt{HubMisMid} & $0.19$ & $8$ & $5$ & $0.522$ & $0.01301$ & $5.818380$ & $q{=}14,m{\ge}26$; $15,m{\ge}6$ ($a{\ge}1$)\\
+\texttt{HubMisMid} & $0.22$ & $6$ & $5$ & $0.45$ & $0$ & $4.561200$ & $q{=}11,a{\ge}2,m{\ge}7$; $a{\ge}3,m{\ge}4$\\
+\texttt{HubMisMid} & $0.24$ & $5$ & $5$ & $0.36$ & $0$ & $3.920420$ & $q{=}8,9,a{\ge}3,m{\ge}4$\\
 \texttt{HubMisSlack} & $0.21$ & $7$ & $5$ & $0.483$ & $0.01720$ & $4.909070$ & $q{=}12,a{\ge}2,m{\ge}5$\\
 \texttt{HubMisSlack} & $0.23$ & $6$ & $5$ & $0.437$ & $0.01060$ & $4.182630$ & $q{=}10,a{\ge}2,m{\ge}8$\\
-\texttt{HubMisSlack} & $0.25$ & $5$ & $5$ & $0.352$ & $0.00460$ & $3.605190$ & $q{=}8,9,a{\ge}2,m{\ge}9$\\
-\texttt{HubMisSlack} & $0.27$ & $4$ & $5$ & $0.288$ & $0$ & $3.142320$ & $q{=}7,a{\ge}2,m{\ge}8$\\
-\texttt{HubMisSlack} & $0.34$ & $3$ & $5$ & $0.225$ & $0.02800$ & $1.915470$ & $q{=}4,m{\ge}3,a{\ge}2$; $a{\ge}4$\\
-\texttt{HubMisK6} (inf.) & $0.33$ & $3$ & $6$ & $0.2211$ & $0$ & $2.039477$ & $q{=}6,m{\ge}6$; $q{=}5,m{\ge}3805$\\
+\texttt{HubMisSlack} & $0.25$ & $5$ & $5$ & $0.352$ & $0.00460$ & $3.605190$ & $q{=}8,9,a{\ge}2,m{\ge}9$; $a{\ge}4,m{\ge}3$\\
+\texttt{HubMisSlack} & $0.27$ & $4$ & $5$ & $0.288$ & $0$ & $3.142320$ & $q{=}7,a{\ge}2,m{\ge}8$; $6,7,a{\ge}3,m{\ge}4$\\
+\texttt{HubMisSlack} & $0.34$ & $3$ & $5$ & $0.225$ & $0.02800$ & $1.915470$ & $q{=}4,a{\ge}2,m{\ge}3$\\
+\texttt{HubMisK6} (inf.) & $0.33$ & $3$ & $6$ & $0.2211$ & $0$ & $2.039477$ & $q{=}6,a{\ge}2,m{\ge}6$; $5,a{\ge}1,m{\ge}3805$\\
 \texttt{HubMisK6} ($d{=}15$) & $0.33$ & $3$ & $6$ & $0.2211$ & $0$ & $1.821260^{\ast}$ & $q{=}5,a{\ge}1,m{\ge}43$; $a{\ge}3,m{\ge}3$\\
 \bottomrule
 \end{tabular}
@@ -708,7 +792,7 @@ and an integer $1\le k\le h$, define the hypergeometric kernel
 \[
  g_H(h,k,d) = \binom{h-1-d}{k} + d\binom{h-1-d}{k-1}.
 \]
-Sampling $A\in\binom{H}{k}$ uniformly and repairing $L\cup A$ yields
+Sampling $A\in\tbinom{H}{k}$ uniformly and repairing $L\cup A$ yields
 the exact averaging theorem
 (\texttt{universal\_hypergeom\_gamma2\_lt} in \texttt{Hypergeom}):
 if
@@ -729,7 +813,8 @@ the top two orders on the diagonal $B=34$ ($q+a=17$, $a\in\{0,1,2,3\}$),
 this inequality closes every weakly admissible order directly
 (\texttt{Double.bound34\_0..3}, \texttt{Double.bound36\_2..4}):
 \begin{itemize}
-\item For small $n$ (specifically $n<(216B-3250-180a+35)/36$), the
+\item For small $n$ (specifically $36n+180a+3250<216B$, i.e.,
+  $n<(216B-3250-180a)/36$), the
   $p=1/6$ reciprocal bound (\texttt{Reciprocal.universal\_p1k\_gamma2\_bound})
   already gives $\ga(G)<B$.
 \item For all intermediate orders up to $n=119$ ($a=0$), $114$ ($a=1$),
@@ -758,7 +843,7 @@ Assuming~\eqref{eq:sat}, let $U_7=\{v\in H:\ddg v\le7\}$ be the
 $10$-vertex low-degree prefix, and pick an inclusion-maximal
 independent set $U\subseteq U_7$ of size $s=|U|\in\{1,\ldots,10\}$.
 Remove $U$ from the sampling pool, setting $P=H\setminus U$ of size
-$h-s$, and sample $A\in\binom{P}{k}$ with $k=j-1$ ($k=19$ for
+$h-s$, and sample $A\in\tbinom{P}{k}$ with $k=j-1$ ($k=19$ for
 $a\in\{0,1\}$, $k=18$ for $a\in\{2,3\}$). Since $U$ is independent,
 no edge connects $U$ to $U$, and every vertex $v\in P$ has
 $e=|N(v)\cap U|\le s$.
@@ -776,15 +861,18 @@ and \texttt{M2B34Closed} apply a two-part alteration on $P$:
   yielding $\ga(G)\le |T_0|+|B_0(T_0)|+|B_1(T_0)|-|K|$. Applied to
   vertices with $e\ge1$ neighbours in $U$, this caps the joint
   bad-event contribution (\texttt{PoolDom.gamma2\_lt\_of\_pool\_dom}).
-\item Each vertex $d\in\{3,\ldots,7\}$ enjoys a fixed saving of
-  $\lfloor\binom{h-s}{k}/17\rfloor$, while each of the $e$ incidences
-  into $U$ for $d\ge8$ pays an explicit loss allowance of
-  $\lfloor\binom{h-s}{k}/2000\rfloor$.
+\item Each of the $10-s$ remaining vertices in $U_7\setminus U$
+  enjoys a fixed saving of $\lfloor\tbinom{h-s}{k}/17\rfloor$, the
+  $s$ vertices excluded in $U$ contribute the nonnegative excess
+  $g_{\mathrm{out}}-g_H$ (bounded by Abel summation in
+  \texttt{topDiffSum}), and the incidences from $P\setminus U_7$ into
+  $U$ (at most $7s$ in total since every $u\in U$ has $\ddg u\le7$)
+  each pay a loss allowance of $\lfloor\tbinom{h-s}{k}/2000\rfloor$.
 \end{enumerate}
 For every $s\in\{1,\ldots,10\}$ and all seven $(a,h)$ pairs, the
 exact integer test \texttt{checkM2B34} verifies both the local
 domination bound for all $(d,e)$ and the global sum bound strictly
-below $34\binom{h-s}{k}$ (independent transcription in
+below $34\tbinom{h-s}{k}$ (independent transcription in
 \texttt{support/experiment.log} gives maximum ratio $\le33.9261<34$).
 This proves $\ga(G)<34$ unconditionally at all four endpoints
 (Table~\ref{tab:map}, module \texttt{M2B34Closed}) and all three
@@ -909,7 +997,7 @@ Ceiling counts~\eqref{eq:count} & \texttt{Ceiling.count\_small}, \texttt{Ceiling
 Lemma~\ref{lem:cut}, max cut & \texttt{Core.two\_mul\_gamma2\_le\_card\_add\_lowDeg}\\
 Theorem~\ref{th:q3}, $(3,2,4,24)$ & \texttt{Q3Closed.q3\_boundary\_gamma2\_le\_13}\\
 Theorem~\ref{th:q3}, all $q_{\mathrm{ceil}}\le3$ & \texttt{Ceiling.low}\\
-Balanced max-cut remark & \texttt{QuartileQ3Balanced.q3\_boundary\_exists\_balanced\_maxCut}\\
+Balanced max-cut remark$^{\dagger}$ & \texttt{QuartileQ3Balanced.q3\_boundary\_exists\_balanced\_maxCut}\\
 Theorem~\ref{th:hub}, parametric $K{=}5$ & \texttt{HubMisParam.hub\_mis\_param\_universal\_bound\_slack}\\
 Theorem~\ref{th:hub}, $p{=}1/6,D{=}9$ & \texttt{HubMisP16.hub\_mis\_p16\_universal\_bound}\\
 $q\ge18$ ($a\ge0$), $q\ge17$ ($a\ge1$) & \texttt{HubMisP16.hub\_mis\_p16\_inf\_closed}\\
@@ -928,7 +1016,7 @@ $B{=}34$ endpoint $(16,1,116)$ & \texttt{M2B34Closed.q16\_m2\_a1\_n116\_uncondit
 $B{=}34$ endpoint $(15,2,112)$ & \texttt{M2B34Closed.q15\_m2\_a2\_n112\_unconditional}\\
 $B{=}34$ endpoint $(14,3,108)$ & \texttt{M2B34Closed.q14\_m2\_a3\_n108\_unconditional}\\
 $m{=}2$ bands ($B{=}34,36$) & \texttt{Double.bound34\_\{0..3\}}, \texttt{Double.bound36\_\{2..4\}}\\
-$m{=}2$ diagonals $q{+}a\ge17$ & \texttt{Revision.double\_band}\\
+$m{=}2$ diagonals $q{+}a\ge17$, $q\ge14$ & \texttt{Revision.double\_band}\\
 Theorem~\ref{th:ends}, end ranges & \texttt{Revision.end\_ranges}, \texttt{Revision.a\_ge\_five\_closed}\\
 Theorem~\ref{th:mid}, middle thresholds & \texttt{Revision.middle}\\
 Theorem~\ref{th:mid}, $a{=}2,3$ caps & \texttt{Revision.order\_cap}, \texttt{Revision.order\_cap\_a3}\\
@@ -936,6 +1024,7 @@ Theorem~\ref{th:mid}, $a{\ge}4,a{\ge}2$ caps & \texttt{Revision.order\_cap\_a\_g
 Exact-rank specializations & \texttt{Revision.exact\_end\_ranges}, \texttt{Revision.exact\_middle}\\
 \bottomrule
 \end{tabular}
+\par\vspace{3pt}{\scriptsize $^{\dagger}$Top-level namespace \texttt{QuartileQ3Balanced} (outside \texttt{WrittenOnTheWall.QuartileTwoDomination}).}
 \end{table}
 
 \subsection{Remaining open frontier}
@@ -953,6 +1042,35 @@ and~\ref{th:mid} are precisely:
   $4\le q\le14$, $m\le8$, and $n\le232$ (Table~\ref{tab:caps}).
 \end{enumerate}
 
+
+\medskip
+\noindent\textit{Why the remaining frontier resists degree-sequence methods.}
+Two distinct structural barriers separate Theorems~\ref{th:ends}
+and~\ref{th:mid} from a complete resolution of Conjecture~389a.
+First, for $a=0$ and unbounded $m$, Theorem~\ref{th:main} and
+Table~\ref{tab:comparison} explain why simple degreewise bounds stall
+on $5\le q\le8$: the single-parameter Bernoulli benchmark satisfies
+$M_q>q$ there, so closing those quartiles requires sharper per-degree
+density bounds pushing $S_q\le q$ (and for $a=1$, although $M_q<q+1$
+throughout, the single-parameter Hub+MIS bounds in Table~\ref{tab:hub}
+still satisfy $4p_{\mathrm{eff}}(q-2)+C>q+1$ across $6\le q\le13$, by
+$0.149$ to $0.605$ per multiplicity unit). By contrast, once $a\ge2$
+the target slope rises to $q+a\ge q+2$, clearing
+$4p_{\mathrm{eff}}(q-2)+C$ for all sufficiently large~$m$ and
+compressing every potential counterexample into the finite box
+$n\le232$. Second, at the $m=2$ corner $(q,a,m)=(13,4,2)$ ($n\in\{103,104\}$,
+$h\in\{99,100\}$), plain packed evaluation of~\eqref{eq:hyp} gives
+best ratios $34.196$ ($n=103$) and $34.395$ ($n=104$), exceeding~$34$.
+It remains open in v2.0 because \texttt{M2B34Closed} assumes $a\le3$
+and \texttt{Revision.double\_band} requires $q\ge14$. Notably, our
+diagnostic check in \texttt{support/experiment.py} shows that
+removing one degree-$7$ vertex lowers the ratio below~$34$ (at most $33.689$
+and $33.882$ at $j=18$), and the pool-domination test passes at
+$k=17$ (at most $33.767$ and $33.970$); extending \texttt{M2B34Closed} to
+$a=4$ is therefore an immediate formalizable target, whereas the
+smaller-$q$ interior of the $a\in\{2,3,4\}$ box calls for stronger
+structural invariants.
+
 The benchmark comparison of Section~\ref{sec:comparison}, the
 circulant ring checks, and the independent rational checks of the
 Hub+MIS constants, hypergeometric tables, and Oliver's $11$-vertex
@@ -967,7 +1085,7 @@ Generative AI tools were used in developing the mathematical arguments,
 writing and checking Lean proofs, implementing the computations,
 reviewing references and drafting the manuscript.
 
-\begin{thebibliography}{99}
+\begin{thebibliography}{99}\setlength{\itemsep}{0.5pt}
 \bibitem{BJ}
 C. Bujt\'as and S. Jask\'o,
 \emph{Bounds on the 2-domination number},
@@ -1039,7 +1157,7 @@ Palomar Registry,
 J. Qing,
 \emph{The 2-Domination Number and the Upper Median Degree: A Proof of
 Graffiti.pc Conjecture 387},
-preprint \href{https://arxiv.org/html/2607.27246v1}{arXiv:2607.27246v1}
+preprint \href{https://arxiv.org/abs/2607.27246v1}{arXiv:2607.27246v1}
 [math.CO] (28 July 2026).
 
 \bibitem{Thesis3007}
