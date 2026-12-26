@@ -7,6 +7,15 @@ import ForestCover
 #print axioms ForestCover.two_path_obstruction
 #print axioms ForestCover.tight_five
 
+-- Closure.lean
+#print axioms ForestCover.near_equality_conjecture40
+#print axioms ForestCover.failure_gap_three
+#print axioms ForestCover.hamiltonian_path_of_k44_forest_le_five
+#print axioms ForestCover.forest_le_five
+#print axioms ForestCover.two_path_obstruction_five
+#print axioms ForestCover.tight_six
+#print axioms ForestCover.kkk_hamiltonian_of_indep_le
+
 -- Cycle.lean
 #print axioms cycle8_absorption
 

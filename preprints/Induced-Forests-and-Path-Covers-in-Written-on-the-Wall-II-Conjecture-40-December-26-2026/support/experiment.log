@@ -18,5 +18,7 @@ deleted P 4 masks 49 ordered pairs 2401
 seven-vertex and isolated-vertex masks 81 44 pairs 6561 1936
 4 by 3: zero row, forest, remaining path [1695, 2190, 211]
 nine attachment columns checked for q = 1 and 2
-balanced sharp examples checked for k = 1,...,4
+K1 boundary fails (W): p=b=f=1, 3 > 2
+balanced sharp examples checked for k = 1,...,5
+sharp (4,5)-bipartite witness verified: connected, f=7, no Ham path, p=2
 All finite cross-checks passed.

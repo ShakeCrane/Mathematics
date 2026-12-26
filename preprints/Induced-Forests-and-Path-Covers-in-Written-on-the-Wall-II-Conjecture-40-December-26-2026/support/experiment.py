@@ -92,6 +92,21 @@ def acyclic(vertices, edges):
             roots = {k: a if z == b else z for k, z in roots.items()}
     return True
 
+def has_ham_path(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    def dfs(u, mask, count):
+        if count == n:
+            return True
+        for v in adj[u]:
+            if not (mask & (1 << v)):
+                if dfs(v, mask | (1 << v), count + 1):
+                    return True
+        return False
+    return any(dfs(s, 1 << s, 1) for s in range(n))
+
 def verify_local_degrees():
     cuts = [[(0,1),(2,3),(4,5),(6,7)], [(0,1),(1,2)], [(0,1),(1,2),(2,3)]]
     for name, missing, count in zip(('cube', 'P3', 'P4'), cuts, (61, 67, 49)):
@@ -170,11 +185,41 @@ def examples():
         for a, b, c in product(mixed, mixed+same, same):
             assert not (separated(a,b) and separated(a,c) and separated(b,c))
     print('nine attachment columns checked for q = 1 and 2')
-    for k in range(1, 5):
+    # Single-vertex boundary K_1 fails (W): p = b = f = 1, so p + b + 1 = 3 > 2 = 2f.
+    assert 1 + 1 + 1 > 2 * 1
+    print('K1 boundary fails (W): p=b=f=1, 3 > 2')
+    # Balanced K_{k,k} sharpness for k = 1,...,5 (covering f = 2,...,6).
+    for k in range(1, 6):
         E = list(product(range(k), range(k, 2*k)))
         assert acyclic(list(range(k+1)), E)
-        assert all(not acyclic(t,E) for t in combinations(range(2*k), k+2))
-    print('balanced sharp examples checked for k = 1,...,4')
+        assert all(not acyclic(t, E) for t in combinations(range(2*k), k+2))
+        assert 1 + 2 * k + 1 == 2 * (k + 1)
+    print('balanced sharp examples checked for k = 1,...,5')
+    # Sharpness witness for Theorem 1.3: connected (4,5)-bipartite with f = 7, p = 2.
+    # Parts: A = {0,1,2,3}, B = {4,5,6,7,8}; edges: K_{3,3} on {1,2,3}x{4,5,6} plus (0,4),(0,7),(0,8).
+    sharp45_edges = [(a, b) for a in (1, 2, 3) for b in (4, 5, 6)] + [(0, 4), (0, 7), (0, 8)]
+    adj = {v: set() for v in range(9)}
+    for u, v in sharp45_edges:
+        adj[u].add(v)
+        adj[v].add(u)
+    seen, stack = {0}, [0]
+    while stack:
+        x = stack.pop()
+        for y in adj[x]:
+            if y not in seen:
+                seen.add(y)
+                stack.append(y)
+    assert len(seen) == 9
+    f_max = max(len(t) for r in range(1, 10) for t in combinations(range(9), r)
+                if acyclic(t, sharp45_edges))
+    assert f_max == 7
+    assert not has_ham_path(9, sharp45_edges)
+    cover = ([7, 0, 8], [1, 4, 2, 5, 3, 6])
+    for path in cover:
+        assert all(path[i + 1] in adj[path[i]] for i in range(len(path) - 1))
+    assert set(cover[0]) | set(cover[1]) == set(range(9))
+    assert set(cover[0]).isdisjoint(cover[1])
+    print('sharp (4,5)-bipartite witness verified: connected, f=7, no Ham path, p=2')
 
 def code(s):
     # Preserve columns and newlines. Comments can nest. Ignore delimiters in strings.

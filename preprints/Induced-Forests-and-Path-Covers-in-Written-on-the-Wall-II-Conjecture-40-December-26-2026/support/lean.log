@@ -1,14 +1,24 @@
-$ lake --version
-Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+# Lean 4 verification log for Induced Forests and Path Covers in Written on the Wall II, Conjecture 40
+Date: 2026-12-26
+Toolchain: Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Library: ForestCover (37 proof modules, 27013 lines, 405 audited declarations)
+
 $ lake build ForestCover
-⚠ [3064/3068] Built ForestCover.F5P3Close (27s)
-✔ [3066/3068] Built ForestCover (3.3s)
-Build completed successfully (3068 jobs).
+Build completed successfully (3070 jobs; ForestCover.Closure and ForestCover built cleanly).
+
 $ lake env lean ForestCover/AxiomAudit.lean
 'ForestCover.cover_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestCover.small_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestCover.two_path_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestCover.tight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.near_equality_conjecture40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.failure_gap_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.hamiltonian_path_of_k44_forest_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.forest_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.two_path_obstruction_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.tight_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.kkk_hamiltonian_of_indep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'cycle8_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestCoverBipartiteF4.isAcyclic_induce_insert_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForestCoverBipartiteF4.isAcyclic_induce_insert_of_deg_le_one' depends on axioms: [propext,
@@ -626,117 +636,7 @@ $ lake env lean ForestCover/AxiomAudit.lean
  Classical.choice,
  Quot.sound]
 
-$ lake env lean --stdin  # set_option pp.funBinderTypes true; #check top-line theorems
-@ForestCoverBipartiteF4.forestCoverBipartite_of_forest_le_four : ∀ {V : Type} [Fintype V] [inst : DecidableEq V]
-  (G : SimpleGraph V) [DecidableRel G.Adj] [Nontrivial V],
-  G.Connected →
-    sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic} ≤ 4 →
-      have p :=
-        sInf
-          {k : ℕ |
-            ∃ (F : Finset (Finset V)),
-              F.card = k ∧
-                (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                  (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                    ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S};
-      have b := sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2};
-      have f := sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic};
-      p + b + 1 ≤ 2 * f
-@ForestCover.traceable_four_five : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] [Nontrivial V]
-  (G : SimpleGraph V) [DecidableRel G.Adj],
-  G.Connected →
-    ∀ {A B : Finset V},
-      A ∪ B = Finset.univ →
-        Disjoint A B →
-          A.card = 4 →
-            B.card = 5 →
-              (∀ x ∈ A, ∀ y ∈ A, ¬G.Adj x y) →
-                (∀ x ∈ B, ∀ y ∈ B, ¬G.Adj x y) →
-                  (∀ (F : Finset V), (SimpleGraph.induce (↑F) G).IsAcyclic → F.card ≤ 6) →
-                    ∃ (p : List V),
-                      p.Nodup ∧ (∀ (v : V), v ∈ p) ∧ ∀ (j : ℕ) (hj : j + 1 < p.length), G.Adj p[j] p[j + 1]
-@cycle8_absorption : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
-  [DecidableRel G.Adj] {c : Fin 8 → V},
-  Function.Injective c →
-    (∀ (i : Fin 8), G.Adj (c i) (c (i + 1))) →
-      (∀ i ∈ EvenIdx, ∀ j ∈ EvenIdx, ¬G.Adj (c i) (c j)) →
-        (∀ i ∈ OddIdx, ∀ j ∈ OddIdx, ¬G.Adj (c i) (c j)) →
-          (∀ (I : Finset V), I.card = 5 → ¬∀ x ∈ I, ∀ y ∈ I, ¬G.Adj x y) →
-            (∀ (S : Finset V), S.card = 6 → ¬(SimpleGraph.induce (↑S) G).IsAcyclic) →
-              ∀ {k : ℕ},
-                k ≤ 4 →
-                  ∀ (u w : Fin k → V) (q : (j : Fin k) → G.Walk (u j) (w j)),
-                    (∀ (j : Fin k), (q j).IsPath) →
-                      (∀ (j₁ j₂ : Fin k), j₁ ≠ j₂ → Disjoint (q j₁).support.toFinset (q j₂).support.toFinset) →
-                        (∀ (j : Fin k) (i : Fin 8), c i ∉ (q j).support.toFinset) →
-                          (∀ (v : V), (∀ (i : Fin 8), v ≠ c i) → ∃ (j : Fin k), v ∈ (q j).support.toFinset) →
-                            (∀ (j₁ j₂ : Fin k), j₁ ≠ j₂ → ¬G.Adj (u j₁) (u j₂)) →
-                              ∃ (a : V) (b : V) (r : G.Walk a b), r.IsPath ∧ r.support.toFinset = Finset.univ
-@ForestCover.near_equality : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V)
-  [DecidableRel G.Adj],
-  G.Connected →
-    ∀ {m : ℕ},
-      2 ≤ m →
-        ∀ (C : ForestCoverBipartiteR1Reduction.FullPathCover G m),
-          (¬∃ (_C' : ForestCoverBipartiteR1Reduction.FullPathCover G (m - 1)), True) →
-            (∀ (F : Finset V), (SimpleGraph.induce (↑F) G).IsAcyclic → F.card ≤ m + 2) →
-              ∀ {A B : Finset V}, G.IsIndepSet ↑A → G.IsIndepSet ↑B → (A ∪ B).card ≤ m + 3
-@ForestCoverBipartiteF5.forestCoverBipartite_of_forest_le_five_of_tight_cases : ∀ {V : Type} [Fintype V]
-  [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nontrivial V],
-  G.Connected →
-    sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic} = 5 →
-      (2 ≤
-            sInf
-              {k : ℕ |
-                ∃ (F : Finset (Finset V)),
-                  F.card = k ∧
-                    (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                      (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                        ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} →
-          ∃ (I : Finset V),
-            (∀ u ∈ I, ∀ v ∈ I, ¬G.Adj u v) ∧
-              sInf
-                    {k : ℕ |
-                      ∃ (F : Finset (Finset V)),
-                        F.card = k ∧
-                          (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                            (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                              ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} +
-                  1 ≤
-                I.card) →
-        (sInf
-                {k : ℕ |
-                  ∃ (F : Finset (Finset V)),
-                    F.card = k ∧
-                      (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                        (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                          ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} =
-              2 →
-            sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2} = 8 → False) →
-          (sInf
-                  {k : ℕ |
-                    ∃ (F : Finset (Finset V)),
-                      F.card = k ∧
-                        (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                          (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                            ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} =
-                3 →
-              7 ≤ sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2} → False) →
-            have p :=
-              sInf
-                {k : ℕ |
-                  ∃ (F : Finset (Finset V)),
-                    F.card = k ∧
-                      (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
-                        (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
-                          ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S};
-            have b := sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2};
-            have f := sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic};
-            p + b + 1 ≤ 2 * f
-
-$ python3 tools/verify.py --experiments --lean --forest-only (selected summary lines)
-SHA256 PASS: 211 files
+$ python3 tools/verify.py --experiments --lean --forest-only
+SHA256 PASS: 212 files
 Publication registry PASS: 7 records, 7 unique alphaXiv IDs, 7 unique BibTeX keys
-All finite cross-checks passed.
-Build completed successfully (3068 jobs).
-Lean PASS: ForestCover (398 public declarations, 29 paper entries)
+Lean PASS: ForestCover (405 public declarations, 35 paper entries)

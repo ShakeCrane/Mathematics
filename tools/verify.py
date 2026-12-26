@@ -118,12 +118,12 @@ if args.lean:
                 raise SystemExit("Duplicate declaration " + name)
             required[name] = module.stem
     targets = re.findall(r"^#print axioms (\S+)$", audit.read_text(encoding="utf-8"), re.M)
-    if len(targets) != 398 or len(set(targets)) != len(targets) or set(targets) != required.keys():
+    if len(targets) != 405 or len(set(targets)) != len(targets) or set(targets) != required.keys():
         raise SystemExit("ForestCover audit inventory mismatch")
     tex = (paper / "build" / "source" / "main.tex").read_text(encoding="utf-8")
     rows = re.findall(r"^\\entryrow\{([^}]+)\}.*?\}\{(\w+)\}\{([^}]+)\}$", tex, re.M)
     labels = re.findall(r"\\begin\{(?:theorem|lemma|prop)\}\\label\{([^}]+)\}", tex)
-    if (len(rows) != 29 or len({r[2] for r in rows}) != len(rows)
+    if (len(rows) != 35 or len({r[2] for r in rows}) != len(rows)
             or [r[0] for r in rows] != labels
             or any(required.get(name) != stem for _, stem, name in rows)):
         raise SystemExit("ForestCover theorem-to-source table mismatch")

@@ -48,6 +48,6 @@ manuscripts:
     library: ForestCover
     file: ForestCover.lean
     audit: ForestCover/AxiomAudit.lean
-    audited_declarations: 398
-    scope: Theorems 1.1, 1.2, 4.5 and 7.3, together with all 29 numbered results in the theorem-to-Lean index (f <= 4 closure, 4+5 traceability for f <= 6, f = 5 core classifications and absorption certificates, and arbitrary-order reductions).
-    exclusions: General Conjecture 40, an unconditional single theorem for all f <= 5 without explicit exterior-cover/mask hypotheses, bibliographic comparisons and Python cross-checks.
+    audited_declarations: 405
+    scope: Unconditional f <= 5 closure (Thm. 1.1), f <= p + 2 near-equality closure (Thm. 1.2), 4+5 traceability for f <= 6 (Thm. 1.3), 4+4 spanning path (Thm. 4.6), k >= 5 / f = 6 obstructions (Props. 4.7, 4.8), unconditional K_{k,k} core absorption (Prop. 7.1), and all 35 numbered results across 37 proof modules.
+    exclusions: General Conjecture 40 (minimal remaining forest order f = 6), bibliographic comparisons, and independent Python cross-checks.

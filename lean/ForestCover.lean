@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: Apache-2.0
 import ForestCover.Base
 import ForestCover.Bounds
+import ForestCover.Closure
 import ForestCover.Cycle
 import ForestCover.F4
 import ForestCover.F5
