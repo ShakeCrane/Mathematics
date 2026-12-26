@@ -1,5 +1,6 @@
 Command: python3 experiment.py
 CPython 3.12.3 standard library, exact rational arithmetic
+=== v1 reciprocal reductions (4 | n) ===
 q   k   cap    linear test A*m <= B*n+C    max n
  4   3     3          106    9   36           32
  5   3     4          133    9   36           56
@@ -26,6 +27,46 @@ min single 2..35 0.007374164 rounded down, exceeds gap
 shared at 36 0.007301083 rounded down, exceeds gap
 two at 40 0.006508147 rounded down, exceeds gap
 Telescoping checked at 7 parameters and degrees 0..127
+=== v2 rank conventions on Oliver's 11-vertex graph ===
+n=11 m=2 a=2 gamma2=6: q_floor=d_2=1 -> bound 5 (violation); q_ceil=d_3=3 -> bound 9 (slack 3)
+=== v2 Hub+MIS+Bernoulli rational constants ===
+HubMisP16                p=0.17 D=9 K=5 s=0.00000 exact_C<=7.215089 <= 7.215100
+HubMisParam p=0.20       p=0.20 D=7 K=5 s=0.00000 exact_C<=5.368912 <= 5.368920
+HubMisParam p=0.19       p=0.19 D=7 K=5 s=0.00000 exact_C<=5.894085 <= 5.894090
+HubMisParam p=0.18       p=0.18 D=8 K=5 s=0.00000 exact_C<=6.397122 <= 6.397130
+HubMisMid p=0.24         p=0.24 D=5 K=5 s=0.00000 exact_C<=3.920418 <= 3.920420
+HubMisMid p=0.22         p=0.22 D=6 K=5 s=0.00000 exact_C<=4.561191 <= 4.561200
+HubMisMid p=0.19 slack   p=0.19 D=8 K=5 s=0.01301 exact_C<=5.818371 <= 5.818380
+HubMisSlack p=0.34       p=0.34 D=3 K=5 s=0.02800 exact_C<=1.915464 <= 1.915470
+HubMisSlack p=0.27       p=0.27 D=4 K=5 s=0.00000 exact_C<=3.142317 <= 3.142320
+HubMisSlack p=0.25       p=0.25 D=5 K=5 s=0.00460 exact_C<=3.605186 <= 3.605190
+HubMisSlack p=0.23       p=0.23 D=6 K=5 s=0.01060 exact_C<=4.182622 <= 4.182630
+HubMisSlack p=0.21       p=0.21 D=7 K=5 s=0.01720 exact_C<=4.909063 <= 4.909070
+HubMisK6 p=0.33 D=3 K=6 inf:  C<=2.039477 (claimed 2.039477) -> q=5,a=1 needs m>3804.9713 => m>=3805
+HubMisK6 p=0.33 D=3 K=6 d=15: slope=0.344276 a_coef=0.655724 C<=1.821256 (claimed 1.821260) -> q=5,a=1 needs m>42.8613 => m>=43
+=== v2 hypergeometric without-replacement checks ===
+Q3 boundary: C(20,7)=77520 sum_2g7=213928 lhs=1066648 < rhs=1085280
+Sample a=0 B=34 k=20 n=114..119 max_upper=33.911337539
+Sample a=1 B=34 k=20 n=109..114 max_upper=33.826541122
+Sample a=2 B=34 k=19 n=104..110 max_upper=33.905244001
+Sample a=3 B=34 k=19 n=99..106 max_upper=33.960936298
+Sample a=2 B=36 k=20 n=116..120 max_upper=35.730117303
+Sample a=3 B=36 k=20 n=111..116 max_upper=35.826541122
+Sample a=4 B=36 k=19 n=106..112 max_upper=35.905244001
+Saturated a=0 h=120 k=19 j=20 prefix_up=33.537866249 pool_up=33.719836074
+Saturated a=1 h=115 k=19 j=20 prefix_up=33.655015338 pool_up=33.807091027
+Saturated a=1 h=114 k=19 j=20 prefix_up=33.479153199 pool_up=33.625291183
+Saturated a=2 h=110 k=18 j=19 prefix_up=33.748552201 pool_up=33.882454015
+Saturated a=2 h=109 k=18 j=19 prefix_up=33.563748373 pool_up=33.689322296
+Saturated a=3 h=105 k=18 j=19 prefix_up=33.827318037 pool_up=33.926095760
+Saturated a=3 h=104 k=18 j=19 prefix_up=33.643942590 pool_up=33.736125892
+=== v2 failure caps (ceiling rank, no 4 | n) ===
+a=2 q=4..14 max_m: [(4, 2), (5, 3), (6, 5), (7, 7), (8, 8), (9, 8), (10, 7), (11, 6), (12, 4), (13, 3), (14, 2)]
+a=2 q=4..14 max_n: [(4, 24), (5, 44), (6, 88), (7, 148), (8, 200), (9, 232), (10, 232), (11, 224), (12, 168), (13, 140), (14, 104)] global max_n = 232
+a=3 q=4..13 max_m: [(4, 2), (5, 2), (6, 3), (7, 3), (8, 3), (9, 3), (10, 3), (11, 3), (12, 2), (13, 2)]
+a=3 q=4..13 max_n: [(4, 28), (5, 36), (6, 60), (7, 72), (8, 84), (9, 96), (10, 108), (11, 120), (12, 92), (13, 100)] global max_n = 120
+a=4 (m=2 only) q=4..13 max_n: [(4, 32), (5, 40), (6, 48), (7, 56), (8, 64), (9, 72), (10, 80), (11, 88), (12, 96), (13, 104)] global max_n = 104
+=== Regular-graph benchmark M_q (BJ16 Table 1 + Bernoulli) ===
 Degree   tabular   Bernoulli interval (outward rounding, 56 bisections)
  3      0.50000   [0.740026162, 0.740026163]
  4      0.50000   [0.655814491, 0.655814492]
@@ -61,6 +102,7 @@ q 8 sum 8.173321520 8.173321521 difference 0.173321520 0.173321521
 29      >0.30     [0.194891487, 0.194891488]
 30      >0.30     [0.190063682, 0.190063683]
 q 9 sum 8.963674573 8.963674574 difference -0.036325427 -0.036325426
+=== Circulant rings and local repair checks ===
 Ring q 4 m 12 n 96 degree range (3, 10)
 Block minima [6, 4, 4, 3, 3, 3, 3, 2] ring lower bound 20
 Local repair tests 32768
@@ -68,6 +110,7 @@ Ring q 5 m 16 n 192 degree range (3, 14)
 Ring q 6 m 20 n 320 degree range (3, 18)
 Ring q 7 m 24 n 480 degree range (3, 22)
 Ring q 8 m 28 n 672 degree range (3, 26)
+=== Sharpness rings K4 and K4,4 ===
 Sharp ring K4 copies 2 n 8 gamma2 4
 Sharp ring K4 copies 3 n 12 gamma2 6
 Sharp ring K4,4 copies 2 n 16 gamma2 8

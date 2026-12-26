@@ -38,6 +38,6 @@ manuscripts:
     library: QuartileTwoDomination
     file: QuartileTwoDomination.lean
     audit: QuartileTwoDomination/AxiomAudit.lean
-    audited_declarations: 86
-    scope: Theorems 1.1 and 1.2, including the conditional regular graph obstruction and reductions.
-    exclusions: Conjecture 389a itself, real-parameter exposition, literature comparison and finite experiments.
+    audited_declarations: 297
+    scope: Version 2.0 Theorems 1.1, 1.2, and 1.3 (35 modules): conditional regular-graph obstruction, complete q<=3 closure, divisibility-free Hub+MIS+Bernoulli couplings, K=6 d=15 finite-pivot truncation, hypergeometric m=2 bands and B=34 pool alteration, ceiling-rank end ranges and middle thresholds, and global a>=2 order cap n<=232 (with exact-rank specializations).
+    exclusions: Conjecture 389a itself (exact and ceiling variants), real-parameter exposition, literature comparison, Oliver 11-vertex external refutation, and finite Python experiments.

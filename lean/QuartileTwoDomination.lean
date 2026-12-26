@@ -1,3 +1,6 @@
 module
-public import QuartileTwoDomination.Reductions
 public import QuartileTwoDomination.Density
+public import QuartileTwoDomination.Reductions
+public import QuartileTwoDomination.Revision
+public import QuartileTwoDomination.Q16Q17Closed
+public import QuartileTwoDomination.Q3Balanced
