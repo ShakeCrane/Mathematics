@@ -15,3 +15,6 @@ lean_lib QuartileTwoDomination where
 
 @[default_target]
 lean_lib ForestCover where
+
+@[default_target]
+lean_lib RedBValuationLoad where

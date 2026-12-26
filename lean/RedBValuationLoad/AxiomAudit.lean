@@ -1,0 +1,29 @@
+import RedBValuationLoad
+
+-- Theorem 1.1: Valuation-load reductions (3 ∤ n)
+#print axioms RedBValuationLoadNoThreeReduction.prime_dvd_sq_add_self_add_one_mod_three
+#print axioms RedBValuationLoadNoThreeReduction.load_ineq_of_s2_empty
+#print axioms RedBValuationLoadNoThreeReduction.no_three_s2_mod_three
+#print axioms RedBValuationLoadNoThreeReduction.load_ineq_of_supply_bound
+#print axioms RedBValuationLoadNoThreeReduction.s2_omega_sum_le_t_valuation_sum
+#print axioms RedBValuationLoadNoThreeReduction.load_ineq_of_s2_omega_bound
+#print axioms RedBValuationLoadNoThreeReduction.load_ineq_of_s2_omega_and_excess_bound
+
+-- Theorem 1.2: Universal parameterized region reduction (t4 <= 50)
+#print axioms RedBUniversalRegionReductionV2.universal_tge6_sum_bound
+#print axioms RedBUniversalRegionReductionV2.universal_vq_bound_le50
+
+-- Theorem 1.3: Master t47 dichotomy and Euler prime congruence
+#print axioms RedBMasterDichotomyAndVqNine.master_dichotomy_of_target_failure
+#print axioms RedBMasterDichotomyAndVqNine.euler_mod_120_of_vq_nine
+
+-- Theorem 1.4: Reverse closure elimination (t4 <= 10) and exponential host-prime collapse
+#print axioms RedBT4SixToTenElimination.S5_forces_U12_and_card_ge_12
+#print axioms RedBT4SixToTenElimination.t4_le_ten_impossible_of_U5_S5
+#print axioms RedBT4SixToTenElimination.U12_S5_41_abundance_gt_two
+#print axioms RedBT4SixToTenElimination.global_impossible_of_U5_S5_no_tge6
+#print axioms RedBT4CompositeMasterCollapse.master_p0_sq_host_collapse
+#print axioms RedBT47ZeroMasterCollapse.pow_seventyone_lt_p0_and_q
+#print axioms RedBT47ZeroMasterCollapse.six_mul_pow_seventyone_lt_succ_sq
+#print axioms RedBT47ZeroMasterCollapse.two_mul_pow_seventyone_le_r_of_even_card
+#print axioms RedBT47ZeroMasterCollapse.r0_ge_fifty_million_of_card_eight

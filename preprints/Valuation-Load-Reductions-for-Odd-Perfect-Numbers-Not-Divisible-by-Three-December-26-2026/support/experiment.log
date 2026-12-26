@@ -1,0 +1,45 @@
+=== 1. Exact σ(p^a) Factorizations ===
+sigma(911^2)   = 830833 = 830833 (prime)
+sigma(2801^2)  = 7848403 = 37 * 43 * 4933
+sigma(17351^2) = 301074553 = 13 * 1063 * 21787
+sigma(21787^4) = 225325149421195721 = 41 * 491 * 67231 * 166484861
+
+=== 2. Forced {U_12, S_5 ∪ {41}} Abundance Check ===
+|U12| = 12, |S5_41| = 6
+Abundance lower bound (q=13) = 2.0333442519 > 2
+Excess above 2 = 0.0333442519
+Verified: assigning Euler prime q = 13 minimizes the abundance factor over all r in U12 with r >= 13.
+
+=== 3. Euler Prime Congruence (v_q = 9, 5 ∤ σ(q)) ===
+Allowed q mod 120 = [73, 97]
+
+=== 4. t_{4,7} = 0 Exponential Host Bound ===
+|B| = 2: r_0 >= 2 * 71^1 = 142
+|B| = 4: r_0 >= 2 * 71^2 = 10,082
+|B| = 6: r_0 >= 2 * 71^3 = 715,822
+|B| = 8: r_0 >= 2 * 71^4 = 50,823,362
+|B| = 10: r_0 >= 2 * 71^5 = 3,608,458,702
+
+=== 5. Universal Region Bound Summary (t_4 <= 50) ===
+t_4 = 10: max v_q =  1, allowed v_q = [1], max t_{>=6} = 1
+t_4 = 20: max v_q =  5, allowed v_q = [1, 5], max t_{>=6} = 3
+t_4 = 30: max v_q =  9, allowed v_q = [1, 5, 9], max t_{>=6} = 5
+t_4 = 39: max v_q =  9, allowed v_q = [1, 5, 9], max t_{>=6} = 7
+t_4 = 40: max v_q = 13, allowed v_q = [1, 5, 9, 13], max t_{>=6} = 7
+t_4 = 50: max v_q = 13, allowed v_q = [1, 5, 9, 13], max t_{>=6} = 9
+
+=== 6. Comparison of Ω(N) Lower Bounds for 3 ∤ N ===
+Zelinsky (2017/2018)    : 8/3*ω + (-7/3)  | slope gap = 0.083333 | strictly exceeds at ω > -4.00
+Zelinsky (2018)         : 302/113*ω + (-286/113)  | slope gap = 0.077434 | strictly exceeds at ω > -6.86
+Clayton-Hansen (2023)   : 51/19*ω + (-46/19)  | slope gap = 0.065789 | strictly exceeds at ω > -6.40
+
+Value table for ω ∈ {12, 20, 30, 50, 100, 136}:
+  ω  | Zelinsky (20 | Zelinsky (20 | Clayton-Hans | Target (this
+  12 |           30 |           30 |           30 |           31
+  20 |           51 |           51 |           52 |           53
+  30 |           78 |           78 |           79 |           81
+  50 |          131 |          132 |          132 |          136
+ 100 |          265 |          265 |          266 |          273
+ 136 |          361 |          361 |          363 |          372
+
+ALL CHECKS PASSED.

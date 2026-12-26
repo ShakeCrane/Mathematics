@@ -1,0 +1,74 @@
+=== lake build RedBValuationLoad ===
+⚠ [18248/18266] Replayed RedBValuationLoad.UniversalRegionReduction
+warning: RedBValuationLoad/UniversalRegionReduction.lean:14:5: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18252/18266] Replayed RedBValuationLoad.ValuationLoadReduction
+warning: RedBValuationLoad/ValuationLoadReduction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18253/18266] Ran RedBValuationLoad.ValuationLoadReduction:irArts
+warning: RedBValuationLoad/ValuationLoadReduction.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18266] Replayed RedBValuationLoad.MasterDichotomy
+warning: RedBValuationLoad/MasterDichotomy.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18255/18266] Ran RedBValuationLoad.MasterDichotomy:irArts
+warning: RedBValuationLoad/MasterDichotomy.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18266] Replayed RedBValuationLoad.T4CompositeMasterCollapse
+warning: RedBValuationLoad/T4CompositeMasterCollapse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18257/18266] Ran RedBValuationLoad.T4CompositeMasterCollapse:irArts
+warning: RedBValuationLoad/T4CompositeMasterCollapse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18258/18266] Replayed RedBValuationLoad.T47ZeroMasterCollapse
+warning: RedBValuationLoad/T47ZeroMasterCollapse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18259/18266] Ran RedBValuationLoad.T47ZeroMasterCollapse:irArts
+warning: RedBValuationLoad/T47ZeroMasterCollapse.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18260/18266] Replayed RedBValuationLoad.ExtremalMasterTheorem
+warning: RedBValuationLoad/ExtremalMasterTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18261/18266] Ran RedBValuationLoad.ExtremalMasterTheorem:irArts
+warning: RedBValuationLoad/ExtremalMasterTheorem.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18262/18266] Built RedBValuationLoad.T4SixToTenElimination (62s)
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18263/18266] Ran RedBValuationLoad.T4SixToTenElimination:irArts
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Data.Finset.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: RedBValuationLoad/T4SixToTenElimination.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18264/18266] Built RedBValuationLoad (5.6s)
+Build completed successfully (18266 jobs).
+EXIT_BUILD=0
+
+=== lake env lean RedBValuationLoad/AxiomAudit.lean ===
+'RedBValuationLoadNoThreeReduction.prime_dvd_sq_add_self_add_one_mod_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBValuationLoadNoThreeReduction.load_ineq_of_s2_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBValuationLoadNoThreeReduction.no_three_s2_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBValuationLoadNoThreeReduction.load_ineq_of_supply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBValuationLoadNoThreeReduction.s2_omega_sum_le_t_valuation_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBValuationLoadNoThreeReduction.load_ineq_of_s2_omega_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBValuationLoadNoThreeReduction.load_ineq_of_s2_omega_and_excess_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBUniversalRegionReductionV2.universal_tge6_sum_bound' depends on axioms: [propext, Quot.sound]
+'RedBUniversalRegionReductionV2.universal_vq_bound_le50' depends on axioms: [propext, Quot.sound]
+'RedBMasterDichotomyAndVqNine.master_dichotomy_of_target_failure' depends on axioms: [propext, Quot.sound]
+'RedBMasterDichotomyAndVqNine.euler_mod_120_of_vq_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT4SixToTenElimination.S5_forces_U12_and_card_ge_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT4SixToTenElimination.t4_le_ten_impossible_of_U5_S5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT4SixToTenElimination.U12_S5_41_abundance_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT4SixToTenElimination.global_impossible_of_U5_S5_no_tge6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBT4CompositeMasterCollapse.master_p0_sq_host_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT47ZeroMasterCollapse.pow_seventyone_lt_p0_and_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT47ZeroMasterCollapse.six_mul_pow_seventyone_lt_succ_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RedBT47ZeroMasterCollapse.two_mul_pow_seventyone_le_r_of_even_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RedBT47ZeroMasterCollapse.r0_ge_fifty_million_of_card_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_AUDIT=0
