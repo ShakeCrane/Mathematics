@@ -1,0 +1,22 @@
+python3 experiment.py / Python 3.12.3
+error modules 2 lines 3028 public 33
+gb-pass modules 123 lines 56587 public 572
+other modules 28 lines 21733 public 336
+unmatched modules 5 lines 4747 public 28
+unresolved-axiom-name modules 6 lines 1822 public 19
+all public names printed 115 modules 50899 lines 463 declarations
+C8 masks D,Q,H,R,V 36 85 37 8 129
+minimum guaranteed slots 1 pairs 16641
+minimum guaranteed slots 2 pairs 10965
+minimum guaranteed slots 3 pairs 4773
+cube pairs 7225 three-position test passed
+cube masks surviving all five-sets 61
+P3 masks surviving all five-sets 67
+P4 masks surviving all five-sets 49
+deleted P 3 masks 62 ordered pairs 3844
+deleted P 4 masks 49 ordered pairs 2401
+seven-vertex and isolated-vertex masks 81 44 pairs 6561 1936
+4 by 3: zero row, forest, remaining path [1695, 2190, 211]
+nine attachment columns checked for q = 1 and 2
+balanced sharp examples checked for k = 1,...,4
+All finite cross-checks passed.

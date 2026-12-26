@@ -12,3 +12,6 @@ lean_lib PureKleeneFrege where
 
 @[default_target]
 lean_lib QuartileTwoDomination where
+
+@[default_target]
+lean_lib ForestCover where

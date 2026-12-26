@@ -35,7 +35,7 @@ cd ..
 python tools/verify.py --lean
 ```
 
-The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy, PureKleeneFrege and QuartileTwoDomination. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
+The checker compiles each auxiliary Lean file independently and checks its printed axiom declarations. It also checks CriticalScaleSquareEnergy, PureKleeneFrege, QuartileTwoDomination and ForestCover. To check Family 006 alone, run `python3 support/experiment.py --lean` from its manuscript directory. The five-paper goldbach-proof-society release branch is a separate snapshot and is not part of this main-branch build; its Lean declarations and verification records are linked from [PUBLICATIONS.md](PUBLICATIONS.md). A clean remote installation has not been tested.
 
 ## PDF sources
 
@@ -52,3 +52,14 @@ The [two-domination verification record](../preprints/Quartile-Bounds-for-Two-Do
 ```
 
 The [submission guide](../submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs/submission-guide.md) describes the arXiv-specific byline. Both archived PDFs are the repository edition. The TeX archive contains the human-author edition and keeps the AI disclosure. The seven public alphaXiv records are unchanged.
+
+## Family 008
+
+The [verification record](../preprints/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026/support/verification.md) describes the source inventory, axiom checks and finite tests. Run these commands from the repository root.
+
+```sh
+python3 tools/verify.py --experiments --lean --forest-only
+(cd submission/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40 && sha256sum -c SHA256SUMS)
+```
+
+The [guide](../submission/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40/submission-guide.md) documents the byline change in the arXiv source archive. The repository PDF and the PDF copy in the submission folder use the same author line.

@@ -12,7 +12,10 @@ p = argparse.ArgumentParser()
 p.add_argument("--git", action="store_true", help="check committed HEAD blobs")
 p.add_argument("--experiments", action="store_true")
 p.add_argument("--lean", action="store_true")
+p.add_argument("--forest-only", action="store_true", help="limit requested reproductions to Family 008")
 args = p.parse_args()
+if args.forest_only and not (args.lean or args.experiments):
+    p.error("--forest-only requires --lean or --experiments")
 
 def blob(name):
     return subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + name], cwd=ROOT)
@@ -34,9 +37,11 @@ subprocess.run(publication_check, cwd=ROOT, check=True)
 
 if args.experiments:
     for f in sorted((ROOT / "preprints").glob("*/support/*.py")):
+        if args.forest_only and not f.parents[1].name.startswith("Induced-Forests-and-Path-Covers-"):
+            continue
         print("Experiment:", f.relative_to(ROOT), flush=True)
         subprocess.run([sys.executable, str(f)], cwd=f.parent, check=True, timeout=180)
-if args.lean:
+if args.lean and not args.forest_only:
     expected = {"Cutoff-for-": 3, "Exact-Fourier-": 5, "Sharp-Localization-": 18, "Sharp-Window-": 17, "Two-Point-": 22}
     for f in sorted((ROOT / "lean" / "auxiliary").glob("*/*.lean")):
         n = next(n for prefix, n in expected.items() if f.parent.name.startswith(prefix))
@@ -95,3 +100,44 @@ if args.lean:
         if deps and set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
             raise SystemExit("Unexpected axioms for " + name)
     print(f"Lean PASS: QuartileTwoDomination ({len(seen)} public lemmas and theorems)", flush=True)
+
+if args.lean:
+    import runpy
+
+    lib = ROOT / "lean" / "ForestCover"
+    audit = lib / "AxiomAudit.lean"
+    paper, = (ROOT / "preprints").glob("Induced-Forests-and-Path-Covers-*")
+    scan = runpy.run_path(str(paper / "support" / "experiment.py"))
+    required = {}
+    for module in [lib.with_suffix(".lean"), *sorted(lib.glob("*.lean"))]:
+        src = scan["code"](module.read_text(encoding="utf-8"))
+        if re.search(r"\b(sorry|admit|sorryAx|native_decide|axiom|opaque|unsafe)\b", src):
+            raise SystemExit("Forbidden proof shortcut in " + module.name)
+        for name in scan["names"](src):
+            if name in required:
+                raise SystemExit("Duplicate declaration " + name)
+            required[name] = module.stem
+    targets = re.findall(r"^#print axioms (\S+)$", audit.read_text(encoding="utf-8"), re.M)
+    if len(targets) != 398 or len(set(targets)) != len(targets) or set(targets) != required.keys():
+        raise SystemExit("ForestCover audit inventory mismatch")
+    tex = (paper / "build" / "source" / "main.tex").read_text(encoding="utf-8")
+    rows = re.findall(r"^\\entryrow\{([^}]+)\}.*?\}\{(\w+)\}\{([^}]+)\}$", tex, re.M)
+    labels = re.findall(r"\\begin\{(?:theorem|lemma|prop)\}\\label\{([^}]+)\}", tex)
+    if (len(rows) != 29 or len({r[2] for r in rows}) != len(rows)
+            or [r[0] for r in rows] != labels
+            or any(required.get(name) != stem for _, stem, name in rows)):
+        raise SystemExit("ForestCover theorem-to-source table mismatch")
+    subprocess.run(["lake", "build", "ForestCover"], cwd=lib.parent, check=True)
+    result = subprocess.run(["lake", "env", "lean", "ForestCover/AxiomAudit.lean"],
+                            cwd=lib.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, encoding="utf-8", timeout=300)
+    print(result.stdout, end="")
+    result.check_returncode()
+    seen = re.findall(r"^'([^ \n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+                      result.stdout, re.M)
+    if len(seen) != len(required) or {name for name, _ in seen} != required.keys():
+        raise SystemExit("Missing ForestCover audit output")
+    for name, deps in seen:
+        if deps and set(map(str.strip, deps.split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
+            raise SystemExit("Unexpected axioms for " + name)
+    print(f"Lean PASS: ForestCover ({len(seen)} public declarations, {len(rows)} paper entries)", flush=True)

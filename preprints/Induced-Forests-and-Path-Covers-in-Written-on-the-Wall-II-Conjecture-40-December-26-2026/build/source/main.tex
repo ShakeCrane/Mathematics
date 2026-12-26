@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=28mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{184866}
+\definecolor{ochre}{HTML}{A54A20}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Induced Forests and Path Covers in Written on the Wall II, Conjecture 40},pdfauthor={Shaoxun Fang and AI Assistant}}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\decl}[1]{{\ttfamily\detokenize{#1}}}
+\begin{document}
+\begin{center}
+{\fontsize{20}{24}\selectfont Induced Forests and Path Covers in Written on the Wall II, Conjecture 40\par}
+\vspace{12pt}
+{\fontsize{15}{18}\selectfont Shaoxun Fang and AI Assistant\par}
+\vspace{3pt}
+{\fontsize{13}{16}\selectfont Westlake University\par}
+\vspace{2pt}
+{\fontsize{11}{14}\selectfont \href{mailto:fangshaoxun@westlake.edu.cn}{\color{black}fangshaoxun@westlake.edu.cn}\par}
+\vspace{9pt}
+{\small 26 December 2026\par}
+\end{center}
+
+\begin{quotation}\small\noindent\textsc{Abstract.}\enspace
+Let $f$ and $b$ be the largest orders of induced forests and induced bipartite
+subgraphs of a connected graph, and let $p$ be its path cover number.
+We prove $p+b+1\le 2f$ for $f\le4$ on graphs of order at least two.
+The critical step inserts exterior paths into a six-vertex bipartite subgraph.
+At $f=5$ we classify the seven- and eight-vertex cores and give exact
+certificates for absorbing exterior paths. We also prove that every connected
+bipartite graph with parts of sizes four and five and $f\le6$ has a spanning
+path. For arbitrary order we obtain a restriction on common neighbourhoods
+and a normal form when $p=f-2$. The Lean formalization at five consists
+of a conditional reduction and separate structural theorems.
+The general conjecture remains open.
+\end{quotation}
+
+\section{Introduction and related work}
+A path cover partitions the vertex set into paths. A single vertex is allowed,
+and a path may have chords. Write $p=p(G)$ for the fewest paths in such a
+cover. Write $f=f(G)$, $b=b(G)$ and $\alpha=\alpha(G)$ for the largest
+orders of an induced forest, an induced bipartite graph and an independent set,
+respectively. We consider finite simple graphs. Unless specified otherwise
+$G$ is connected and has at least two vertices.
+
+Conjecture 40 in DeLaVi\~na's \emph{Written on the Wall II}~\cite{DV}
+asks whether
+\begin{equation}\tag{W}\label{W}
+              p+b+1\le 2f .
+\end{equation}
+This is equivalent to $f\ge\lceil(p+b+1)/2\rceil$. The order restriction
+in the Formal Conjectures statement~\cite{FC} matters. On one vertex
+$p=b=f=1$. We use the vertex-disjoint path convention also in the translation
+to finite sets of walk supports in Appendix~\ref{audit}.
+
+\subsection*{What is already known}
+DeLaVi\~na's comment of 6 March 2004 treats $p=1$.
+Chen~\cite{Chen} formalized the star-forest bound $b+2\le2f$ and cases
+including traceable graphs, trees, unicyclic graphs, bipartite graphs with
+parts of orders $s\le t$ and $p\le t-s+1$, and all complete bipartite
+graphs. Palomar indexes the collection under both 05C45 and 11C08.
+Formal Conjectures and the Thesis listing distinguish the solved variants
+from the general question~\cite{FC,Thesis}. We use these results as background.
+
+Ozols~\cite{Ozols} puts $\ell=n-p$, $\tau=n-f$, $o=n-b$ and rewrites
+\eqref{W} as $\ell+o\ge2\tau+1$. He gives a conditional bipartite reduction
+and reports exhaustive verification through order eleven. In particular,
+the inequality on a graph of order nine lies inside that computation.
+The conclusion that a spanning path exists is stronger. When
+$b=9$ and $f=6$, \eqref{W} permits $p=2$.
+
+\subsection*{Results and scope}
+Our approach fixes $f$ and leaves $n$ unrestricted. At $f=4$ only the
+case $p=2$, $b=6$ resists the initial bounds. A spanning path through
+the six core vertices can be chosen with prescribed ends. Two exterior paths
+can use its ends and a third can use an internal edge.
+
+\begin{theorem}\label{four}
+Every connected graph of order at least two with $f\le4$ satisfies \eqref{W}.
+\end{theorem}
+
+For $f=5$ the corresponding core has seven or eight vertices.
+Sections~\ref{eight} and~\ref{seven} give the classification, the local
+absorption theorems and their finite certificates. We state the input to
+each certificate explicitly. Section~\ref{nine} proves a second
+unconditional result.
+
+\begin{theorem}\label{nine-main}
+Let $G$ be connected and bipartite with a bipartition of sizes $4$ and $5$.
+If $f\le6$, then $G$ has a Hamiltonian path.
+\end{theorem}
+
+The cut in Theorem~\ref{nine-main} may have missing edges. We reserve
+$K_{s,t}$ for a complete bipartite graph. Section~\ref{bands} treats
+arbitrary parameters, including induced complete bipartite subgraphs
+in a larger graph. There are equality examples at every forest order
+$k+1$ with $k\ge1$. In $K_{k,k}$ an alternating path spans the graph,
+$b=2k$ and $f=k+1$, since two vertices in each part already give a cycle.
+This familiar family shows why the additive constant in \eqref{W}
+cannot be increased.
+
+\section{Endpoint and forest bounds}
+We call a specified induced bipartite subgraph a \emph{core} and vertices
+outside it \emph{exterior}. We use $P_j$ and $C_j$ for the path and cycle
+on $j$ vertices. Deletion of a path from a complete bipartite graph always
+means deletion of its edges, with all vertices retained.
+
+\begin{lemma}\label{starts}
+Every induced subgraph on a vertex set $X$ has a cover by at most
+$\alpha(G[X])$ paths with pairwise nonadjacent initial vertices.
+\end{lemma}
+\begin{proof}
+Take a minimum cover and orient its paths arbitrarily. An edge between
+ends of distinct paths joins them after reversing one or both. Thus
+all the chosen starts form an independent set. This proves the undirected
+case of the Gallai--Milgram bound~\cite{GM}, including $X=\varnothing$.
+\end{proof}
+
+\begin{lemma}\label{gap}
+If $p\ge2$, there is an independent set of size at least $p+1$.
+\end{lemma}
+\begin{proof}
+If the two distinct ends of a nonsingleton path in a minimum cover are
+nonadjacent, take both and one end from every other path.
+Otherwise every path can be traversed starting at any prescribed vertex.
+This is immediate for one or two vertices, and for a longer path its
+end edge closes a cycle. Connectedness supplies an edge between two paths.
+Traversing one up to this edge and the other from it reduces the cover.
+\end{proof}
+
+An independent set with one extra vertex induces a star and isolated
+vertices. In our connected nontrivial graph an independent set is proper.
+Consequently $\alpha+1\le f$ and $b\le 2\alpha\le 2f-2$.
+There is a useful two-vertex version. If $x,y$ are nonadjacent outside an
+independent set $I$, then $I\cup\{x,y\}$ induces a forest precisely when
+$x,y$ have at most one common neighbour in $I$. Any cycle must alternate
+between $I$ and the two added vertices.
+
+\begin{prop}\label{small}
+If $b\le f+1$, then \eqref{W} holds, in particular when $b\le f$.
+\end{prop}
+\begin{proof}
+For $p=1$ use $b+2\le2f$. Otherwise Lemma~\ref{gap} gives
+$p+2\le f$, whence $p+b+1\le(f-2)+(f+1)+1$.
+\end{proof}
+
+\begin{prop}\label{three}
+If $f\le3$, then \eqref{W} holds.
+\end{prop}
+\begin{proof}
+The bound $p+2\le f$ excludes $p\ge2$. Apply the star-forest bound.
+\end{proof}
+
+\begin{lemma}\label{pair}
+Let $A,B$ be disjoint independent sets. If $f\le |B|+1$, then for
+every $S\subseteq A$ of size at least two,
+\[
+   \bigl|\{y\in B:|N(y)\cap S|\ge2\}\bigr|\ge |S|.
+\]
+\end{lemma}
+\begin{proof}
+Write $D$ for the displayed set of vertices. If $D$ is empty, $B\cup S$
+induces a forest. Otherwise keep one vertex of $D$ and delete the others
+from $B\cup S$. Every remaining vertex of $B$ except possibly one has
+degree at most one. A bipartite cycle would use two vertices of $B$ of
+degree at least two. The resulting forest has order $|B|+|S|-|D|+1$.
+\end{proof}
+
+\section{A six-vertex core}
+\begin{lemma}\label{sixham}
+Suppose $f\le4$ and $A,B$ are disjoint independent triples. Then $G$
+has a spanning path.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{pair}, each pair in one part has two common neighbours
+in the other. Hence there is at most one missing edge in the cut.
+Indeed the union of the missing neighbourhoods of any two rows has
+size at most one, and the same holds for columns. Between any fixed
+$a\in A$ and $b\in B$ there are four candidate alternating paths in
+$K_{3,3}$, obtained by permuting the two internal vertices of each
+colour independently. No edge occurs in all four. One candidate
+therefore survives.
+
+An exterior vertex $x$ meets both parts since $\alpha\le3$. If it
+has only one neighbour in $A$, it sees all of $B$. Otherwise a missed
+$b\in B$ gives a forest on $A\cup\{x,b\}$ by the two-vertex test.
+Interchanging parts shows that $x$ has at least four neighbours in the core.
+
+Use Lemma~\ref{starts} to cover the exterior by at most three paths.
+If there are two or more, assign one to the left and one to the right.
+Choose a neighbour in $A$ of an end of the first, and a neighbour in $B$
+of an end of the second. Use these as the prescribed ends of the core path.
+For just one exterior path use only the left end. For a third path with
+ends $u,v$, write the core path as $z_1\ldots z_6$. At least three indices
+$i\in\{1,\ldots,5\}$ satisfy $uz_i\in E(G)$ and at least three satisfy
+$vz_{i+1}\in E(G)$. They overlap. Replace $z_i z_{i+1}$ by the third path
+and its two joining edges, then append the reserved paths.
+This works also for $u=v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+By Proposition~\ref{three} we can assume $f=4$. A failure would have
+$2\le p\le f-2=2$, and hence $b=6$. Both colour classes have size three.
+Lemma~\ref{sixham} gives $p=1$, a contradiction.
+\end{proof}
+
+\begin{prop}\label{two}
+Every failure with $p=2$ has $b=2k$ and $f=k+1$ for some $k\ge4$.
+\end{prop}
+\begin{proof}
+The two inequalities $b+2\le2f<b+3$ force equality on the left.
+Theorem~\ref{four} gives $f\ge5$. In particular, odd $b$ is impossible
+and the cutoff $k\ge3$ from Proposition~\ref{three} improves by one.
+\end{proof}
+
+Every maximum bipartite subgraph in this obstruction has parts of size
+$k$ since each has at most $f-1$ vertices. Lemma~\ref{pair} applies on
+both sides. No minimality by order is needed.
+
+\section{Eight vertices at forest order five}\label{eight}
+\begin{prop}\label{tight}
+If $f=5$ and \eqref{W} fails, then
+\[
+                    (p,b)\in\{(2,8),(3,7),(3,8)\}.
+\]
+\end{prop}
+\begin{proof}
+We have $2\le p\le3$, $b\le8$ and $p+b\ge10$.
+\end{proof}
+
+Thus the target for an eight-vertex core is a spanning path. For seven
+vertices it suffices to find two paths. In both cases $\alpha\le4$.
+We first describe the eight-vertex structure, then prove an absorption
+result which uses only an alternating cycle in it.
+
+\begin{lemma}\label{class8}
+Suppose $f\le5$ and $A,B$ are disjoint independent sets of four
+vertices each. The missing cross edges form a matching, a $P_3$ or a
+$P_4$, ignoring isolated vertices.
+\end{lemma}
+\begin{proof}
+Draw the missing edges as a bipartite graph $D$. By Lemma~\ref{pair}
+the neighbourhoods in $D$ of any two vertices on one side together
+have size at most two. In particular $\Delta(D)\le2$. If some vertex
+has two neighbours, all edges end in those two columns. If a column
+also has degree two, the same argument confines the edges to two rows.
+Four missing edges in this rectangle would leave a six-vertex forest
+on the two rows, the two columns, one further row and one further
+column. Indeed the last two vertices are the centres of a double star
+that contains every possible edge. This excludes $C_4$ in $D$.
+\end{proof}
+
+\begin{lemma}\label{cyclecore}
+A core as in Lemma~\ref{class8} has a Hamiltonian cycle.
+\end{lemma}
+\begin{proof}
+Extend any missing matching to a perfect matching. Its complement
+is the cube $Q_3$. Indexing the two parts by $a_i,b_i$ so that
+$a_ib_i$ is omitted, use $a_0 b_1 a_2 b_3 a_1 b_0 a_3 b_2 a_0$.
+In the other cases label the two parts by even and odd digits, with
+missing edges $01,12$ and possibly $23$. Use the cycle
+\begin{equation}\label{c8}
+                  0\,3\,4\,1\,6\,5\,2\,7\,0 .
+\end{equation}
+\end{proof}
+
+\subsection*{Assigning paths to edges}
+Fix a cyclic order $c_0,\ldots,c_7$ with independent parity classes.
+Subscripts are taken modulo eight. Write $U(x)=\{i:xc_i\in E(G)\}$.
+A path with exterior ends $u,w$ can replace the edge at $i$ in either
+orientation exactly for the indices
+\[
+ E(U,W)=\{i:(i\in U,\ i+1\in W)\ \text{or}\ (i\in W,\ i+1\in U)\},
+ \qquad U=U(u),\quad W=U(w).
+\]
+For disjoint exterior paths assigned distinct indices, perform all
+replacements in cyclic order. They give a cycle on the enlarged set.
+Deleting an edge gives a path. The formal construction opens the
+cycle directly, so even the chosen opening edge can carry a path.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \i in {0,...,7}{
+  \coordinate (z\i) at ({112.5-45*\i}:1.45);
+}
+\draw[ink] (z1)--(z2)--(z3)--(z4)--(z5)--(z6)--(z7)--(z0);
+\draw[gray,dashed] (z0)--(z1);
+\draw[ochre] (z0)--(-.95,2.02)--(0,2.26)--(.95,2.02)--(z1);
+\foreach \i in {0,2,4,6}{\fill[ink] (z\i) circle (2.5pt);}
+\foreach \i in {1,3,5,7}{\draw[ink,fill=white] (z\i) circle (2.5pt);}
+\foreach \x/\y in {-.95/2.02,0/2.26,.95/2.02}{\fill[ochre] (\x,\y) circle (2.2pt);}
+\node[above left,ochre] at (-.95,2.02) {$u$};
+\node[above right,ochre] at (.95,2.02) {$w$};
+\node[below] at (z0) {$c_i$};
+\node[below] at (z1) {$c_{i+1}$};
+\node[align=left,text width=6.9cm,anchor=west] at (2.1,.42)
+  {An exterior path replaces one cycle edge.\\[4pt]
+   The joining edges use opposite ends of the deleted edge.
+   Consecutive replacements can share a core vertex.};
+\end{tikzpicture}
+\end{center}
+
+Write $(a,b')$ for the numbers of even and odd indices in a set.
+Use the following classes, closed under exchange of parity.
+\begin{center}
+\begin{tabular}{clrc}
+\toprule
+Class & Condition & Size & Lower bound on $|E(U,W)|$\\
+\midrule
+$\VV$ & $a,b'\ge1$, sum $\ge4$, a $1$ forces a $4$ &129&1\\
+$\DD$ & $(2,2)$ &36&1\\
+$\QQ$ & $a,b'\ge2$, sum $\ge5$ &85&2\\
+$\HH$ & $a,b'\ge2$, sum $\ge6$ &37&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $U$ belongs to the indicated class and $W\in\VV$.
+Under $f\le5$, every exterior vertex $x$ satisfies $U(x)\in\VV$. It meets both parts by
+$\alpha\le4$. If one intersection is a singleton, a missed vertex on the
+other side gives a forbidden six-vertex forest by the two-vertex test.
+
+\begin{lemma}\label{d22}
+Suppose $f\le5$. If $u,v$ are distinct nonadjacent exterior vertices with $U(u)\in\DD$ and $U(v)\in\VV$,
+then $U(u)\subseteq U(v)$ and $U(v)\in\HH$.
+\end{lemma}
+\begin{proof}
+Each part contains at least two common neighbours by the two-vertex test.
+This gives containment. If $v$ has fewer than six neighbours altogether,
+some part contains two common neighbours and two common misses. The
+other part has a common miss. Take $u,v$, one of the common neighbours
+in the first part and the three misses. In the induced graph $u,v$ are
+leaves and the remaining four vertices form a subgraph of a star.
+\end{proof}
+
+\subsection*{The finite check}
+For a set $J$ of edge indices and $\mathcal F\subseteq\VV$ put
+\[
+ L_{\mathcal F}(J)=\{U\in\mathcal F:\exists W\in\VV,\ E(U,W)\subseteq J\}.
+\]
+The following rules supplement the last column of the table.
+\begin{enumerate}
+\item If $|J|=2$, $L_{\QQ}(J)$ has at most one member. Any such member
+misses two indices of the same parity.
+\item If $|J|=3$, $L_{\HH}(J)$ has at most one member. Any such member
+misses one index of each parity.
+\item If $|J|=3$, the members of $L_{\QQ}(J)$ either miss a common
+index or there are distinct $i,j$ such that any two members $U,U'$
+with $i\in U$ and $j\in U'$ have at most one common index in some
+parity class. This test includes $U=U'$.
+\end{enumerate}
+Here and below, a finite check can be reproduced by representing a set $U$
+by $\sum_{i\in U}2^i$. For clarity we give the entire enumeration for the
+three rules. It suffices to check the largest possible second mask
+\[
+ M(U,J)=\{j:(j-1\in U\Rightarrow j-1\in J)
+                 \ \text{and}\ (j+1\in U\Rightarrow j\in J)\}.
+\]
+Indeed $E(U,W)\subseteq J$ is equivalent to $W\subseteq M(U,J)$
+and $\VV$ is upward closed. For each of the $\binom82+\binom83=84$
+sets $J$, retain precisely the $U$ with $M(U,J)\in\VV$ in the indicated
+class. For the last test, if their union is full, try the 28 pairs
+$i<j$ and reject a pair if some retained $U,U'$ containing $i,j$ respectively
+have at least two common indices of each parity. In every such test a pair
+survives. The lower bounds follow by counting the eight Boolean edge tests
+for each ordered pair of masks. Appendix~\ref{audit} gives the individual
+Lean declarations for these finite statements.
+
+\begin{theorem}\label{cycle}
+Suppose there is no independent five-set or induced six-vertex forest.
+Let $c$ be an eight-cycle with independent parity classes. Given a
+cover of its exterior by at most four paths with pairwise nonadjacent
+starts, $G$ has a Hamiltonian path.
+\end{theorem}
+\begin{proof}
+Denote the initial and terminal masks by $U_j,W_j$. Any two starts share
+at least two neighbours of each parity. We check Hall's condition~\cite{Hall}
+for the sets $E(U_j,W_j)$.
+
+If some $U_0$ lies in $\DD$, Lemma~\ref{d22} puts every other start in
+$\HH$ and makes its mask contain $U_0$. The table settles subfamilies
+of size at most three. A failure at four confines all choices to a
+three-set. The second rule gives the other three starts a common missed
+index, also missed by $U_0$. This gives an independent five-set.
+
+Otherwise a single path is immediate. For two or more paths the common
+neighbour property puts all starts in $\QQ$. Each path has at least two
+choices. Three paths confined to two indices would give three independent
+starts missing the same two vertices of one part, by the first rule.
+Four paths confined to three indices cannot miss a common vertex.
+Apply the third rule. Since their masks cover every vertex, starts
+seeing $i$ and $j$ exist. They are distinct since a single mask in $\QQ$
+would violate the rule with itself. Their common neighbourhood contradicts
+the two-vertex test. Hall's theorem now gives the required replacements.
+\end{proof}
+
+\subsection*{Certificates for individual cores}
+The uniform argument permits sparse exterior neighbourhoods such as
+$(1,4)$. For comparison, the following more specialized certificates use
+the extra information in a labelled core. Each assumes a disjoint cover
+of the exterior by at most four paths with independent starts.
+For the cube use any alternating eight-cycle. For the two deleted paths
+use the labels of \eqref{c8}. Here masks use the vertex labels, and
+edge indices use their positions in the cycle.
+
+For $Q_3$, $K_{4,4}-P_3$ and $K_{4,4}-P_4$, the bound $f\le5$
+forces at least five neighbours in the core. Here is a short independent
+check of this step. Try each of the 256 masks. For each choice of five
+core vertices, add the vertex with that mask and discard the mask if
+successive edge insertions never join vertices already connected.
+There remain $61,67,49$ masks, respectively, all of size at least five.
+For the cube all 61 belong to $\QQ$. In the deleted-$P_3$ case the
+specialized certificate assumes the two separate degree bounds
+as well. Theorem~\ref{cycle} also covers masks of type $(1,4)$.
+
+\begin{prop}\label{cube}
+If $\alpha\le4$ and every exterior mask lies in $\QQ$ on an alternating
+eight-cycle with independent parity classes, the paths can be absorbed
+into a spanning path.
+\end{prop}
+\begin{proof}
+When both masks lie in $\QQ$, every pair has at least two choices.
+For a fixed three-set $J$, the initial masks with $E(U,W)\subseteq J$
+and $U,W\in\QQ$ miss a common index. To check this last assertion,
+retain $U\in\QQ$ with $M(U,J)\in\QQ$ and take their union for each
+of the 56 choices of $J$. None gives all eight indices. The two-index
+test above excludes failure for three paths. The common miss excludes
+failure for four. This uses only independence, even without a forest bound.
+\end{proof}
+
+\begin{prop}\label{p3}
+Suppose $\alpha\le4$, $f\le5$ and the core is $K_{4,4}-P_3$ with
+missing edges $01,12$. If all exterior masks are in $\QQ$, there is
+a spanning path.
+\end{prop}
+\begin{proof}
+Write $m_i$ for bit $i$. Discard masks satisfying at least one of
+\[
+ m_1+m_4+m_6\le1,\qquad
+ m_1=1,\quad m_0m_2=0,\quad m_3+m_5+m_7=1
+\]
+where the three conditions on the right are simultaneous. In the first
+case use the exterior vertex and $0,1,2,4,6$. The core edges there are
+$14,16$, and the extra vertex cannot close a cycle. In the second
+case choose a missed $z\in\{0,2\}$ and take $z,1,3,5,7$. The core
+is a star and an isolated vertex. Again adding the exterior vertex
+gives a forest. Of the 85 masks, 62 remain. Check the $62^2$ ordered
+pairs against \eqref{c8}. Each has at least two choices. Pairs confined
+to any fixed two positions have the same initial mask, missing two
+vertices in one part. For any fixed three positions the initial masks
+miss a common vertex. The proof of Proposition~\ref{cube} applies.
+\end{proof}
+
+\begin{prop}\label{p4}
+Suppose $\alpha\le4$, $f\le5$ and the core is $K_{4,4}-P_4$ with
+missing edges $01,12,23$. If all exterior vertices have at least five
+neighbours in the core, there is a spanning path.
+\end{prop}
+\begin{proof}
+Reject a mask if adjoining it to one of the following five-sets yields
+a forest. Each string below lists one set.
+\[
+        01246,\quad 12357,\quad 01234,\quad 01235,\quad 01236,\quad 01237 .
+\]
+There are 49 surviving masks. For each ordered pair compute the eight
+choices in \eqref{c8}. There are at least two. Confinement to a fixed
+two-set again forces a common mask with two same-part misses.
+For a three-set either the starts have a common miss or their masks
+all belong to $\{103,110,117,234\}$. None of these four sees both
+$4$ and $7$. In this exception the four independent starts together
+with $4,7$ induce a subgraph of a double star, contradicting $f\le5$.
+This finishes the Hall check.
+\end{proof}
+
+\section{Seven vertices and one unused path}\label{seven}
+\begin{lemma}\label{class7}
+In an induced bipartite graph with parts $A,B$ of sizes four and
+three, respectively, there is a spanning path, an induced six-vertex
+forest, or an isolated vertex in $A$.
+\end{lemma}
+\begin{proof}
+Here is a short reproducible case split. Index $A$ by $0,\ldots,3$
+and $B$ by $4,5,6$. For $0\le m<2^{12}$ include $i(4+j)$ if bit
+$3i+j$ of $m$ is set. Skip a matrix with a zero row. For each of the
+seven vertex deletions, mark the matrix if the remaining edges can
+be added one by one without joining two vertices already in the same
+component. For every unmarked matrix, loop over the $4!\,3!$ pairs
+of permutations $a,b'$ of the two parts and check the six incidences
+\[
+     a_i b'_i,\ b'_i a_{i+1}\qquad(0\le i<3).
+\]
+The three stages account for 1695 zero-row matrices, 2190 further
+matrices with a forest and 211 remaining matrices, all with a successful pair. This is the small finite
+test reproduced in the supporting script. The Lean proof instead splits
+on the pattern of missing edges and constructs the paths or forests.
+\end{proof}
+
+If $b=7$ and $f=5$, both parts are at most four, so the split is $4+3$
+and the forest alternative is excluded. If $a_0$ is isolated in the core,
+deleting it leaves a $3+3$ graph of forest order at most four. The
+six-vertex argument gives a spanning path of that graph. This case includes
+$K_{4,3}-K_{1,3}(a_0)$ and allows a further missing edge.
+
+\subsection*{Positions on a path}
+An ordered core path on $h$ vertices offers $h+1$ positions. Its internal
+positions correspond to the edges, with the same orientation test as on a
+cycle. Its two end positions require either end of the exterior path to
+see the corresponding end vertex. Distinct positions permit simultaneous
+insertion, even when two consecutive positions are used.
+
+\begin{prop}\label{sevenpath}
+Suppose $\alpha\le4$, $f\le5$ and a $4+3$ core has the spanning path
+$0\,4\,1\,5\,2\,6\,3$, with $A=\{0,1,2,3\}$. Suppose every exterior vertex
+meets both parts and a vertex with just one neighbour in $A$ sees all
+of $B$. Given a cover of the exterior by at most four paths with
+independent starts, $p\le2$.
+\end{prop}
+\begin{proof}
+The allowed seven-bit masks have positive counts $a,b'$ in the two parts
+and $a\ge2$ or $b'=3$. There are $11\cdot7+4=81$. For each ordered
+pair form the eight positions described above. The following three
+checks suffice. Every pair has a position. For each of the eight single
+positions, the start masks of pairs confined to it miss two common
+vertices of one part. For each of the 28 two-position sets, the start
+masks of pairs confined to it either miss a common vertex or none
+contains both 1 and 2. These checks are obtained by retaining a pair
+when the bitwise intersection of its position mask and the tested
+set equals its position mask.
+
+Thus three paths cannot be confined to a single position, by independence.
+If four are confined to two positions, a common miss is again impossible.
+In the remaining case the four starts together with $1,2$ induce a forest,
+since each start sees at most one of these two vertices. This contradicts
+$f\le5$. Each nonempty subfamily therefore has at least its size minus
+one positions. Add a dummy position available to every path and apply
+Hall's theorem. Leave the path assigned to the dummy, if any, separate.
+\end{proof}
+
+For a maximum seven-vertex core the mask hypotheses follow directly.
+A vertex missing a part could be added to that part. A vertex meeting
+$A$ just once and missing $b_0\in B$ gives a six-vertex forest with
+$A$ and $b_0$.
+
+\begin{prop}\label{isol}
+Let the core vertices other than $0$ form the path $1\,4\,2\,5\,3\,6$
+(possibly with chords). Suppose each vertex outside the seven has at
+least four neighbours on this path. If the complement of the six path
+vertices has a cover by at most four paths, then $p\le2$.
+\end{prop}
+\begin{proof}
+Reserve the path containing $0$. Each remaining exterior path has at
+least three positions. Indeed the bit at $0$ is irrelevant and there
+are $2\sum_{i=4}^6\binom6i=44$ masks. Checking each ordered pair on
+the two ends and five consecutive edges gives the stated lower bound.
+Greedily insert the at most three remaining paths in distinct positions.
+\end{proof}
+
+In the isolated case, set $A'=A\setminus\{0\}$. A vertex outside the
+seven must meet $B$ and $A'$, since $B\cup\{0\}$ is independent and the
+core is maximum. If it has just one neighbour in $A'$ and misses some
+vertex of $B$, use the two-vertex test on $A'$, then adjoin $0$ as
+a vertex of degree at most one. This is a six-vertex forest. Exchanging
+$A'$ and $B$ gives the four-neighbour condition. Lemma~\ref{starts}
+supplies the exterior covers in both cases.
+
+These arguments explain the scope of the reduction at five. The formal
+inputs at seven distinguish a cover outside seven from a cover outside
+six. At eight the uniform theorem uses an alternating cycle, and the
+labelled certificates have their own neighbourhood hypotheses.
+We keep these interfaces visible. The library has no single theorem
+asserting \eqref{W} unconditionally for $f\le5$.
+
+\section{The bipartite case with parts of sizes four and five}\label{nine}
+Write $A=\{a_1,\ldots,a_4\}$ and $B=\{b_0,\ldots,b_4\}$, with both
+sets independent. In the proof of Theorem~\ref{nine-main} they partition
+the graph. In particular every vertex has a neighbour across the cut.
+
+\begin{lemma}\label{proper}
+Let $|A|=k$, $f\le k+2$ and $T\subsetneq B$. If $N_A(T)$ is nonempty,
+then $|N_A(T)|\ge |T|$.
+\end{lemma}
+\begin{proof}
+Keep $A\setminus N_A(T)$, one vertex $a\in N_A(T)$, all of $T$ and
+one vertex $b\in B\setminus T$. Every edge of this graph is incident
+to $a$ or $b$. It is a subgraph of a double star with possible centre
+edge $ab$, hence a forest. Its order is $k-|N_A(T)|+|T|+2$.
+\end{proof}
+
+\begin{lemma}\label{repair}
+Suppose both sides have minimum degree at least two across the $4+5$
+cut and there is a matching saturating $A$. Some such matching leaves
+a second matching saturating $A$ after its edges are deleted.
+\end{lemma}
+\begin{proof}
+Label the matching $a_i b_i$ for $1\le i\le4$. In the residual graph
+every row has a neighbour and every column has a neighbour. Only a pair
+or a triple of rows can violate Hall's condition.
+
+If two rows $a_1,a_2$ have a single residual neighbour $z$, each had
+just two neighbours originally. When $z=b_0$, switch $a_1$ to $b_0$.
+The residual choices for $a_1,\ldots,a_4$ now include, respectively,
+$b_1,b_0,b_4,b_3$. Indeed $b_3,b_4$ each had to meet both of the last
+two rows. Otherwise we may take $z=b_3$. Both $b_0$ and $b_4$ meet
+both last rows. Switch $a_1$ to $b_3$ and $a_3$ to $b_0$. Use the
+residual choices $b_1,b_3,b_4,b_0$.
+
+If no pair fails but the first three rows fail, their residual
+neighbourhood has size two. It contains $b_0,b_4$, since each has at
+least two original neighbours. Relabel the first three so $a_1$ sees
+$b_0$, and switch $a_1$ to $b_0$. Use $b_1$ at $a_1$ and $b_2$ at
+$a_4$. The latter edge exists because $b_2$ originally met at least two
+rows and no row in the triple other than $a_2$ could meet it.
+The unchanged residual rows $a_2,a_3$ can use $b_0,b_4$ by the pair
+condition. This covers every failure.
+\end{proof}
+
+\begin{lemma}\label{mincase}
+Under the hypotheses of Lemma~\ref{repair}, if every triple of $B$ has
+at least three neighbours in $A$, there is a path spanning the cut.
+\end{lemma}
+\begin{proof}
+Take two edge-disjoint matchings as above. Their union has degree two
+on $A$ and degree at most two on $B$. If they omit distinct vertices,
+there is a path between those vertices and all other components are
+cycles. The possibilities are $P_9$, $P_3+C_6$ and $P_5+C_4$.
+In $P_3+C_6$ an end of the path has a neighbour on the cycle.
+Open the cycle there and join. In $P_5+C_4$ the same works unless
+both ends meet only the two $A$-vertices on the path. Each then meets
+both. The middle $B$-vertex must see the cycle by the triple condition.
+It can be made an end since the two former ends see both $A$-vertices.
+
+If the omitted vertex is the same $b_0$, we have $C_8$ or $C_4+C_4$
+besides $b_0$. Open $C_8$ at a neighbour of $b_0$. In the two-cycle
+case join through $b_0$ if it sees both cycles. Otherwise it sees
+both $A$-vertices of one cycle. Apply the triple condition to $b_0$ and
+the two $B$-vertices of that cycle. One of the latter sees the other
+cycle. Traverse the first four-cycle from a neighbour of $b_0$ to that
+vertex and cross to the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nine-main}]
+Every vertex of $A$ has at least two neighbours by Lemma~\ref{pair}
+applied to it and another row. If $b_0\in B$ is a leaf, removing it
+leaves forest order at most five, since it can be added to every forest.
+Lemma~\ref{cyclecore} supplies an eight-cycle. Open it at the neighbour
+of $b_0$ and prepend $b_0$. Otherwise both sides have minimum degree
+at least two. By Lemma~\ref{proper}, after deleting any column Hall's
+condition holds from the remaining columns to the rows. Invert the
+resulting perfect matching. The same lemma gives the triple condition,
+so Lemma~\ref{mincase} applies.
+\end{proof}
+
+\section{Reductions for arbitrary order}\label{bands}
+\subsection*{An induced complete bipartite subgraph}
+\begin{prop}\label{kk}
+Suppose $\alpha\le k$ and $G$ contains an induced $K_{k,k}$, $k\ge1$.
+Given an exterior path cover whose starts are independent and whose ends
+are independent, $G$ has a spanning path.
+\end{prop}
+\begin{proof}
+For a set $X$ of starts, $X\cup(A\setminus N_A(X))$ is independent.
+Thus $|N_A(X)|\ge |X|$. Hall's theorem assigns distinct neighbours in
+$A$ to the starts. Do the same independently in $B$ for the ends.
+Extend each path by its assigned pair and pair the unused vertices of
+$A$ with those of $B$. All resulting paths run from $A$ to $B$, so
+arbitrary consecutive ones can be joined. A minimum exterior cover
+satisfies the two independence conditions by the argument of
+Lemma~\ref{starts}.
+\end{proof}
+The exterior may have arbitrary order. This observation separates the
+induced-core question from the known case where $G$ itself is complete
+bipartite.
+
+\subsection*{One nonsingleton path}
+Write $m=p\ge2$. For the next two results we only need an $m$-path
+cover and the nonexistence of an $(m-1)$-path cover. A shorter cover
+could be split to give one of size $m-1$.
+
+\begin{lemma}\label{one}
+If $f\le m+2$, some minimum cover has just one nonsingleton path.
+\end{lemma}
+\begin{proof}
+The ends of a minimum cover, counted once for a singleton, induce a
+matching and isolated vertices. If $r$ paths are nonsingletons,
+$m+r\le f$ and $r\ge1$. Suppose $r=2$. Adding any internal vertex to
+the $m+2$ ends must make a cycle. Thus it sees both ends of a path
+whose ends are adjacent. If both paths have adjacent ends then every
+part can be traversed from any vertex, contradicting connectedness
+and minimality as in Lemma~\ref{gap}.
+
+Consequently just one of the two paths, say $Q$, has adjacent ends.
+Each internal vertex of the other path $P$ sees both ends of $Q$.
+Two successive internal vertices would allow $Q$ to be inserted between
+them, so $P=u y w$. Attach $Q$ at $y$ to $u y$ and leave $w$ alone.
+This has the required form.
+\end{proof}
+
+\begin{theorem}\label{near}
+If $m\ge2$ and $f\le m+2$, the union of any two independent sets has
+size at most $m+3$.
+\end{theorem}
+\begin{proof}
+Choose the cover in Lemma~\ref{one}. Write $S$ for its $m-1$
+singletons and $P=u x_1\cdots x_{L-1}w$ for its long path. The set
+$E=S\cup\{u,w\}$ is independent, since an edge $uw$ would make $P$
+traversable from any vertex. We may assume $L\ge4$, since otherwise
+the whole graph has at most $m+3$ vertices.
+
+Every two consecutive internal vertices have a common neighbour in $E$.
+Indeed adding both to $E$ gives $m+3$ vertices and a cycle, and the two
+added vertices are adjacent. A cycle then needs a common neighbour.
+That neighbour cannot be a singleton, which could be inserted. Thus
+each consecutive internal pair is seen by $u$ or by $w$.
+
+Call index $i$ marked if some singleton sees $x_i$. There is a mark by
+connectedness. At a mark, $u$ misses $x_{i+1}$ and $w$ misses $x_{i-1}$
+whenever these are internal. For example, if $u$ saw $x_{i+1}$, traverse
+from the singleton to $x_i$, back to $u$, then forward from $x_{i+1}$.
+The reverse argument handles $w$. If $a<b$ are consecutive marks,
+$w$ must therefore see $x_a,x_{a+1}$ and $u$ must see $x_{b-1},x_b$.
+This rules out $b-a=1,2$. For a larger gap, $S$ together with
+$u,w,x_{a+1},x_{b-1}$ induces a forest. The singletons are isolated and
+the other four vertices induce a subgraph of a path, since $uw$,
+$ux_{a+1}$ and $wx_{b-1}$ are absent. This is impossible.
+The unique mark must be first or last, by the same four-vertex argument
+using its two neighbours if it were internal to the index interval.
+
+Reverse $P$ if necessary so that $1$ is marked. Now $u$ misses $x_2$
+and $w$ sees $x_1,x_2$. If $w$ missed $x_j$ for $3\le j<L$, the same
+forest argument would apply with $x_2,x_j$. If $u$ saw any $x_j$ in this range,
+a singleton $s$ seeing $x_1$ could be absorbed along
+\[
+           s x_1\cdots x_{j-1} w x_{L-1}\cdots x_j u .
+\]
+Thus the independent $m$-set $S\cup\{u\}$ is anticomplete to
+$K=\{x_2,\ldots,x_{L-1},w\}$. Every triple in $K$ is a triangle,
+since a forest triple would increase the forest order to $m+3$.
+A bipartite subgraph uses at most two vertices of $K$, at most $m$
+of $S\cup\{u\}$ and possibly $x_1$.
+\end{proof}
+
+For $f=m+2$ this yields $b\le f+1$, as required in \eqref{W}.
+In particular, when $m=3$ and $f=5$, we get $b\le6$. This gives a
+second way to exclude the two $p=3$ entries of Proposition~\ref{tight}.
+The seven-vertex argument also produces the two paths directly.
+
+\subsection*{A local calculation when the gap is three}
+For clarity the letter $r$ in this paragraph denotes the allowance
+in $f\le m+r$. In the one-path reduction above, $r=1$ in the endpoint count
+$m+r$ meant one nonsingleton path. To avoid confusion we now write $k$
+for the number of nonsingleton paths. If $r=3$, $k=1$ and a bipartite
+set has size at least $m+6$, at least seven of its vertices lie on
+the path. One colour occurs on the path at least four times.
+
+We record a more local obstruction, with all its attachment hypotheses.
+In the ten-vertex path case $|P|=2r+d+1$ with $d=3$, label positions
+$0,\ldots,9$. For a singleton its \emph{contacts} are its neighbours
+among the path positions. Say two contact sets are separated if every
+cross pair of indices differs by at least two. Call a singleton mixed
+if it meets both of two specified lists $I,J$. A further singleton
+must meet one list at two distinct positions. Let $q$ count the designated mixed singletons. We use the following nine ordered list pairs, with one digit per position.
+\[
+\begin{array}{c|ccccccccc}
+       &1&2&3&4&5&6&7&8&9\\ \hline
+ I&1357&2468&357&357&1357&2468&257&257&1357\\
+ J&2468&357&2468&1468&468&157&1468&1368&268
+\end{array}
+\]
+
+\begin{prop}\label{q2}
+For each listed pair, if two mixed singletons have separated contacts,
+there is no further singleton of the specified type separated from both.
+\end{prop}
+\begin{proof}
+Choose one contact in each list for each mixed singleton. For each
+$(a,b),(c,e)\in I\times J$ with cross distances at least two,
+delete the chosen positions and their immediate neighbours from both
+lists. In each of the nine columns the remainder of either list has
+size at most one. This test takes at most $4^4$ choices per column.
+\end{proof}
+
+\begin{prop}\label{q1}
+For one mixed singleton, there cannot be two further singletons of the
+specified type if all three contact sets are pairwise separated.
+\end{prop}
+\begin{proof}
+For each $(a,b)\in I\times J$ delete both closed position
+neighbourhoods. Choose two distinct remaining positions from either one
+of the lists. After deleting their closed neighbourhoods, neither list
+contains a pair. These are exactly the nine Boolean tests for $q=1$.
+\end{proof}
+
+\begin{lemma}\label{sevenforest}
+If $I'$ is independent of size at least five and two nonadjacent
+distinct vertices outside $I'$ have disjoint neighbourhoods in $I'$,
+there is an induced forest of order at least seven.
+\end{lemma}
+\begin{proof}
+Use $I'$ and the two vertices in the two-vertex test.
+\end{proof}
+
+For instance, in the $q=2$ configuration assume all other singletons
+would satisfy the further-contact condition, all contacts are separated,
+and nine vertices of the ten-vertex path belong to a bipartite set.
+Then $m=3$ by Proposition~\ref{q2}, and one colour on the path
+provides $I'$ in Lemma~\ref{sevenforest}. This contradicts $f\le m+3$.
+The listed configurations are essential to these local tests. We make
+no exhaustion claim for the whole $r=3$ range.
+
+\section{Further questions}
+The two-path obstruction would disappear if every extremal balanced core
+of order $2k$ with $f=k+1$ forced traceability of its ambient graph.
+The pair condition in Lemma~\ref{pair} controls how often a set can be
+joined by vertices of the opposite part. The remaining difficulty is
+to order the joins along one path while retaining positions for exterior
+paths. Even a Hamiltonian cycle of the core alone does not specify these
+positions. The distinction between the two requirements is the reason
+for keeping the exterior hypotheses in the certificate statements.
+
+\appendix
+\section{Formal statements and reproducibility}\label{audit}
+\small
+The proofs use Lean 4.36.0 and Mathlib \decl{fc4f59e5}. In \decl{Bounds.lean},
+$p$ minimizes the size of a partition into supports of simple walks,
+while $f,b$ maximize the sizes of induced acyclic and 2-colourable graphs.
+A spanning path is a simple walk with full support or a list of all vertices
+without repetition and with consecutive entries adjacent. A cover by
+at most two paths uses disjoint supports. We use integer arithmetic
+for \eqref{W} and do not import the open conjecture.
+
+Each entry gives the file in \decl{lean/ForestCover/} and the full declaration.
+The forest alternative in Lemmas~\ref{class8} and~\ref{class7} is explicit.
+Lemma~\ref{d22} takes the two-vertex test as input.
+For Propositions~\ref{q2} and~\ref{q1} the nine Boolean tests have prefixes
+\decl{check_d3q2_} and \decl{check_d3q1_}.
+
+In \decl{F5.lean}, the lemma
+\decl{forestCoverBipartite_of_forest_le_five_of_tight_cases}
+requires the independence bound and exclusions at $(2,8)$ and $(3,\ge7)$.
+Proposition~\ref{tight} does not assume these exclusions.
+
+\newcommand{\entryrow}[4]{\ref{#1}& #2 & \decl{#3.lean}\\[-1pt]
+&\multicolumn{2}{l}{\scriptsize\decl{#4}}\\[2pt]}
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\quad}l@{\extracolsep{\fill}}r@{}}
+\toprule
+No. & Mathematical statement & Lean source \\
+\midrule
+\entryrow{four}{$f\le4$ implies \eqref{W}}{F4}{ForestCoverBipartiteF4.forestCoverBipartite_of_forest_le_four}
+\entryrow{nine-main}{Spanning path for the $4+5$ partition}{FourFive}{ForestCover.traceable_four_five}
+\entryrow{starts}{Exterior cover with independent starts}{F5Ext}{ForestCoverBipartiteF5Ext.exists_indep_pathCover_of_indep_le}
+\entryrow{gap}{An independent set of size $\ge p+1$}{F4}{ForestCoverBipartiteF4.pathCover_add_one_le_indep_of_connected}
+\entryrow{small}{The range $b\le f+1$}{Bounds}{ForestCover.small_excess}
+\entryrow{three}{$f\le3$ implies \eqref{W}}{Reduction}{ForestCoverBipartiteReduction.forestCoverBipartite_of_forest_le_three}
+\entryrow{pair}{At least $|S|$ vertices see two in $S$}{StrongPairHall}{ForestCoverBipartiteStrongPairHall.bipartite_f_le_B_add_one_strong_pair_hall}
+\entryrow{sixham}{Spanning path from a $3+3$ core}{F4}{ForestCoverBipartiteF4.hamiltonian_path_of_k3_forest_le_four}
+\entryrow{two}{$p=2$ obstruction with $k\ge4$}{Bounds}{ForestCover.two_path_obstruction}
+\entryrow{tight}{Three possible pairs at five}{Bounds}{ForestCover.tight_five}
+\entryrow{class8}{Missing matching or deleted path}{F5Closure}{ForestCoverBipartiteF5Closure.k44_no_six_forest_dichotomy}
+\entryrow{cyclecore}{Spanning cycle in the $4+4$ core}{K44F5HamCycle}{ForestCoverBipartiteK44F5HamCycle.k44_f_le_five_has_ham_cycle}
+\entryrow{d22}{A $(2,2)$ mask forces containment}{F5K44Close}{ForestCoverBipartiteF5K44Close.k44_d22_pair_ge6}
+\entryrow{cycle}{Eight-cycle absorption}{Cycle}{cycle8_absorption}
+\entryrow{cube}{Absorption with $\QQ$ masks}{F5B8}{q3_hamiltonian_path_of_ext_cover}
+\entryrow{p3}{Deleted $P_3$ certificate}{F5P3Close}{F5P3Close.ForestCoverBipartiteF5P3Ham.p3_hamiltonian_path_of_ext_cover}
+\entryrow{p4}{Deleted $P_4$ certificate}{F5P4Close}{F5P4Close.ForestCoverBipartiteF5P4Ham.p4_hamiltonian_path_of_ext_cover}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\clearpage
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\quad}l@{\extracolsep{\fill}}r@{}}
+\toprule
+No. & Mathematical statement & Lean source \\
+\midrule
+\entryrow{class7}{Path, forest or isolated row}{F5K43}{ForestCoverBipartiteF5K43.k43_ham_or_six_forest}
+\entryrow{sevenpath}{Seven-vertex path gives $p\le2$}{F5B7Close}{ForestCoverBipartiteF5B7Close.k43_ham_p_le_two_of_ext_cover}
+\entryrow{isol}{Reserve the path through $0$}{F5B7Close}{ForestCoverBipartiteF5B7Close.k43_k13a_p_le_two_of_ext_cover}
+\entryrow{proper}{Hall inequality on proper subsets}{UnbalStrongHall}{ForestCoverBipartiteUnbalStrongHall.unbal_f_le_k_add_two_proper_hall_B_to_A}
+\entryrow{repair}{A matching with a Hall complement}{K45HamFinal}{ForestCoverBipartiteK45Close.k45_exists_matching_with_hall_complement}
+\entryrow{mincase}{Minimum degree two and matching}{K45HamFinal}{ForestCoverBipartiteK45HamFinal.k45_ham_path_of_min_deg_two_and_matching}
+\entryrow{kk}{Complete core with exterior paths}{KkkPath}{ForestCoverBipartiteKkkPath.kkk_indep_ends_hamiltonian}
+\entryrow{one}{One nonsingleton path suffices}{R1Reduction}{ForestCoverBipartiteR1Reduction.exists_min_cover_one_long}
+\entryrow{near}{Two independent sets cover at most $m+3$}{R1Close}{ForestCover.near_equality}
+\entryrow{q2}{Two mixed contacts exclude a third}{K1D3Q2}{ForestCoverBipartiteK1D3Q2.r3_k1_d3_q2_no_extra_singleton}
+\entryrow{q1}{One mixed contact allows at most one more}{K1D3Q1}{ForestCoverBipartiteK1D3Q1.r3_k1_d3_q1_s_sum_le_one}
+\entryrow{sevenforest}{Forest on at least seven vertices}{K1D3Q2}{ForestCoverBipartiteK1D3Q2.r3_k1_d3_q2_forest_seven}
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The finite rules on $C_8$ are in \decl{F5K44Hall.lean} and
+\decl{F5K44HallClose.lean}. The latter proves the three finite rules in order.
+\begin{center}\small
+\decl{q3_p2_unique_same_parity_misses}\\
+\decl{ge6_edge3_unique_opp_parity_misses}\\
+\decl{q3_hall4_dichotomy}\end{center}
+The three degree bounds in \decl{F5.lean} have names beginning with
+\decl{ext_deg_ge_five_of_} and ending in \decl{q3}, \decl{p3} or \decl{p4}.
+At seven both proofs use the position tests of \decl{F5B7.lean}.
+The accompanying Python script repeats small finite checks independently.
+It is outside the Lean proof chain. The audit prints the axiom dependencies
+of every public theorem and lemma. Only \decl{propext},
+\decl{Classical.choice} and \decl{Quot.sound} are allowed.
+
+\subsection*{Availability and disclosure}
+The proof files accompany this manuscript in the \href{https://github.com/ShakeCrane/Mathematics}{Mathematics} project. The manuscript and documentation
+are licensed under CC BY 4.0 and the accompanying code and Lean proofs
+under Apache 2.0. AI assistance was used in formal proof development,
+mathematical exposition, bibliographic checks and preparation of the
+reproducibility materials. This is an unreviewed preprint.
+
+\begin{thebibliography}{9}
+\bibitem{Chen} Y. Chen, \emph{Formalized Results on Written on the Wall II,
+Erd\H{o}s Problems 561 and 719, Tree Hitting-Time Asymmetry, and OEIS
+A217785 in Lean 4}, 2026.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016&version=1}{Palomar 2026-12-04-000016, v1},
+\href{https://github.com/yingchen066/lhd-extremal-graphs-lean/tree/c5d87a43eda6eb11c58d9d5e4d247fdc3149e5eb}{archived source revision}.
+\bibitem{DV} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of
+Graffiti.pc}, University of Houston--Downtown, Conjecture 40, announced
+5 March 2004, \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=23}{2026 compilation, p.~23}.
+\bibitem{FC} The Formal Conjectures Authors, \emph{Written on the Wall II,
+Conjecture 40}, Google DeepMind, 2025--2026.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean}{\decl{WrittenOnTheWallII.GraphConjecture40.conjecture40}}.
+\bibitem{GM} T. Gallai and A. N. Milgram, \emph{Verallgemeinerung eines
+graphentheoretischen Satzes von R\'edei}, Acta Sci. Math. (Szeged)
+\textbf{21} (1960), \href{https://acta.bibl.u-szeged.hu/29471/}{181--186}.
+\bibitem{Hall} P. Hall, \emph{On representatives of subsets}, J. London
+Math. Soc. \textbf{10} (1935), \href{https://doi.org/10.1112/jlms/s1-10.37.26}{26--30}.
+\bibitem{Ozols} C. Ozols, \emph{The Graffiti.pc conjecture
+$f(G)\ge\lceil(p(G)+b(G)+1)/2\rceil$: an equivalent deficiency form,
+finite reductions, and computational verification}, August 2026,
+\href{https://github.com/cozuya/wowii-conjecture-40/blob/main/paper/paper.tex}{version 2}.
+\href{https://doi.org/10.5281/zenodo.21778700}{Version 1 archive}.
+\bibitem{Thesis} Thesis, \emph{Written on the Wall II, Conjecture 40},
+\href{https://thsis.org/problems/written-on-the-wall-ii-graph-conjecture40}{problem and variant index},
+accessed 26 December 2026.
+\end{thebibliography}
+\end{document}

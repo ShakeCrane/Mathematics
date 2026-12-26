@@ -1,5 +1,5 @@
 schema: 1
-top_line_formalized: 3
+top_line_formalized: 4
 manuscripts:
   - manuscript: Exact-Fourier-Extremizers-of-Periodic-Doubling-Orbits-December-4-2026
     family: '001'
@@ -41,3 +41,13 @@ manuscripts:
     audited_declarations: 86
     scope: Theorems 1.1 and 1.2, including the conditional regular graph obstruction and reductions.
     exclusions: Conjecture 389a itself, real-parameter exposition, literature comparison and finite experiments.
+  - manuscript: Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026
+    family: '008'
+    status: TOP_LINE_COMPLETE
+    top_line_formalized: true
+    library: ForestCover
+    file: ForestCover.lean
+    audit: ForestCover/AxiomAudit.lean
+    audited_declarations: 398
+    scope: Theorems 1.1, 1.2, 4.5 and 7.3, together with all 29 numbered results in the theorem-to-Lean index (f <= 4 closure, 4+5 traceability for f <= 6, f = 5 core classifications and absorption certificates, and arbitrary-order reductions).
+    exclusions: General Conjecture 40, an unconditional single theorem for all f <= 5 without explicit exterior-cover/mask hypotheses, bibliographic comparisons and Python cross-checks.

@@ -1,0 +1,742 @@
+$ lake --version
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+$ lake build ForestCover
+⚠ [3064/3068] Built ForestCover.F5P3Close (27s)
+✔ [3066/3068] Built ForestCover (3.3s)
+Build completed successfully (3068 jobs).
+$ lake env lean ForestCover/AxiomAudit.lean
+'ForestCover.cover_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.small_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.two_path_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.tight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cycle8_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.isAcyclic_induce_insert_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.isAcyclic_induce_insert_of_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF4.indep_le_three_of_connected_forest_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF4.path_append_cons_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.exists_pathCover_of_indep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.reroot_path_ending_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.pathCover_add_one_le_indep_of_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF4.isAcyclic_induce_insert_two_of_common_nbr_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF4.exterior_deg_ge_four_of_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.k3_hamiltonian_path_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.pigeonhole_insert_into_six_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.indep_add_one_le_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.bipartite_add_two_le_two_mul_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF4.hamiltonian_path_of_k3_forest_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF4.forestCoverBipartite_of_forest_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.isAcyclic_induce_insert_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.indep_add_one_le_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.indep_le_four_of_connected_forest_le_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.bipartite_add_two_le_two_mul_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.bipartite_parts_of_forest_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.bipartite_eq_eight_parts_four_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.bipartite_eq_seven_parts_four_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.path_append_cons_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.pigeonhole_insert_into_eight_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.forestCoverBipartite_of_forest_le_five_of_tight_cases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.isAcyclic_induce_pair_of_indep_of_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.bip_four_four_min_deg_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_has_neighbor_both_parts_of_k44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_A_le_one_forces_all_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_ge_four_and_two_two_of_k44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.isAcyclic_induce_pair_of_indep_of_inter_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_A_eq_two_no_miss_to_non_nb_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.isAcyclic_induce_insert_of_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5.no_q3_case1_in_forest_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_ge_five_of_q3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.no_p3_sub1_in_forest_le_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_ge_five_of_p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.ext_deg_ge_five_of_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.mk_eight_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.q3_hamiltonian_path_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.q3_hamiltonian_path_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5.q3_absorb_ext_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7.k43_slots_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7.k13a_slots_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7.k43_hall1_common_two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7.k43_hall2_miss_or_double_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.edgeGadget_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.leftEndGadget_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.rightEndGadget_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.edgeGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.leftEndGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.rightEndGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.chain_edgeGadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.chain_rightEndGadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.splice_seven_path_gadgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.splice_six_path_gadgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.exists_inj_greedy_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.exists_inj_deficiency_one_le_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5B7Close.isAcyclic_double_star_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.mask7_lt' depends on axioms: [propext, Quot.sound]
+'ForestCoverBipartiteF5B7Close.hasBit7_mask7_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.hasBit8_k43SlotMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.hasBit8_mask8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.card_filter_fin8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.card_filter_fin7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.pop8_mask8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.maskSub_of_subset_fin8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.k43_ham_p_le_two_of_ext_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B7Close.k43_k13a_p_le_two_of_ext_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5B8.path_append_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.singleton_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.edgeGadget_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.edgeGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.chain_edgeGadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.splice_seven_edge_gadgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5B8.splice_eight_cycle_to_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_inj_of_hall_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3Valid_card_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3Valid_misses_two_same_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3_good_edges_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3_card_le_three_forces_five_and_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3_hall3_common_two_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3_hall4_common_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'q3_hamiltonian_path_of_ext_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.mk_eight_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.p4_hamiltonian_path_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.q3_ham_05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.k44_3p2_ham_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.q3_ham_path_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.k44_3p2_ham_path_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.exists_ne_pair_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.absorb_disjoint_path_at_endpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5Closure.has_neighbor_in_indep_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Closure.no_isolated_in_B_of_alpha_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5Closure.q3_absorb_path_with_cycle_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5Closure.p4_absorb_path_with_cycle_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5Closure.k44_no_six_forest_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Ext.isPath_reverse_toFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Ext.path_merge_of_adj_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5Ext.exists_indep_pathCover_of_indep_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K43.k43_minus_c4_six_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.mk_seven_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_3p2_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_p4_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_p3b_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.mk_six_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_k13a_six_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_minus_k13b_six_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_three_matching_six_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K43.k43_ham_or_six_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44All.k44_ext_valid0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Close.isAcyclic_insert_deg_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Close.isAcyclic_star_plus_two_leaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44Close.k44_d22_pair_ge6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.card_eq_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.valid0_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.subset_of_inter_card_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.exists_inj_of_hall_le_four_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44Hall.valid0_good_edges_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.q3_good_edges_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Hall.ge6_good_edges_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.subset_maxW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.valid0_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.valid0_maxW_of_edgeSet_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.mem_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.card_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_subset_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.edgeSet_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_inter_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_inter_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.valid0_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.q3Valid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.ge6Valid_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_parity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.shift_opp_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.bit_maskOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.maskOf_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.popE_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.popO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.valid0B_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.q3ValidB_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.ge6ValidB_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.maskOf_maxW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.maxWOK_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.maskOf_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.q3_p2_unique_same_parity_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.ge6_edge3_unique_opp_parity_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44HallClose.q3_hall4_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Ham.k44_hall_matching_of_ext_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44NoF6.isAcyclic_indep_union_two_nonadj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44NoF6.isAcyclic_indep_union_two_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44NoF6.isAcyclic_pair_common_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Valid.k44_ext_hit_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteF5K44Valid.isAcyclic_indep_plus_leaf_and_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteF5K44Valid.isAcyclic_indep_plus_two_deg2_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.c8_is_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.c8_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.c8_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_valid_has_min' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_min_distinct_good_ge_four' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_min_superset_good_ge_four' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_diag_ge_two' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_diag_two_same_part' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_diag_two_inj' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_diag_le_three_mem_small25' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_small25_pair_common_miss' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_small25_no_triple' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.hasBit_eq_testBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.hasBit_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.hasBit_one_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.two_pow_ge_256' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.eq_of_hasBit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.isP3Valid_lt_256' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.p3GoodMask_lt_256' depends on axioms: [propext]
+'F5P3Close.ForestCoverBipartiteF5P3.maskSub_iff_hasBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.pop8_mono' depends on axioms: [propext, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.pop8_strict_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.hasBit_p3GoodMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3GoodMask_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3GoodMask_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_valid_has_min_forall' depends on axioms: [propext, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3Mins28_lt_256' depends on axioms: [propext, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.exists_bit_diff_of_sub_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.four_le_good_of_superset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_good_ge_four_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_diag_le_three_mem_small25_of_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_valid_good_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_valid_hall3_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3.p3_valid_hall4_common_miss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.p3Mask_lt_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.hasBit_p3Mask_eq_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.hasBit_p3Mask_eq_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.isAcyclic_induce_insert_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.isAcyclic_induce_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.p3_not_hitW1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.p3_ext_mask_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.p3_no_three_bad_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Graph.p3_no_four_bad_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.path_append_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.singleton_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.edgeGadget_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.edgeGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.chain_edgeGadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.splice_seven_edge_gadgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3B8.splice_eight_cycle_to_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.exists_inj_of_hall_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.finsetToMask_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.hasBit_finsetToMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.pop8_finsetToMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.p3GoodMask_eq_finsetToMask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.pop8_or_goodMask_eq_card_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P3Close.ForestCoverBipartiteF5P3Ham.p3_hamiltonian_path_of_ext_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.c8_is_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.c8_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_good_edges_ge_two' depends on axioms: [propext, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_le_three_forces_five_and_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_hall3_common_two_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_exc4_double_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_hall4_miss_or_double_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4.p4_mask_mem_49_iff_no_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_induce_insert_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_induce_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_induce_of_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_double_star_six' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_induce_of_p3_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Graph.isAcyclic_induce_of_p4_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.p4Mask_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.hasBit_p4Mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.hasBit_p4Mask_eq_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.hasBit_p4Mask_eq_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.pop8_p4Mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.p4_witness_gives_six_forest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.p4_ext_mask_mem_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.p4_no_three_bad_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Close.p4_no_four_bad_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.path_append_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.singleton_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.edgeGadget_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.edgeGadget_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.chain_edgeGadget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.splice_seven_edge_gadgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5B8.splice_eight_cycle_to_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.exists_inj_of_hall_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.finsetToMask_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.hasBit_finsetToMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.pop8_finsetToMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.p4GoodMask_eq_finsetToMask' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.maskSub_finsetToMask_of_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.c8_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F5P4Close.ForestCoverBipartiteF5P4Ham.p4_hamiltonian_path_of_ext_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCover.traceable_four_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteHalfClosure.isAcyclic_induce_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteHalfClosure.isAcyclic_induce_insert_of_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteHalfClosure.indep_add_one_le_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteHalfClosure.bipartite_card_le_two_mul_f_sub_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteHalfClosure.path_merge_of_adj_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteHalfClosure.exists_indep_full_pathCover_of_indep_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteHalfClosure.forestCoverBipartite_of_b_le_f' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t0r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t1r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t1r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t2r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t2r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t3r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t3r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t4r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.check_d3q1_t4r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q1.r3_k1_d3_q1_s_sum_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK1D3Q1.r3_k1_d3_q1_forest_seven_no_nb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t0r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t1r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t1r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t2r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t2r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t3r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t3r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t4r0' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.check_d3q2_t4r1' depends on axioms: [propext]
+'ForestCoverBipartiteK1D3Q2.r3_k1_d3_q2_no_extra_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK1D3Q2.r3_k1_d3_q2_forest_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK44F5HamCycle.k44_deg_ge_three_has_ham_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK44F5HamCycle.k44_f_le_five_has_ham_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK44F5HamCycle.k45_f_le_six_leaf_b_has_ham_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45TwoMatchHam.k45_p3_c6_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45TwoMatchHam.k45_p5_c4_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45TwoMatchHam.k45_two_disjoint_matchings_imply_ham_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45TwoRegSplice.k45_c8_plus_b0_ham_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45TwoRegSplice.k45_c4_c4_plus_b0_ham_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45TwoRegSplice.k45_two_disjoint_perfect_matchings_imply_ham_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45TwoMatchClosure.k45_matching_with_hall_complement_implies_ham_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45Close.mem_resN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.resN_card_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.resN_full_card_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.shift_one_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.shift_two_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.adj_of_resN_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.decompose_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.hallRes_of_four_distinct_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45Close.k45_repair_1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.k45_repair_1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.k45_repair_2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteK45Close.k45_exists_matching_with_hall_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteK45HamFinal.k45_ham_path_of_min_deg_two_and_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteKkkPath.hall_match_indep_to_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteKkkPath.path_append_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteKkkPath.path_wrap_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteKkkPath.stitch_kkk_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteKkkPath.kkk_path_cover_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteKkkPath.kkk_indep_ends_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.walk_split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.merge_via_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.r1_no_singleton_before_u_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.r1_no_singleton_after_w_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.isAcyclic_indep_union_p4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.r1_k1_merge_of_u0_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Close.r1_no_bip_ge_m_add_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCover.near_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.isAcyclic_of_induce_deg_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR1Reduction.merge_paths_of_end_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.replace_two_paths_length_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.min_pathCover_ends_no_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.insert_into_deg_le_one_has_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR1Reduction.getVert_append_left'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.getVert_append_right'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.cycle_reroute_start_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.mem_endsSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.u_ne_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.w_ne_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.u_ne_w_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.u_eq_w_iff_len_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.endsSet_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.endsSet_deg_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.cycle_reroute_no_other_end_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR1Reduction.walk_split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.splice_into_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.exists_edge_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.merge_via_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.getVert_not_mem_endsSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.mem_support_len_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.mem_support_len_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.exists_min_cover_one_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Reduction.one_long_ends_indep_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.walk_split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.merge_via_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.merge_three_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.mem_support_len_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.singleton_support_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.r1_no_singleton_both_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.r1_no_distinct_singletons_consec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR1Struct.common_neighbor_of_adj_not_acyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR1Struct.r1_consec_common_end_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR1Struct.r1_w0_dom_no_singleton_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR3Base.singletonIdx_card_add_nonTrivIdx_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteR3Base.cover_u_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR3Base.singletonVerts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR3Base.r3_non_singleton_bip_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR3Base.r3_indep_part_le_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteR3Base.r3_k1_bip_split_on_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteReduction.isAcyclic_induce_insert_of_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.exists_forest_two_mul_ge_add_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.bipartite_add_two_le_two_mul_forest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_p_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_p_le_two_odd_b' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_p_eq_two_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.isAcyclic_induce_insert_two_of_common_nbr_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.bipartite_balanced_and_common_nbr_ge_two_of_f_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_p_le_two_c4_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.complete_of_forest_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteReduction.pathCover_le_one_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_forest_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_p_le_two_c4_free_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.exterior_adj_both_parts_of_f_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.k_eq_two_complete_bipartite_of_f_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.indep_le_two_of_connected_forest_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.pathCover_le_one_of_connected_indep_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteReduction.forestCoverBipartite_of_forest_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteStrongPairHall.bipartite_f_le_B_add_one_strong_pair_hall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteStrongPairHall.unbal_f_le_k_add_two_strong_pair_hall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteStrongPairHall.bal_f_le_k_add_one_strong_pair_hall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalDegTwo.unbal_f_le_k_add_two_deg_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalDegTwo.unbal_f_le_k_add_two_deg_two_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalDegTwo.unbal_f_le_k_add_two_hall_A_to_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalDegTwo.unbal_f_le_k_add_two_almost_hall_B_to_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalMatching.unbal_f_le_k_add_two_delete_any_b_has_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalMatching.unbal_f_le_k_add_two_delete_any_b_perfect_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalMatching.unbal_f_le_k_add_two_delete_pair_has_matching_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalMatching.unbal_f_le_k_add_two_every_edge_extends_to_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalStrongHall.unbal_f_le_k_add_two_strong_hall_A_to_B' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalStrongHall.unbal_f_le_k_add_two_proper_hall_B_to_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalStrongHall.unbal_f_le_k_add_two_pair_union_ge_three_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ForestCoverBipartiteUnbalStrongHall.unbal_f_le_k_add_two_delete_any_b_covers_A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+$ lake env lean --stdin  # set_option pp.funBinderTypes true; #check top-line theorems
+@ForestCoverBipartiteF4.forestCoverBipartite_of_forest_le_four : ∀ {V : Type} [Fintype V] [inst : DecidableEq V]
+  (G : SimpleGraph V) [DecidableRel G.Adj] [Nontrivial V],
+  G.Connected →
+    sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic} ≤ 4 →
+      have p :=
+        sInf
+          {k : ℕ |
+            ∃ (F : Finset (Finset V)),
+              F.card = k ∧
+                (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                  (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                    ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S};
+      have b := sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2};
+      have f := sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic};
+      p + b + 1 ≤ 2 * f
+@ForestCover.traceable_four_five : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] [Nontrivial V]
+  (G : SimpleGraph V) [DecidableRel G.Adj],
+  G.Connected →
+    ∀ {A B : Finset V},
+      A ∪ B = Finset.univ →
+        Disjoint A B →
+          A.card = 4 →
+            B.card = 5 →
+              (∀ x ∈ A, ∀ y ∈ A, ¬G.Adj x y) →
+                (∀ x ∈ B, ∀ y ∈ B, ¬G.Adj x y) →
+                  (∀ (F : Finset V), (SimpleGraph.induce (↑F) G).IsAcyclic → F.card ≤ 6) →
+                    ∃ (p : List V),
+                      p.Nodup ∧ (∀ (v : V), v ∈ p) ∧ ∀ (j : ℕ) (hj : j + 1 < p.length), G.Adj p[j] p[j + 1]
+@cycle8_absorption : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj] {c : Fin 8 → V},
+  Function.Injective c →
+    (∀ (i : Fin 8), G.Adj (c i) (c (i + 1))) →
+      (∀ i ∈ EvenIdx, ∀ j ∈ EvenIdx, ¬G.Adj (c i) (c j)) →
+        (∀ i ∈ OddIdx, ∀ j ∈ OddIdx, ¬G.Adj (c i) (c j)) →
+          (∀ (I : Finset V), I.card = 5 → ¬∀ x ∈ I, ∀ y ∈ I, ¬G.Adj x y) →
+            (∀ (S : Finset V), S.card = 6 → ¬(SimpleGraph.induce (↑S) G).IsAcyclic) →
+              ∀ {k : ℕ},
+                k ≤ 4 →
+                  ∀ (u w : Fin k → V) (q : (j : Fin k) → G.Walk (u j) (w j)),
+                    (∀ (j : Fin k), (q j).IsPath) →
+                      (∀ (j₁ j₂ : Fin k), j₁ ≠ j₂ → Disjoint (q j₁).support.toFinset (q j₂).support.toFinset) →
+                        (∀ (j : Fin k) (i : Fin 8), c i ∉ (q j).support.toFinset) →
+                          (∀ (v : V), (∀ (i : Fin 8), v ≠ c i) → ∃ (j : Fin k), v ∈ (q j).support.toFinset) →
+                            (∀ (j₁ j₂ : Fin k), j₁ ≠ j₂ → ¬G.Adj (u j₁) (u j₂)) →
+                              ∃ (a : V) (b : V) (r : G.Walk a b), r.IsPath ∧ r.support.toFinset = Finset.univ
+@ForestCover.near_equality : ∀ {V : Type u_1} [Fintype V] [inst : DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj],
+  G.Connected →
+    ∀ {m : ℕ},
+      2 ≤ m →
+        ∀ (C : ForestCoverBipartiteR1Reduction.FullPathCover G m),
+          (¬∃ (_C' : ForestCoverBipartiteR1Reduction.FullPathCover G (m - 1)), True) →
+            (∀ (F : Finset V), (SimpleGraph.induce (↑F) G).IsAcyclic → F.card ≤ m + 2) →
+              ∀ {A B : Finset V}, G.IsIndepSet ↑A → G.IsIndepSet ↑B → (A ∪ B).card ≤ m + 3
+@ForestCoverBipartiteF5.forestCoverBipartite_of_forest_le_five_of_tight_cases : ∀ {V : Type} [Fintype V]
+  [inst : DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] [Nontrivial V],
+  G.Connected →
+    sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic} = 5 →
+      (2 ≤
+            sInf
+              {k : ℕ |
+                ∃ (F : Finset (Finset V)),
+                  F.card = k ∧
+                    (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                      (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                        ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} →
+          ∃ (I : Finset V),
+            (∀ u ∈ I, ∀ v ∈ I, ¬G.Adj u v) ∧
+              sInf
+                    {k : ℕ |
+                      ∃ (F : Finset (Finset V)),
+                        F.card = k ∧
+                          (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                            (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                              ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} +
+                  1 ≤
+                I.card) →
+        (sInf
+                {k : ℕ |
+                  ∃ (F : Finset (Finset V)),
+                    F.card = k ∧
+                      (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                        (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                          ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} =
+              2 →
+            sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2} = 8 → False) →
+          (sInf
+                  {k : ℕ |
+                    ∃ (F : Finset (Finset V)),
+                      F.card = k ∧
+                        (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                          (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                            ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S} =
+                3 →
+              7 ≤ sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2} → False) →
+            have p :=
+              sInf
+                {k : ℕ |
+                  ∃ (F : Finset (Finset V)),
+                    F.card = k ∧
+                      (∀ S ∈ F, ∀ T ∈ F, S ≠ T → Disjoint S T) ∧
+                        (∀ (v : V), ∃ S ∈ F, v ∈ S) ∧
+                          ∀ S ∈ F, ∃ (x : V) (y : V) (w : G.Walk x y), w.IsPath ∧ w.support.toFinset = S};
+            have b := sSup {m : ℕ | ∃ (S : Finset V), S.card = m ∧ (SimpleGraph.induce (↑S) G).Colorable 2};
+            have f := sSup {k : ℕ | ∃ (S : Finset V), S.card = k ∧ (SimpleGraph.induce (↑S) G).IsAcyclic};
+            p + b + 1 ≤ 2 * f
+
+$ python3 tools/verify.py --experiments --lean --forest-only (selected summary lines)
+SHA256 PASS: 211 files
+Publication registry PASS: 7 records, 7 unique alphaXiv IDs, 7 unique BibTeX keys
+All finite cross-checks passed.
+Build completed successfully (3068 jobs).
+Lean PASS: ForestCover (398 public declarations, 29 paper entries)

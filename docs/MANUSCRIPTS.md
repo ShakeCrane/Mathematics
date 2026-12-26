@@ -1,6 +1,6 @@
 # Manuscript catalogue
 
-Nine manuscript records in seven result families on main.
+Ten manuscript records in eight result families on main.
 This catalogue describes the main-branch contents and current evidential status; it is
 not a ranking or a publication verdict. For the consolidated list of all seven public alphaXiv
 preprints across main and the separate goldbach-proof-society release branch, see
@@ -38,6 +38,10 @@ preprints across main and the separate goldbach-proof-society release branch, se
 
 **[Quartile Bounds for Two-Domination and Rings of Regular Graphs](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/README.md)** is an unreviewed repository preprint, version 1.0. A cyclic switch controls two-domination by the sum over blocks with loss at most one per block. The exact quartile conjecture would force a sum bound on the upper limiting densities of connected regular graphs. The paper also proves restrictions on failure, including order at most 620 when exactly two vertices have degree at most two. Conjecture 389a remains unresolved here. The two main results are formalized. [PDF](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/article.pdf) · [TeX](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/build/source/main.tex) · [Lean](../lean/QuartileTwoDomination.lean) · [Verification](../preprints/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs-December-23-2026/support/verification.md) · [Submission guide](../submission/Quartile-Bounds-for-Two-Domination-and-Rings-of-Regular-Graphs/submission-guide.md)
 
+## Family 008 — Induced forests
+
+**[Induced Forests and Path Covers in Written on the Wall II, Conjecture 40](../preprints/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026/README.md)** is an unreviewed repository preprint, version 1.0. We prove the inequality for forest order at most four, classify tight cores at five and prove traceability for connected bipartite graphs with parts of sizes four and five and forest order at most six. The formal reduction at five has explicit hypotheses. The general conjecture remains open. [PDF](../preprints/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026/article.pdf) · [TeX](../preprints/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026/build/source/main.tex) · [Lean](../lean/ForestCover.lean) · [Verification](../preprints/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40-December-26-2026/support/verification.md) · [Submission guide](../submission/Induced-Forests-and-Path-Covers-in-Written-on-the-Wall-II-Conjecture-40/submission-guide.md)
+
 ## Formalization scope
 
-Families 004, 006 and 007 have top-line formalizations. Five other manuscripts have auxiliary files. See the [Lean index](../lean/README.md).
+Families 004, 006, 007 and 008 have top-line formalizations. Five other manuscripts have auxiliary files. See the [Lean index](../lean/README.md).
